@@ -1,0 +1,9 @@
+.venv/
+chroma_db/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.env
+user_files/
+# Presenter's own notes
+report/demo_script.md

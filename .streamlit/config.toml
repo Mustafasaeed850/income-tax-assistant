@@ -1,0 +1,30 @@
+[theme]
+font = "'Public Sans':https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800&display=swap, sans-serif"
+baseRadius = "8px"
+
+[theme.light]
+primaryColor = "#0A5C46"
+backgroundColor = "#F2F6F3"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#17231F"
+borderColor = "#CBD8D1"
+linkColor = "#0A5C46"
+
+[theme.dark]
+primaryColor = "#2FA37C"
+backgroundColor = "#0C1713"
+secondaryBackgroundColor = "#14231D"
+textColor = "#E8F0EC"
+borderColor = "#2C4038"
+linkColor = "#7FD1B2"
+
+[server]
+address = "localhost"      # only this computer can open the app
+maxUploadSize = 10
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = "none"      # errors go to the terminal, not to the user

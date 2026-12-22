@@ -1,0 +1,372 @@
+"""The chat app. Run:  streamlit run app.py"""
+import logging
+import os
+from dataclasses import replace
+
+import openai
+import streamlit as st
+
+from src.agent import URDU_SCRIPT, ask
+from src.file_intake import SUPPORTED, FileError, file_error, read_pay_file
+from src.messages import CALC, PER
+from src.style import css, slip
+from src.tax_calculator import SLABS, parse_amount, to_annual
+from src.ui_text import CARD, LANGUAGES, TEXT
+
+FILE_TYPES = [s[1:] for s in SUPPORTED]
+PERIODS = ["monthly", "yearly"]
+AVATARS = {"user": ":material/person:", "assistant": ":material/receipt_long:"}
+
+
+# ---------- An answer ----------
+
+def direction(text):
+    return "rtl" if URDU_SCRIPT.search(text) else "ltr"
+
+
+def markdown(text):
+    st.markdown(text.replace("$", "\\$").replace("\n", "  \n"))
+
+
+def show_tax(message):
+    """The figures first, then how they were worked out."""
+    results, language = message["calculation"], message["language"]
+    card = CARD[language]
+    rs = card["rs"].format
+    if message["comparison"]:
+        verdict, text = message["comparison"]
+        headline, *details = text.split("\n")
+        box, icon = {"same": (st.success, ":material/check_circle:"), "no_tax": (st.info, ":material/info:")}.get(
+            verdict, (st.warning, ":material/warning:"))
+        box(headline, icon=icon)
+        markdown("\n".join(details))
+    for r in results:
+        left = r.annual_income - r.total_tax
+        st.html(slip((f"{card['tax_year']} {r.tax_year}", CALC[language]["income"].format(income=r.annual_income)),
+                     (card["month"], rs(r.monthly_tax)),
+                     [(card["year"], rs(r.total_tax)), (card["left"], rs(round(left / 12)))],
+                     (100 * r.total_tax / r.annual_income, card["share_tax"], card["share_left"]) if r.total_tax else None))
+    if len(results) == 2:
+        st.markdown(f"**{CALC[language]['difference'].format(difference=abs(results[0].total_tax - results[1].total_tax))}**")
+    with st.expander(card["how"]):
+        for r in results:
+            rows = [(card["above"].format(amount=b["amount"], low=b["from"]), f"{b['rate']}%", rs(b["tax"])) for b in r.breakdown]
+            if r.surcharge:
+                rows.append((card["surcharge"], "", rs(r.surcharge)))
+            rows.append((f"**{card['total'].format(income=r.annual_income)}**", "", f"**{rs(r.total_tax)}**"))
+            st.markdown(f"**{card['tax_year']} {r.tax_year}**")
+            st.table([dict(zip(card["slab"], row)) for row in rows], hide_index=True)
+    st.caption(CALC[language]["note"])
+
+
+def fbr_links(message, number):
+    """Where to check a result: the official pages it came from, then FBR's website."""
+    card = CARD[message["language"]]
+    links = list(dict.fromkeys(
+        f"[{s['title'].split(' (')[0]}{', ' + card['page'].format(n=s['page']) if s['page'] else ''}]({s['url']}{'#page=' + str(s['page']) if s['page'] else ''})"
+        for s in message["sources"]))[:3]
+    with st.container(key=f"{'rtl' if message['language'] == 'urdu' else 'ltr'}-fbr-{number}"):
+        st.markdown(f":material/open_in_new: **{card['check_fbr']}** " + " · ".join([*links, "[fbr.gov.pk](https://www.fbr.gov.pk)"]))
+
+
+def show(message, number):
+    with st.container(key=f"{message['role']}-{number}"), st.chat_message(message["role"], avatar=AVATARS[message["role"]]):
+        with st.container(key=f"{direction(message['content'])}-{number}"):
+            if message.get("calculation"):
+                show_tax(message)
+            text = message.get("text", message["content"])
+            if text:
+                markdown(text)
+        if message.get("outcome") == "answered":
+            fbr_links(message, number)
+        if message.get("sources"):
+            with st.expander(CARD[message["language"]]["sources"].format(n=len(message["sources"]))), st.container(key=f"ltr-sources-{number}"):
+                for source in message["sources"]:
+                    page = f"#page={source['page']}" if source["page"] else ""
+                    cited = f"[{source['number']}] " if "number" in source else ""
+                    st.markdown(f"**{cited}{source['section']}**  \n[{source['title']}]({source['url']}{page})")
+                    st.text(source["text"].split("\n", 1)[-1])
+
+
+def follow_ups(message):
+    """What to ask next, or the possible replies when the agent asked for a detail."""
+    if message["choices"]:
+        periods = CARD[message["language"]]["periods"]
+        return [periods.get(choice, str(choice)) for choice in message["choices"]]
+    names = ["deadline", "late", "credits", "filer"]
+    if message["calculation"]:
+        names = ["deadline", "credits"]
+        if message["comparison"] and message["comparison"][0] == "more":
+            names.insert(0, "refund")
+        elif len(message["calculation"]) == 1 and message["calculation"][0].tax_year == 2027:
+            names.insert(0, "other_year")
+    asked = {m["content"] for m in state.messages}
+    return [t["follow_ups"][name] for name in names if t["follow_ups"][name] not in asked][:3]
+
+
+def buttons(labels, key, as_list=False):
+    """Suggested questions; returns the one that was clicked."""
+    with st.container(horizontal=not as_list, gap=None if as_list else "small", key=f"{'example' if as_list else 'suggest'}-{key}"):
+        clicked = [st.button(label, key=f"{key}-{n}-{label}", width="stretch" if as_list else "content") for n, label in enumerate(labels)]
+    return next((label for label, click in zip(labels, clicked) if click), None)
+
+
+# ---------- The user's file ----------
+
+def read(file, question=None):
+    """Only the pay details are kept; the file itself is dropped as soon as it is read."""
+    state.file_error = None
+    try:
+        with st.spinner(t["reading"]):
+            found = read_pay_file(file.name, file.getvalue())
+    except FileError as error:
+        state.file_error = file_error(error.code, state.language)
+    except openai.OpenAIError as error:
+        state.file_error = t["errors"][problem(error)]
+    except Exception:
+        state.file_error = file_error("damaged", state.language)
+    else:
+        start_checking(found, question)
+    state.uploads += 1                          # a new, empty uploader
+    st.rerun()
+
+
+def start_checking(found, question=None):
+    state.found, state.file_question, state.form_errors = found, question, {}
+    state.forms += 1
+
+
+def check_values(pay):
+    """The user checks or corrects what was read before anything is worked out from it."""
+    period = CARD[state.language]["periods"].get
+    errors, number = state.form_errors, state.forms
+
+    def error(name):
+        if name in errors:
+            st.markdown(f":red[:material/error: {t[errors[name]]}]")
+
+    def choice(label, name, options, value, format_func):
+        chosen = st.radio(label, options, options.index(value) if value in options else None, format_func, key=f"{name}-{number}", horizontal=True)
+        error(name)
+        return chosen
+
+    def amount(label, name, value, in_file, hint=None):
+        typed = st.text_input(label, f"{value:,}" if value is not None else "", key=f"{name}-{number}")
+        error(name)
+        if in_file or hint:
+            st.caption(t["in_file"].format(label=in_file) if in_file else hint)
+        return typed.strip()
+
+    st.subheader(t["check_heading"], anchor=False)
+    st.markdown(t["check_hint"].format(file=pay.file))
+    if pay.tax_year and pay.tax_year not in SLABS:
+        st.warning(t["other_year"].format(year=pay.tax_year, years=", ".join(map(str, SLABS))), icon=":material/warning:")
+    if pay.estimated:
+        st.info(t["estimate"], icon=":material/info:")
+    if pay.credits:
+        st.dataframe([dict(zip(t["credits"], (date, f"{rupees:,}", text))) for date, text, rupees in pay.credits], hide_index=True)
+    with st.expander(t["sent"]):
+        if pay.sent:
+            st.text(pay.sent)
+        else:
+            st.markdown(t["sent_nothing"])
+    with st.form(f"values-{number}"):
+        left, right = st.columns(2)
+        with left:
+            salary = amount(t["salary"], "salary", pay.salary, pay.salary_label)
+            salary_period = choice(t["salary_period"], "salary_period", PERIODS, pay.salary_period, period)
+        with right:
+            tax = amount(t["tax"], "tax", pay.tax_deducted, pay.tax_label, t["tax_hint"])
+            tax_period = choice(t["tax_period"], "tax_period", PERIODS, pay.tax_period or pay.salary_period, period)
+        year = choice(t["year"], "year", sorted(SLABS, reverse=True), pay.tax_year, lambda y: t["year_option"].format(year=y, before=y - 1))
+        with st.container(horizontal=True):
+            confirm = st.form_submit_button(t["confirm"], type="primary")
+            cancel = st.form_submit_button(t["cancel"])
+    if cancel:
+        state.found = None
+        st.rerun()
+    if not confirm:
+        return
+    errors = {name: "choose" for name, value in [("salary_period", salary_period), ("year", year)] if not value}
+    amounts = {"salary": salary, "tax": tax}
+    for name, typed in amounts.items():
+        try:
+            amounts[name] = parse_amount(typed) if typed or name == "salary" else None
+        except ValueError:
+            errors[name] = "bad_amount"
+    if amounts["salary"] == 0:
+        errors["salary"] = "bad_amount"
+    if amounts["tax"] is not None and not tax_period:
+        errors["tax_period"] = "choose"
+    if not errors and amounts["tax"] and to_annual(amounts["tax"], tax_period) > to_annual(amounts["salary"], salary_period):
+        errors["tax"] = "tax_too_big"
+    state.form_errors = errors
+    if not errors:
+        has_tax = amounts["tax"] is not None
+        state.facts = replace(pay, salary=amounts["salary"], salary_period=salary_period, tax_deducted=amounts["tax"], tax_year=year,
+                              tax_period=tax_period if has_tax else None, estimated=pay.estimated and amounts["salary"] == pay.salary)
+        state.found, state.file_from = None, len(state.messages)
+        submit(state.file_question or t["file_question" if has_tax else "file_question_no_tax"])
+    st.rerun()
+
+
+def file_in_use(pay):
+    per = PER[state.language]
+    tax = t["tax_not_shown"] if pay.tax_deducted is None else t["tax_shown"].format(tax=f"{pay.tax_deducted:,}", per=per[pay.tax_period])
+    with st.container(border=True, horizontal=True, vertical_alignment="center", key="file-in-use"):
+        st.markdown(":material/description: " + t["using"].format(
+            file=pay.file, salary=f"{pay.salary:,}", per=per[pay.salary_period], tax=tax, year=pay.tax_year))
+        if st.button(t["change"]):
+            start_checking(pay)
+            st.rerun()
+        if st.button(t["remove"]):
+            state.facts, state.file_from = None, len(state.messages)
+            st.rerun()
+
+
+# ---------- Asking ----------
+
+def problem(error):
+    """Which of the error messages fits."""
+    return ("key" if isinstance(error, openai.AuthenticationError) else
+            "busy" if isinstance(error, openai.RateLimitError) else
+            "offline" if isinstance(error, (openai.APIConnectionError, openai.InternalServerError)) else "other")
+
+
+def submit(question):
+    state.pending, state.failed, state.file_error = question, None, None
+
+
+def offer_another_try():
+    st.error(t["errors"][state.failed], icon=":material/error:")
+    if st.button(t["try_again"], type="primary", key="try-again"):
+        state.failed = None
+        st.rerun()
+
+
+def answer_pending():
+    """Answer the waiting question. If that fails or is stopped, the question stays on the screen with a Try again button."""
+    show({"role": "user", "content": state.pending}, "pending")
+    if not state.failed:
+        state.failed = "stopped"                # stays only if the user stops the run
+        with st.container(key="working"):
+            status = st.status(t["steps"]["route"], type="compact")
+        with st.container(key="stopped"):       # a stopped run can't add anything, so this is ready before; the CSS shows it only then
+            offer_another_try()
+        for _ in range(8):
+            st.empty()                          # clears what the page showed below, which would stay until the answer is ready
+        try:
+            history = state.messages[state.file_from:]          # nothing from before a file was added or removed
+            result = ask(state.pending, history, state.facts, lambda step: status.update(label=t["steps"].get(step)))
+        except Exception as error:
+            logging.exception("The question could not be answered")
+            state.failed = problem(error)
+        else:
+            answer, calculation = result["answer"], result.get("calculation")
+            state.messages += [
+                {"role": "user", "content": state.pending},
+                {"role": "assistant", "content": answer, "text": result.get("rules_answer", "" if calculation else answer),
+                 "calculation": calculation, "comparison": result.get("comparison"), "choices": result.get("choices", []),
+                 "language": result["language"], "outcome": result["outcome"], "sources": result["sources"]}]
+            state.pending = state.failed = None
+        st.rerun()
+    offer_another_try()
+
+
+# ---------- The page ----------
+
+def header(start):
+    with st.container(key="band"):
+        with st.container(horizontal=True, vertical_alignment="center"):
+            st.html(f'<div class="brand">{t["title"]}</div>')
+            if not start and st.button(t["new_chat"], icon=":material/add_comment:"):
+                state.messages, state.pending, state.failed, state.file_from = [], None, None, 0
+                state.found = state.file_error = None
+                st.rerun()
+            st.segmented_control(t["language"], LANGUAGES, format_func=LANGUAGES.get, key="language", required=True, label_visibility="collapsed")
+        if start:
+            st.html(f'<div class="hero"><h1>{t["headline"]}</h1><p>{t["subtitle"]}</p></div>')
+        else:
+            st.empty()                          # or the headline would stay until the first answer is ready
+
+
+def question_box():
+    """At the bottom of the window during a chat, inside the first card on the start page."""
+    typed = st.chat_input(t["placeholder"], accept_file=True, file_type=FILE_TYPES, submit_mode="stop", disabled=not has_key)
+    if typed:
+        state.file_error = None
+        if typed.files:
+            read(typed.files[0], typed.text)
+        submit(typed.text)
+        if start:
+            st.rerun()
+
+
+def start_page():
+    file = None
+    left, right = st.columns([1.15, 1], gap="medium")
+    with left, st.container(key="ask-card"):
+        st.subheader(t["ask_heading"], anchor=False)
+        clicked = buttons(([t["file_question"]] if state.facts else []) + t["examples"], "start", as_list=True)
+        st.caption(t["ask_hint"])
+        question_box()
+    if state.facts:                             # a new chat keeps the same file
+        with right:
+            file_in_use(state.facts)
+    else:
+        with right, st.container(key="file-card"):
+            st.subheader(t["file_heading"], anchor=False)
+            st.markdown(t["file_hint"])
+            file = st.file_uploader(t["file_label"], FILE_TYPES, key=f"file-{state.uploads}", label_visibility="collapsed")
+            st.caption(":material/lock: " + t["privacy"])
+    st.caption(t["about"])
+    if file:
+        read(file)
+    return clicked
+
+
+state = st.session_state
+for name, value in {"messages": [], "facts": None, "found": None, "file_question": None, "file_error": None, "form_errors": {}, "forms": 0,
+                    "uploads": 0, "file_from": 0, "pending": None, "failed": None, "language": "english"}.items():
+    state.setdefault(name, value)
+t = TEXT[state.language]
+st.set_page_config(page_title=t["title"], page_icon="🧾")
+start = not (state.messages or state.pending or state.found)
+st.html(css("start" if start else "chat", state.language == "urdu"))
+has_key = bool(os.environ.get("OPENAI_API_KEY"))
+
+header(start)
+if not start:
+    question_box()
+with st.container(key="page"):
+    if not has_key:
+        st.warning(t["no_key"], icon=":material/key:")
+        if start:
+            question_box()
+        st.stop()
+
+    question = None
+    if start:
+        question = start_page()
+    else:
+        st.empty()                              # takes the place of the start page's two cards, which would stay until the answer is ready
+    for number, message in enumerate(state.messages):
+        show(message, number)
+    if state.pending:
+        answer_pending()
+    elif state.found:
+        check_values(state.found)
+    elif state.messages:
+        last = state.messages[-1]
+        if last["outcome"] == "not_found":
+            st.markdown(t["reword"])
+        if not last["choices"]:
+            st.caption(t["next"])
+        question = buttons(follow_ups(last), f"next-{len(state.messages)}")
+    if state.file_error:
+        st.error(state.file_error, icon=":material/error:")
+    if state.facts and not state.found and not start:
+        file_in_use(state.facts)
+    if question:
+        submit(question)
+        st.rerun()

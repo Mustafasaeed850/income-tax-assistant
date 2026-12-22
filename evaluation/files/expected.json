@@ -1,0 +1,82 @@
+{
+ "email_1_body.eml": {
+  "salary": 250000,
+  "salary_period": "monthly",
+  "tax_deducted": 23000,
+  "tax_year": 2027,
+  "tax_due": 23000,
+  "difference": 0
+ },
+ "email_2_attachment.eml": {
+  "salary": 180000,
+  "salary_period": "monthly",
+  "tax_deducted": 12300,
+  "tax_year": 2027,
+  "tax_due": 9300,
+  "difference": 3000
+ },
+ "word_1_slip.docx": {
+  "salary": 160000,
+  "salary_period": "monthly",
+  "tax_deducted": 7100,
+  "tax_year": 2027,
+  "tax_due": 7100,
+  "difference": 0
+ },
+ "word_2_certificate.docx": {
+  "salary": 3000000,
+  "salary_period": "yearly",
+  "tax_deducted": 276000,
+  "tax_year": 2026,
+  "tax_due": 300000,
+  "difference": -24000
+ },
+ "pdf_1_slip.pdf": {
+  "salary": 325000,
+  "salary_period": "monthly",
+  "tax_deducted": 40917,
+  "tax_year": 2027,
+  "tax_due": 40917,
+  "difference": 0
+ },
+ "pdf_2_scanned.pdf": {
+  "salary": 12000000,
+  "salary_period": "yearly",
+  "tax_deducted": 3381000,
+  "tax_year": 2026,
+  "tax_due": 3685290,
+  "difference": -304290
+ },
+ "csv_1_statement.csv": {
+  "salary": 200000,
+  "salary_period": "monthly",
+  "tax_deducted": null,
+  "tax_year": 2027,
+  "tax_due": 13000,
+  "difference": null
+ },
+ "csv_2_statement.csv": {
+  "salary": 150000,
+  "salary_period": "monthly",
+  "tax_deducted": null,
+  "tax_year": 2027,
+  "tax_due": 6000,
+  "difference": null
+ },
+ "image_1_screenshot.png": {
+  "salary": 95000,
+  "salary_period": "monthly",
+  "tax_deducted": 450,
+  "tax_year": 2027,
+  "tax_due": 450,
+  "difference": 0
+ },
+ "image_2_photo.jpg": {
+  "salary": 275000,
+  "salary_period": "monthly",
+  "tax_deducted": 31500,
+  "tax_year": 2027,
+  "tax_due": 28417,
+  "difference": 3083
+ }
+}

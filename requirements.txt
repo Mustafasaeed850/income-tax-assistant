@@ -1,0 +1,19 @@
+# Agent, knowledge base and calculator
+pymupdf
+langchain-text-splitters>=0.3
+rank_bm25
+langgraph>=0.2
+langchain-openai>=0.2
+langchain-chroma>=0.2
+chromadb>=0.5
+pytest
+
+# Reading the user's files (OCR runs on this computer)
+python-docx
+pandas
+rapidocr
+onnxruntime
+pillow
+
+# App
+streamlit

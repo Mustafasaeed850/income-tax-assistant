@@ -1,0 +1,304 @@
+[
+ {
+  "file": "email_1_body.eml",
+  "language": "english",
+  "fields_correct": {
+   "salary": true,
+   "salary_period": true,
+   "tax_deducted": true,
+   "tax_year": true
+  },
+  "details": {
+   "file": "email_1_body.eml",
+   "kind": "salary_slip",
+   "salary": 250000,
+   "salary_period": "monthly",
+   "tax_deducted": 23000,
+   "tax_period": "monthly",
+   "tax_year": 2027,
+   "estimated": false,
+   "salary_label": "gross salary for November 2026",
+   "tax_label": "income tax",
+   "sent": "Subject: Your November 2026 salary\nYour gross salary for November 2026 is Rs 2.5 lakh. We deducted Rs 23,000 income tax from it,\nso Rs 227,000 was sent to account [hidden].",
+   "credits": []
+  },
+  "answer_correct": true,
+  "answer": "**The deduction matches the tax due.**\nFrom your file (email_1_body.eml): tax deducted Rs 23,000 a month. Tax due on this salary: Rs 23,000 a month.\n\n**Income tax for tax year 2027: Rs 276,000** (about Rs 23,000 a month)\nYearly salary used: Rs 3,000,000\n- 1% on Rs 600,000 (the part above Rs 600,000): Rs 6,000\n- 11% on Rs 1,000,000 (the part above Rs 1,200,000): Rs 110,000\n- 20% on Rs 800,000 (the part above Rs 2,200,000): Rs 160,000\n\nThis uses the salary table, which applies when salary is more than 75% of taxable income. Tax credits are not included.\n\nSource: FBR Circular No. 2 of 2026-27 (Finance Act 2026, tax year 2027), 7. Relief in tax rates for salaried individuals, tax year 2027 slabs [Clause (2) of Division I of Part I of the First Schedule]"
+ },
+ {
+  "file": "email_2_attachment.eml",
+  "language": "roman_urdu",
+  "fields_correct": {
+   "salary": true,
+   "salary_period": true,
+   "tax_deducted": true,
+   "tax_year": true
+  },
+  "details": {
+   "file": "email_2_attachment.eml",
+   "kind": "salary_slip",
+   "salary": 180000,
+   "salary_period": "monthly",
+   "tax_deducted": 12300,
+   "tax_period": "monthly",
+   "tax_year": 2027,
+   "estimated": false,
+   "salary_label": "Gross salary",
+   "tax_label": "Income tax",
+   "sent": "Subject: Salary slip attached\nSalary Slip for November 2026\nEarnings | This month | Year to date\nBasic salary | 110,000 | 550,000\nHouse rent | 50,000 | 250,000\nConveyance | 20,000 | 100,000\nGross salary | 180,000 | 900,000\nIncome tax | 12,300 | 61,500\nEOBI | 400 | 2,000\nNet pay | 167,300 | 836,500",
+   "credits": []
+  },
+  "answer_correct": true,
+  "answer": "**Aap ki company ne banne wale tax se Rs 3,000 mahana zyada kaata hai.**\nAap ki file (email_2_attachment.eml) ke mutabiq: tax kata Rs 12,300 mahana. Is salary par banne wala tax: Rs 9,300 mahana.\nBonus, salary mein tabdeeli ya tax credits ki wajah se kisi aik mahine mein farq aa sakta hai, is liye poore saal ka bhi dekhein.\n\n**Tax year 2027 ka income tax: Rs 111,600** (taqreeban Rs 9,300 mahana)\nSalana salary: Rs 2,160,000\n- Rs 600,000 par 1% (Rs 600,000 se oopar ka hissa): Rs 6,000\n- Rs 960,000 par 11% (Rs 1,200,000 se oopar ka hissa): Rs 105,600\n\nYeh hisaab salary table se hai, jo tab lagta hai jab salary taxable income ke 75% se zyada ho. Is mein tax credits shamil nahi hain.\n\nSource: FBR Circular No. 2 of 2026-27 (Finance Act 2026, tax year 2027), 7. Relief in tax rates for salaried individuals, tax year 2027 slabs [Clause (2) of Division I of Part I of the First Schedule]"
+ },
+ {
+  "file": "word_1_slip.docx",
+  "language": "urdu",
+  "fields_correct": {
+   "salary": true,
+   "salary_period": true,
+   "tax_deducted": true,
+   "tax_year": true
+  },
+  "details": {
+   "file": "word_1_slip.docx",
+   "kind": "salary_slip",
+   "salary": 160000,
+   "salary_period": "monthly",
+   "tax_deducted": 7100,
+   "tax_period": "monthly",
+   "tax_year": 2027,
+   "estimated": false,
+   "salary_label": "Total earnings",
+   "tax_label": "Withholding tax",
+   "sent": "Salary Slip for October 2026\nItem | Current | YTD\nBasic salary | 100,000 | 400,000\nHouse rent allowance | 45,000 | 180,000\nMedical allowance | 10,000 | 40,000\nUtilities | 5,000 | 20,000\nTotal earnings | 160,000 | 640,000\nProvident fund | 8,000 | 32,000\nWithholding tax | 7,100 | 28,400\nTotal deductions | 15,100 | 60,400\nNet salary | 144,900 | 579,600",
+   "credits": []
+  },
+  "answer_correct": true,
+  "answer": "**کاٹا گیا ٹیکس بالکل درست ہے۔**\nآپ کی فائل (word_1_slip.docx) کے مطابق: کاٹا گیا ٹیکس 7,100 روپے ماہانہ۔ اس تنخواہ پر بننے والا ٹیکس: 7,100 روپے ماہانہ۔\n\n**ٹیکس سال 2027 کا انکم ٹیکس: 85,200 روپے** (تقریباً 7,100 روپے ماہانہ)\nسالانہ تنخواہ: 1,920,000 روپے\n- 600,000 روپے پر 1% (600,000 روپے سے اوپر کا حصہ): 6,000 روپے\n- 720,000 روپے پر 11% (1,200,000 روپے سے اوپر کا حصہ): 79,200 روپے\n\nیہ حساب تنخواہ کے ٹیبل سے ہے، جو تب لاگو ہوتا ہے جب تنخواہ قابلِ ٹیکس آمدنی کے 75% سے زیادہ ہو۔ اس میں ٹیکس کریڈٹ شامل نہیں ہیں۔\n\nماخذ: FBR Circular No. 2 of 2026-27 (Finance Act 2026, tax year 2027), 7. Relief in tax rates for salaried individuals, tax year 2027 slabs [Clause (2) of Division I of Part I of the First Schedule]"
+ },
+ {
+  "file": "word_2_certificate.docx",
+  "language": "english",
+  "fields_correct": {
+   "salary": true,
+   "salary_period": true,
+   "tax_deducted": true,
+   "tax_year": true
+  },
+  "details": {
+   "file": "word_2_certificate.docx",
+   "kind": "tax_certificate",
+   "salary": 3000000,
+   "salary_period": "yearly",
+   "tax_deducted": 276000,
+   "tax_period": "yearly",
+   "tax_year": 2026,
+   "estimated": false,
+   "salary_label": "Taxable salary for the year",
+   "tax_label": "Income tax deducted",
+   "sent": "Certificate of Collection or Deduction of Income Tax\nPeriod: 1 July 2025 to 30 June 2026\nTaxable salary for the year | Rs 3,000,000\nIncome tax deducted | Rs 276,000",
+   "credits": []
+  },
+  "answer_correct": true,
+  "answer": "**Your employer deducted Rs 24,000 a year less than the tax due.**\nFrom your file (word_2_certificate.docx): tax deducted Rs 276,000 a year. Tax due on this salary: Rs 300,000 a year.\nTax credits or allowances can explain a difference.\n\n**Income tax for tax year 2026: Rs 300,000** (about Rs 25,000 a month)\nYearly salary used: Rs 3,000,000\n- 1% on Rs 600,000 (the part above Rs 600,000): Rs 6,000\n- 11% on Rs 1,000,000 (the part above Rs 1,200,000): Rs 110,000\n- 23% on Rs 800,000 (the part above Rs 2,200,000): Rs 184,000\n\nThis uses the salary table, which applies when salary is more than 75% of taxable income. Tax credits are not included.\n\nSource: FBR Circular No. 1 of 2025-26 (Finance Act 2025, tax year 2026), 5. Tax relief for salaried persons, tax year 2026 slabs [Clause (2) of Division I of Part I of the First Schedule]"
+ },
+ {
+  "file": "pdf_1_slip.pdf",
+  "language": "roman_urdu",
+  "fields_correct": {
+   "salary": true,
+   "salary_period": true,
+   "tax_deducted": true,
+   "tax_year": true
+  },
+  "details": {
+   "file": "pdf_1_slip.pdf",
+   "kind": "salary_slip",
+   "salary": 325000,
+   "salary_period": "monthly",
+   "tax_deducted": 40917,
+   "tax_period": "monthly",
+   "tax_year": 2027,
+   "estimated": false,
+   "salary_label": "Taxable salary",
+   "tax_label": "Income tax",
+   "sent": "Salary Slip for September 2026\nBasic salary | 250,000.00\nHouse rent | 75,000.00\nMedical (exempt) | 25,000.00\nGross pay | 350,000.00\nTaxable salary | 325,000.00\nIncome tax | 40,917.00\nLoan recovery | 10,000.00\nNet pay | 299,083.00",
+   "credits": []
+  },
+  "answer_correct": true,
+  "answer": "**Kaata gaya tax bilkul theek hai.**\nAap ki file (pdf_1_slip.pdf) ke mutabiq: tax kata Rs 40,917 mahana. Is salary par banne wala tax: Rs 40,917 mahana.\n\n**Tax year 2027 ka income tax: Rs 491,000** (taqreeban Rs 40,917 mahana)\nSalana salary: Rs 3,900,000\n- Rs 600,000 par 1% (Rs 600,000 se oopar ka hissa): Rs 6,000\n- Rs 1,000,000 par 11% (Rs 1,200,000 se oopar ka hissa): Rs 110,000\n- Rs 1,000,000 par 20% (Rs 2,200,000 se oopar ka hissa): Rs 200,000\n- Rs 700,000 par 25% (Rs 3,200,000 se oopar ka hissa): Rs 175,000\n\nYeh hisaab salary table se hai, jo tab lagta hai jab salary taxable income ke 75% se zyada ho. Is mein tax credits shamil nahi hain.\n\nSource: FBR Circular No. 2 of 2026-27 (Finance Act 2026, tax year 2027), 7. Relief in tax rates for salaried individuals, tax year 2027 slabs [Clause (2) of Division I of Part I of the First Schedule]"
+ },
+ {
+  "file": "pdf_2_scanned.pdf",
+  "language": "urdu",
+  "fields_correct": {
+   "salary": true,
+   "salary_period": true,
+   "tax_deducted": true,
+   "tax_year": true
+  },
+  "details": {
+   "file": "pdf_2_scanned.pdf",
+   "kind": "tax_certificate",
+   "salary": 12000000,
+   "salary_period": "yearly",
+   "tax_deducted": 3381000,
+   "tax_period": "yearly",
+   "tax_year": 2026,
+   "estimated": false,
+   "salary_label": "Taxable salary for the year",
+   "tax_label": "Income tax deducted",
+   "sent": "Certificate of Collection or Deduction of Income Tax\nPeriod: 1 July 2025 to 30 June 2026\nTaxable salary for the year | Rs 12,000,000\nIncome tax deducted | Rs 3,381,000",
+   "credits": []
+  },
+  "answer_correct": true,
+  "answer": "**آپ کی کمپنی نے بننے والے ٹیکس سے 304,290 روپے سالانہ کم کاٹے ہیں۔**\nآپ کی فائل (pdf_2_scanned.pdf) کے مطابق: کاٹا گیا ٹیکس 3,381,000 روپے سالانہ۔ اس تنخواہ پر بننے والا ٹیکس: 3,685,290 روپے سالانہ۔\nفرق کی وجہ ٹیکس کریڈٹ یا الاؤنس ہو سکتے ہیں۔\n\n**ٹیکس سال 2026 کا انکم ٹیکس: 3,685,290 روپے** (تقریباً 307,108 روپے ماہانہ)\nسالانہ تنخواہ: 12,000,000 روپے\n- 600,000 روپے پر 1% (600,000 روپے سے اوپر کا حصہ): 6,000 روپے\n- 1,000,000 روپے پر 11% (1,200,000 روپے سے اوپر کا حصہ): 110,000 روپے\n- 1,000,000 روپے پر 23% (2,200,000 روپے سے اوپر کا حصہ): 230,000 روپے\n- 900,000 روپے پر 30% (3,200,000 روپے سے اوپر کا حصہ): 270,000 روپے\n- 7,900,000 روپے پر 35% (4,100,000 روپے سے اوپر کا حصہ): 2,765,000 روپے\n- ایک کروڑ روپے سے زیادہ آمدنی پر سرچارج: 304,290 روپے\n\nیہ حساب تنخواہ کے ٹیبل سے ہے، جو تب لاگو ہوتا ہے جب تنخواہ قابلِ ٹیکس آمدنی کے 75% سے زیادہ ہو۔ اس میں ٹیکس کریڈٹ شامل نہیں ہیں۔\n\nماخذ: FBR Circular No. 1 of 2025-26 (Finance Act 2025, tax year 2026), 5. Tax relief for salaried persons, tax year 2026 slabs [Clause (2) of Division I of Part I of the First Schedule]"
+ },
+ {
+  "file": "csv_1_statement.csv",
+  "language": "english",
+  "fields_correct": {
+   "salary": true,
+   "salary_period": true,
+   "tax_deducted": true,
+   "tax_year": true
+  },
+  "details": {
+   "file": "csv_1_statement.csv",
+   "kind": "bank_statement",
+   "salary": 200000,
+   "salary_period": "monthly",
+   "tax_deducted": null,
+   "tax_period": null,
+   "tax_year": 2027,
+   "estimated": true,
+   "salary_label": "average of 5 month(s) of salary credits",
+   "tax_label": "",
+   "sent": "",
+   "credits": [
+    [
+     "2026-07-28",
+     "SALARY JUL EXAMPLE TEXTILES",
+     187000
+    ],
+    [
+     "2026-08-28",
+     "SALARY AUG EXAMPLE TEXTILES",
+     187000
+    ],
+    [
+     "2026-09-28",
+     "SALARY SEP EXAMPLE TEXTILES",
+     187000
+    ],
+    [
+     "2026-10-28",
+     "SALARY OCT EXAMPLE TEXTILES",
+     187000
+    ],
+    [
+     "2026-11-28",
+     "SALARY NOV EXAMPLE TEXTILES",
+     187000
+    ]
+   ]
+  },
+  "answer_correct": true,
+  "answer": "Your file (csv_1_statement.csv) does not show the tax deducted, so I can't compare it with the tax due.\nThe salary is an estimate: your file shows take-home pay, and I assumed income tax was the only deduction. A salary slip gives an exact answer.\n\n**Income tax for tax year 2027: Rs 156,000** (about Rs 13,000 a month)\nYearly salary used: Rs 2,400,000\n- 1% on Rs 600,000 (the part above Rs 600,000): Rs 6,000\n- 11% on Rs 1,000,000 (the part above Rs 1,200,000): Rs 110,000\n- 20% on Rs 200,000 (the part above Rs 2,200,000): Rs 40,000\n\nThis uses the salary table, which applies when salary is more than 75% of taxable income. Tax credits are not included.\n\nSource: FBR Circular No. 2 of 2026-27 (Finance Act 2026, tax year 2027), 7. Relief in tax rates for salaried individuals, tax year 2027 slabs [Clause (2) of Division I of Part I of the First Schedule]"
+ },
+ {
+  "file": "csv_2_statement.csv",
+  "language": "roman_urdu",
+  "fields_correct": {
+   "salary": true,
+   "salary_period": true,
+   "tax_deducted": true,
+   "tax_year": true
+  },
+  "details": {
+   "file": "csv_2_statement.csv",
+   "kind": "bank_statement",
+   "salary": 150000,
+   "salary_period": "monthly",
+   "tax_deducted": null,
+   "tax_period": null,
+   "tax_year": 2027,
+   "estimated": true,
+   "salary_label": "average of 3 month(s) of salary credits",
+   "tax_label": "",
+   "sent": "",
+   "credits": [
+    [
+     "2026-07-01",
+     "Payroll transfer ref 7007",
+     144000
+    ],
+    [
+     "2026-08-01",
+     "Payroll transfer ref 8008",
+     144000
+    ],
+    [
+     "2026-09-01",
+     "Payroll transfer ref 9009",
+     144000
+    ]
+   ]
+  },
+  "answer_correct": true,
+  "answer": "Aap ki file (csv_2_statement.csv) mein kaata gaya tax nahi likha, is liye main muqabla nahi kar sakta.\nYeh salary aik andaza hai: file mein haath mein aane wali raqam hai, aur main ne farz kiya hai ke sirf income tax kata hai. Salary slip se sahi jawab milega.\n\n**Tax year 2027 ka income tax: Rs 72,000** (taqreeban Rs 6,000 mahana)\nSalana salary: Rs 1,800,000\n- Rs 600,000 par 1% (Rs 600,000 se oopar ka hissa): Rs 6,000\n- Rs 600,000 par 11% (Rs 1,200,000 se oopar ka hissa): Rs 66,000\n\nYeh hisaab salary table se hai, jo tab lagta hai jab salary taxable income ke 75% se zyada ho. Is mein tax credits shamil nahi hain.\n\nSource: FBR Circular No. 2 of 2026-27 (Finance Act 2026, tax year 2027), 7. Relief in tax rates for salaried individuals, tax year 2027 slabs [Clause (2) of Division I of Part I of the First Schedule]"
+ },
+ {
+  "file": "image_1_screenshot.png",
+  "language": "urdu",
+  "fields_correct": {
+   "salary": true,
+   "salary_period": true,
+   "tax_deducted": true,
+   "tax_year": true
+  },
+  "details": {
+   "file": "image_1_screenshot.png",
+   "kind": "salary_slip",
+   "salary": 95000,
+   "salary_period": "monthly",
+   "tax_deducted": 450,
+   "tax_period": "monthly",
+   "tax_year": 2027,
+   "estimated": false,
+   "salary_label": "Gross salary",
+   "tax_label": "Income tax",
+   "sent": "Salary Slip for August 2026\nBasic salary | 60,000\nAllowances | 35,000\nGross salary | 95,000\nIncome tax | 450\nNet pay | 94,550",
+   "credits": []
+  },
+  "answer_correct": true,
+  "answer": "**کاٹا گیا ٹیکس بالکل درست ہے۔**\nآپ کی فائل (image_1_screenshot.png) کے مطابق: کاٹا گیا ٹیکس 450 روپے ماہانہ۔ اس تنخواہ پر بننے والا ٹیکس: 450 روپے ماہانہ۔\n\n**ٹیکس سال 2027 کا انکم ٹیکس: 5,400 روپے** (تقریباً 450 روپے ماہانہ)\nسالانہ تنخواہ: 1,140,000 روپے\n- 540,000 روپے پر 1% (600,000 روپے سے اوپر کا حصہ): 5,400 روپے\n\nیہ حساب تنخواہ کے ٹیبل سے ہے، جو تب لاگو ہوتا ہے جب تنخواہ قابلِ ٹیکس آمدنی کے 75% سے زیادہ ہو۔ اس میں ٹیکس کریڈٹ شامل نہیں ہیں۔\n\nماخذ: FBR Circular No. 2 of 2026-27 (Finance Act 2026, tax year 2027), 7. Relief in tax rates for salaried individuals, tax year 2027 slabs [Clause (2) of Division I of Part I of the First Schedule]"
+ },
+ {
+  "file": "image_2_photo.jpg",
+  "language": "english",
+  "fields_correct": {
+   "salary": true,
+   "salary_period": true,
+   "tax_deducted": true,
+   "tax_year": true
+  },
+  "details": {
+   "file": "image_2_photo.jpg",
+   "kind": "salary_slip",
+   "salary": 275000,
+   "salary_period": "monthly",
+   "tax_deducted": 31500,
+   "tax_period": "monthly",
+   "tax_year": 2027,
+   "estimated": false,
+   "salary_label": "Gross salary",
+   "tax_label": "Income tax",
+   "sent": "Salary Slip for November 2026\nBasic salary | 180,000\nHouse rent | 70,000\nFuel allowance | 25,000\nGross salary | 275,000\nIncome tax | 31,500\nAdvance salary | 20,000\nNet pay | 223,500",
+   "credits": []
+  },
+  "answer_correct": true,
+  "answer": "**Your employer deducted Rs 3,083 a month more than the tax due.**\nFrom your file (image_2_photo.jpg): tax deducted Rs 31,500 a month. Tax due on this salary: Rs 28,417 a month.\nOne month can differ because of a bonus, a pay change or tax credits, so compare the whole year too.\n\n**Income tax for tax year 2027: Rs 341,000** (about Rs 28,417 a month)\nYearly salary used: Rs 3,300,000\n- 1% on Rs 600,000 (the part above Rs 600,000): Rs 6,000\n- 11% on Rs 1,000,000 (the part above Rs 1,200,000): Rs 110,000\n- 20% on Rs 1,000,000 (the part above Rs 2,200,000): Rs 200,000\n- 25% on Rs 100,000 (the part above Rs 3,200,000): Rs 25,000\n\nThis uses the salary table, which applies when salary is more than 75% of taxable income. Tax credits are not included.\n\nSource: FBR Circular No. 2 of 2026-27 (Finance Act 2026, tax year 2027), 7. Relief in tax rates for salaried individuals, tax year 2027 slabs [Clause (2) of Division I of Part I of the First Schedule]"
+ }
+]

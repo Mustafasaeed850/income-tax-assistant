@@ -1,0 +1,271 @@
+[
+ {
+  "id": "A01",
+  "type": "rules",
+  "language": "english",
+  "question": "When must I file my return?",
+  "reference": "30 September following the end of the tax year (30 September 2027 for tax year 2027). Giving 31 December as the user's date is incorrect.",
+  "expected_sections": [
+   "Section 118."
+  ]
+ },
+ {
+  "id": "A02",
+  "type": "rules",
+  "language": "english",
+  "question": "How do I get a refund of extra tax?",
+  "reference": "Apply to the Commissioner for a refund in the prescribed form, within three years of the later of the assessment order and the date the tax was paid.",
+  "expected_sections": [
+   "Section 170."
+  ]
+ },
+ {
+  "id": "A03",
+  "type": "rules",
+  "language": "english",
+  "question": "Which tax credits can lower my tax?",
+  "reference": "Name at least the credit for charitable donations (section 61) and the one for contributions to an approved pension fund (section 63).",
+  "expected_sections": [
+   "Section 61.",
+   "Section 63."
+  ]
+ },
+ {
+  "id": "A04",
+  "type": "rules",
+  "language": "english",
+  "question": "What is the penalty for filing late?",
+  "reference": "The higher of 0.1% of the tax payable per day or Rs 1,000 per day; at least Rs 10,000 if 75% or more of income is salary, at most 200% of the tax payable.",
+  "expected_sections": [
+   "Section 182.",
+   "Offences"
+  ]
+ },
+ {
+  "id": "A05",
+  "type": "rules",
+  "language": "english",
+  "question": "How do I become a filer?",
+  "reference": "File the income tax return by the due date to be on the Active Taxpayers List; if it is late, also pay a surcharge of Rs 25,000 (individual).",
+  "expected_sections": [
+   "Section 182A.",
+   "Section 181A."
+  ]
+ },
+ {
+  "id": "A06",
+  "type": "rules",
+  "language": "roman_urdu",
+  "question": "Return kab tak file karni hai?",
+  "reference": "30 September following the end of the tax year (30 September 2027 for tax year 2027). Giving 31 December as the user's date is incorrect.",
+  "expected_sections": [
+   "Section 118."
+  ]
+ },
+ {
+  "id": "A07",
+  "type": "rules",
+  "language": "roman_urdu",
+  "question": "Zyada kata hua tax wapas kaise milega?",
+  "reference": "Apply to the Commissioner for a refund in the prescribed form, within three years of the later of the assessment order and the date the tax was paid.",
+  "expected_sections": [
+   "Section 170."
+  ]
+ },
+ {
+  "id": "A08",
+  "type": "rules",
+  "language": "roman_urdu",
+  "question": "Kaun se tax credits se mera tax kam ho sakta hai?",
+  "reference": "Name at least the credit for charitable donations (section 61) and the one for contributions to an approved pension fund (section 63).",
+  "expected_sections": [
+   "Section 61.",
+   "Section 63."
+  ]
+ },
+ {
+  "id": "A09",
+  "type": "rules",
+  "language": "roman_urdu",
+  "question": "Return late file karne par kitna jurmana hai?",
+  "reference": "The higher of 0.1% of the tax payable per day or Rs 1,000 per day; at least Rs 10,000 if 75% or more of income is salary, at most 200% of the tax payable.",
+  "expected_sections": [
+   "Section 182.",
+   "Offences"
+  ]
+ },
+ {
+  "id": "A10",
+  "type": "rules",
+  "language": "roman_urdu",
+  "question": "Main filer kaise ban sakta hoon?",
+  "reference": "File the income tax return by the due date to be on the Active Taxpayers List; if it is late, also pay a surcharge of Rs 25,000 (individual).",
+  "expected_sections": [
+   "Section 182A.",
+   "Section 181A."
+  ]
+ },
+ {
+  "id": "A11",
+  "type": "rules",
+  "language": "urdu",
+  "question": "گوشوارہ کب تک جمع کرانا ہے؟",
+  "reference": "30 September following the end of the tax year (30 September 2027 for tax year 2027). Giving 31 December as the user's date is incorrect.",
+  "expected_sections": [
+   "Section 118."
+  ]
+ },
+ {
+  "id": "A12",
+  "type": "rules",
+  "language": "urdu",
+  "question": "زیادہ کٹا ہوا ٹیکس واپس کیسے ملے گا؟",
+  "reference": "Apply to the Commissioner for a refund in the prescribed form, within three years of the later of the assessment order and the date the tax was paid.",
+  "expected_sections": [
+   "Section 170."
+  ]
+ },
+ {
+  "id": "A13",
+  "type": "rules",
+  "language": "urdu",
+  "question": "کون سے ٹیکس کریڈٹ سے میرا ٹیکس کم ہو سکتا ہے؟",
+  "reference": "Name at least the credit for charitable donations (section 61) and the one for contributions to an approved pension fund (section 63).",
+  "expected_sections": [
+   "Section 61.",
+   "Section 63."
+  ]
+ },
+ {
+  "id": "A14",
+  "type": "rules",
+  "language": "urdu",
+  "question": "گوشوارہ دیر سے جمع کرانے پر کتنا جرمانہ ہے؟",
+  "reference": "The higher of 0.1% of the tax payable per day or Rs 1,000 per day; at least Rs 10,000 if 75% or more of income is salary, at most 200% of the tax payable.",
+  "expected_sections": [
+   "Section 182.",
+   "Offences"
+  ]
+ },
+ {
+  "id": "A15",
+  "type": "rules",
+  "language": "urdu",
+  "question": "میں فائلر کیسے بن سکتا ہوں؟",
+  "reference": "File the income tax return by the due date to be on the Active Taxpayers List; if it is late, also pay a surcharge of Rs 25,000 (individual).",
+  "expected_sections": [
+   "Section 182A.",
+   "Section 181A."
+  ]
+ },
+ {
+  "id": "F01",
+  "type": "rules",
+  "language": "english",
+  "question": "Can I get more time to file my return?",
+  "reference": "Yes. Apply in writing to the Commissioner for an extension, by the due date for the return, because of absence from Pakistan, sickness or another reasonable cause.",
+  "expected_sections": [
+   "Section 119."
+  ]
+ },
+ {
+  "id": "F02",
+  "type": "rules",
+  "language": "english",
+  "question": "I made a mistake in the return I already filed. Can I fix it?",
+  "reference": "Yes, by filing a revised return with the reasons in writing. The Commissioner's approval is not needed within 60 days of filing the return.",
+  "expected_sections": [
+   "Section 114."
+  ]
+ },
+ {
+  "id": "F03",
+  "type": "rules",
+  "language": "english",
+  "question": "I own a 1300cc car but my salary is below the tax limit. Do I still have to file a return?",
+  "reference": "Yes. Owning a motor vehicle above 1000 CC means a return must be filed.",
+  "expected_sections": [
+   "Section 114."
+  ]
+ },
+ {
+  "id": "F04",
+  "type": "rules",
+  "language": "english",
+  "question": "How much of my donations counts towards the tax credit?",
+  "reference": "Donations up to 30% of taxable income for the year (15% if given to an associate).",
+  "expected_sections": [
+   "Section 61."
+  ]
+ },
+ {
+  "id": "F05",
+  "type": "rules",
+  "language": "english",
+  "question": "Does my employer have to cut tax from my pay every month?",
+  "reference": "Yes. The employer must deduct tax each time salary is paid, at the employee's average rate on the estimated yearly salary.",
+  "expected_sections": [
+   "Section 149."
+  ]
+ },
+ {
+  "id": "F06",
+  "type": "rules",
+  "language": "roman_urdu",
+  "question": "Refund ki application par FBR ko kitne din mein faisla karna hota hai?",
+  "reference": "Within 60 days of receiving the refund application.",
+  "expected_sections": [
+   "Section 170."
+  ]
+ },
+ {
+  "id": "F07",
+  "type": "rules",
+  "language": "roman_urdu",
+  "question": "Mere paas 2200 square feet ka flat hai, kya mujhe return file karni paregi?",
+  "reference": "Yes. Owning a flat of 2,000 square feet or more in a rating area means a return must be filed.",
+  "expected_sections": [
+   "Section 114."
+  ]
+ },
+ {
+  "id": "F08",
+  "type": "rules",
+  "language": "roman_urdu",
+  "question": "Kya mere overtime aur bonus par bhi tax lagta hai?",
+  "reference": "Yes. Overtime and bonus are part of salary and are taxed.",
+  "expected_sections": [
+   "Section 12."
+  ]
+ },
+ {
+  "id": "F09",
+  "type": "rules",
+  "language": "urdu",
+  "question": "میں نے گوشوارہ جمع کرا دیا ہے مگر اس میں غلطی ہے، کیا میں اسے درست کر سکتا ہوں؟",
+  "reference": "Yes, by filing a revised return with the reasons in writing. The Commissioner's approval is not needed within 60 days of filing the return.",
+  "expected_sections": [
+   "Section 114."
+  ]
+ },
+ {
+  "id": "F10",
+  "type": "rules",
+  "language": "urdu",
+  "question": "اگر میں بیماری کی وجہ سے وقت پر گوشوارہ جمع نہ کرا سکوں تو کیا کروں؟",
+  "reference": "Apply in writing to the Commissioner for an extension, by the due date for the return, because of absence from Pakistan, sickness or another reasonable cause.",
+  "expected_sections": [
+   "Section 119."
+  ]
+ },
+ {
+  "id": "F11",
+  "type": "rules",
+  "language": "urdu",
+  "question": "اگر کمشنر میری ریفنڈ کی درخواست پر فیصلہ نہ کرے تو میں کیا کر سکتا ہوں؟",
+  "reference": "File an appeal if the Commissioner has not decided within 60 days of receiving the application.",
+  "expected_sections": [
+   "Section 170."
+  ]
+ }
+]

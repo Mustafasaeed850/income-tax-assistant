@@ -1,0 +1,142 @@
+[
+ {
+  "id": "H01",
+  "type": "rules",
+  "language": "english",
+  "question": "How much tax is cut from the profit on my savings account?",
+  "reference": "20% for a filer (on the Active Taxpayers List) and 40% for a non-filer, on profit paid by a bank.",
+  "expected_sections": [
+   "151 Profit"
+  ]
+ },
+ {
+  "id": "H02",
+  "type": "rules",
+  "language": "english",
+  "question": "My company gave me an interest-free loan of Rs 800,000. Is it taxed?",
+  "reference": "No. The benefit of an employer's loan is taxed only when the loan is above Rs 1 million.",
+  "expected_sections": [
+   "Section 13."
+  ]
+ },
+ {
+  "id": "H03",
+  "type": "rules",
+  "language": "english",
+  "question": "I have a bank account abroad with 150,000 dollars. Do I have to report anything extra?",
+  "reference": "Yes. A resident individual with foreign assets of US$ 100,000 or more must file a foreign income and assets statement.",
+  "expected_sections": [
+   "Section 116A."
+  ]
+ },
+ {
+  "id": "H04",
+  "type": "rules",
+  "language": "english",
+  "question": "What happens if I don't submit my wealth statement?",
+  "reference": "A penalty of 0.1% of the taxable income per week or Rs 100,000, whichever is higher.",
+  "expected_sections": [
+   "Section 182."
+  ]
+ },
+ {
+  "id": "H05",
+  "type": "rules",
+  "language": "english",
+  "question": "My employer pays my electricity bill at home. Is that taxed?",
+  "reference": "Yes. The fair market value of utilities provided by the employer, less anything the employee pays, is added to salary.",
+  "expected_sections": [
+   "Section 13."
+  ]
+ },
+ {
+  "id": "H06",
+  "type": "rules",
+  "language": "english",
+  "question": "Can other people see what I wrote in my tax return?",
+  "reference": "No. The particulars in a return are confidential and a public servant may not disclose them, apart from exceptions in the law.",
+  "expected_sections": [
+   "Section 216."
+  ]
+ },
+ {
+  "id": "H07",
+  "type": "rules",
+  "language": "roman_urdu",
+  "question": "Main 1000cc ki nayi gaari register karwaun to kitna advance tax lagega?",
+  "reference": "For 851cc to 1000cc: 1% of the value for a filer, 3% for a non-filer.",
+  "expected_sections": [
+   "231B Motor"
+  ]
+ },
+ {
+  "id": "H08",
+  "type": "rules",
+  "language": "roman_urdu",
+  "question": "Main ne kayi saal se return file nahi ki, FBR kitne purane saalon ka notice bhej sakta hai?",
+  "reference": "The last five completed tax years, or the last ten if no return was filed for any of the last five.",
+  "expected_sections": [
+   "Section 114."
+  ]
+ },
+ {
+  "id": "H09",
+  "type": "rules",
+  "language": "roman_urdu",
+  "question": "Kya wealth statement mein biwi ke assets bhi likhne hain?",
+  "reference": "Yes if the spouse is a dependent; otherwise the spouse's assets are not included.",
+  "expected_sections": [
+   "Section 116."
+  ]
+ },
+ {
+  "id": "H10",
+  "type": "rules",
+  "language": "roman_urdu",
+  "question": "Company ki gaari main ghar ke kaamon ke liye bhi chalata hoon, kya is par tax hai?",
+  "reference": "Yes. If the employer's vehicle is wholly or partly for private use, a prescribed amount is added to taxable salary.",
+  "expected_sections": [
+   "Section 13."
+  ]
+ },
+ {
+  "id": "H11",
+  "type": "rules",
+  "language": "urdu",
+  "question": "کیا مجھے ویلتھ اسٹیٹمنٹ میں اپنے چھوٹے بچوں کے اثاثے بھی دکھانے ہوں گے؟",
+  "reference": "Yes. Assets and liabilities of minor children are included.",
+  "expected_sections": [
+   "Section 116."
+  ]
+ },
+ {
+  "id": "H12",
+  "type": "rules",
+  "language": "urdu",
+  "question": "ایف بی آر نے گوشوارہ جمع کرانے کا نوٹس بھیجا ہے، میرے پاس کتنے دن ہیں؟",
+  "reference": "30 days from the date the notice is served, or another period given in the notice or allowed by the Commissioner.",
+  "expected_sections": [
+   "Section 114."
+  ]
+ },
+ {
+  "id": "H13",
+  "type": "rules",
+  "language": "urdu",
+  "question": "میں نان فائلر ہوں، بینک میرے منافع پر کتنا ٹیکس کاٹے گا؟",
+  "reference": "40% of the profit on a bank account or deposit.",
+  "expected_sections": [
+   "151 Profit"
+  ]
+ },
+ {
+  "id": "H14",
+  "type": "rules",
+  "language": "urdu",
+  "question": "میری ماہانہ تنخواہ پر ٹیکس کمپنی کس حساب سے کاٹتی ہے؟",
+  "reference": "At the employee's average rate of tax on the estimated salary income for the whole tax year.",
+  "expected_sections": [
+   "Section 149."
+  ]
+ }
+]

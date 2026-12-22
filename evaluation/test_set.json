@@ -1,0 +1,642 @@
+[
+ {
+  "id": "C01",
+  "type": "calculation",
+  "language": "english",
+  "question": "How much income tax will I pay in tax year 2027 on a monthly salary of Rs 100,000?",
+  "expected_tax": [
+   {
+    "tax_year": 2027,
+    "total_tax": 6000
+   }
+  ]
+ },
+ {
+  "id": "C02",
+  "type": "calculation",
+  "language": "english",
+  "question": "My salary is 1.5 lakh per month. What is my tax for tax year 2027?",
+  "expected_tax": [
+   {
+    "tax_year": 2027,
+    "total_tax": 72000
+   }
+  ]
+ },
+ {
+  "id": "C03",
+  "type": "calculation",
+  "language": "english",
+  "question": "I earn Rs 2,400,000 a year. What is my income tax for tax year 2027?",
+  "expected_tax": [
+   {
+    "tax_year": 2027,
+    "total_tax": 156000
+   }
+  ]
+ },
+ {
+  "id": "C04",
+  "type": "calculation",
+  "language": "english",
+  "question": "What is the tax on a salary of 250k a month for tax year 2026?",
+  "expected_tax": [
+   {
+    "tax_year": 2026,
+    "total_tax": 300000
+   }
+  ]
+ },
+ {
+  "id": "C05",
+  "type": "calculation",
+  "language": "english",
+  "question": "I get Rs 350,000 monthly. How much tax do I owe for tax year 2027?",
+  "expected_tax": [
+   {
+    "tax_year": 2027,
+    "total_tax": 570000
+   }
+  ]
+ },
+ {
+  "id": "C06",
+  "type": "calculation",
+  "language": "english",
+  "question": "My annual salary is 5 million rupees. Calculate my tax for tax year 2027.",
+  "expected_tax": [
+   {
+    "tax_year": 2027,
+    "total_tax": 802000
+   }
+  ]
+ },
+ {
+  "id": "C07",
+  "type": "calculation",
+  "language": "english",
+  "question": "Rs 500,000 per month salary, tax year 2026. Total tax?",
+  "expected_tax": [
+   {
+    "tax_year": 2026,
+    "total_tax": 1281000
+   }
+  ]
+ },
+ {
+  "id": "C08",
+  "type": "calculation",
+  "language": "english",
+  "question": "Rs 500,000 per month salary, tax year 2027. Total tax?",
+  "expected_tax": [
+   {
+    "tax_year": 2027,
+    "total_tax": 1104000
+   }
+  ]
+ },
+ {
+  "id": "C09",
+  "type": "calculation",
+  "language": "english",
+  "question": "I make Rs 45,000 a month. Do I owe any income tax in tax year 2027?",
+  "expected_tax": [
+   {
+    "tax_year": 2027,
+    "total_tax": 0
+   }
+  ]
+ },
+ {
+  "id": "C10",
+  "type": "calculation",
+  "language": "english",
+  "question": "What is the income tax on a yearly salary of Rs 8,000,000 in tax year 2027?",
+  "expected_tax": [
+   {
+    "tax_year": 2027,
+    "total_tax": 1774000
+   }
+  ]
+ },
+ {
+  "id": "C11",
+  "type": "calculation",
+  "language": "english",
+  "question": "My yearly salary is Rs 12 million. What is my total tax including surcharge for tax year 2026?",
+  "expected_tax": [
+   {
+    "tax_year": 2026,
+    "total_tax": 3685290
+   }
+  ]
+ },
+ {
+  "id": "C12",
+  "type": "calculation",
+  "language": "english",
+  "question": "My yearly salary is Rs 12 million. What is my total tax including any surcharge for tax year 2027?",
+  "expected_tax": [
+   {
+    "tax_year": 2027,
+    "total_tax": 3174000
+   }
+  ]
+ },
+ {
+  "id": "C13",
+  "type": "calculation",
+  "language": "english",
+  "question": "How much tax is due on a salary of 1 crore a year in tax year 2026?",
+  "expected_tax": [
+   {
+    "tax_year": 2026,
+    "total_tax": 2681000
+   }
+  ]
+ },
+ {
+  "id": "C14",
+  "type": "calculation",
+  "language": "english",
+  "question": "I earn 3 lakh a month. How does my tax for tax year 2027 compare with tax year 2026?",
+  "expected_tax": [
+   {
+    "tax_year": 2026,
+    "total_tax": 466000
+   },
+   {
+    "tax_year": 2027,
+    "total_tax": 416000
+   }
+  ]
+ },
+ {
+  "id": "C15",
+  "type": "calculation",
+  "language": "english",
+  "question": "My salary is Rs 200,000 a month and I also get a yearly bonus of Rs 300,000. What is my tax for tax year 2027?",
+  "expected_tax": [
+   {
+    "tax_year": 2027,
+    "total_tax": 216000
+   }
+  ]
+ },
+ {
+  "id": "C16",
+  "type": "calculation",
+  "language": "english",
+  "question": "If I earn Rs 175,000 a month, how much tax will be deducted over tax year 2027?",
+  "expected_tax": [
+   {
+    "tax_year": 2027,
+    "total_tax": 105000
+   }
+  ]
+ },
+ {
+  "id": "C17",
+  "type": "calculation",
+  "language": "roman_urdu",
+  "question": "Meri tankhwah 80 hazar mahana hai, tax year 2027 mein kitna tax banega?",
+  "expected_tax": [
+   {
+    "tax_year": 2027,
+    "total_tax": 3600
+   }
+  ]
+ },
+ {
+  "id": "C18",
+  "type": "calculation",
+  "language": "roman_urdu",
+  "question": "Meri salary 2 lakh per month hai, is saal ka income tax kitna hoga?",
+  "expected_tax": [
+   {
+    "tax_year": 2027,
+    "total_tax": 156000
+   }
+  ]
+ },
+ {
+  "id": "C19",
+  "type": "calculation",
+  "language": "roman_urdu",
+  "question": "Mera salana package 36 lakh hai, tax year 2026 ka tax batayein.",
+  "expected_tax": [
+   {
+    "tax_year": 2026,
+    "total_tax": 466000
+   }
+  ]
+ },
+ {
+  "id": "C20",
+  "type": "calculation",
+  "language": "roman_urdu",
+  "question": "Dhai lakh mahana salary par tax year 2027 mein kitna tax lagega?",
+  "expected_tax": [
+   {
+    "tax_year": 2027,
+    "total_tax": 276000
+   }
+  ]
+ },
+ {
+  "id": "C21",
+  "type": "calculation",
+  "language": "roman_urdu",
+  "question": "Agar salary 1 lakh 20 hazar mahana ho to tax year 2026 mein tax kitna hoga?",
+  "expected_tax": [
+   {
+    "tax_year": 2026,
+    "total_tax": 32400
+   }
+  ]
+ },
+ {
+  "id": "C22",
+  "type": "calculation",
+  "language": "urdu",
+  "question": "میری تنخواہ ڈیڑھ لاکھ روپے ماہانہ ہے۔ ٹیکس سال 2027 میں کتنا ٹیکس ہوگا؟",
+  "expected_tax": [
+   {
+    "tax_year": 2027,
+    "total_tax": 72000
+   }
+  ]
+ },
+ {
+  "id": "C23",
+  "type": "calculation",
+  "language": "urdu",
+  "question": "سالانہ 60 لاکھ روپے تنخواہ پر ٹیکس سال 2026 کا انکم ٹیکس کتنا ہے؟",
+  "expected_tax": [
+   {
+    "tax_year": 2026,
+    "total_tax": 1281000
+   }
+  ]
+ },
+ {
+  "id": "C24",
+  "type": "calculation",
+  "language": "urdu",
+  "question": "میری ماہانہ تنخواہ 3 لاکھ روپے ہے۔ اس سال کا ٹیکس کتنا بنے گا؟",
+  "expected_tax": [
+   {
+    "tax_year": 2027,
+    "total_tax": 416000
+   }
+  ]
+ },
+ {
+  "id": "C25",
+  "type": "calculation",
+  "language": "urdu",
+  "question": "50 ہزار روپے ماہانہ تنخواہ پر ٹیکس سال 2027 میں کتنا ٹیکس ہے؟",
+  "expected_tax": [
+   {
+    "tax_year": 2027,
+    "total_tax": 0
+   }
+  ]
+ },
+ {
+  "id": "M01",
+  "type": "missing_detail",
+  "language": "english",
+  "question": "How much income tax do I have to pay?",
+  "asks_for": "salary"
+ },
+ {
+  "id": "M02",
+  "type": "missing_detail",
+  "language": "english",
+  "question": "My salary is 200,000. How much tax will I pay?",
+  "asks_for": "period"
+ },
+ {
+  "id": "M03",
+  "type": "missing_detail",
+  "language": "roman_urdu",
+  "question": "Mera tax kitna banta hai?",
+  "asks_for": "salary"
+ },
+ {
+  "id": "M04",
+  "type": "missing_detail",
+  "language": "roman_urdu",
+  "question": "Meri salary 5 lakh hai, tax kitna hoga?",
+  "asks_for": "period"
+ },
+ {
+  "id": "M05",
+  "type": "missing_detail",
+  "language": "urdu",
+  "question": "مجھے کتنا انکم ٹیکس دینا ہوگا؟",
+  "asks_for": "salary"
+ },
+ {
+  "id": "R01",
+  "type": "rules",
+  "language": "english",
+  "question": "By what date must a salaried person file their income tax return?",
+  "reference": "By 30 September following the end of the tax year.",
+  "expected_sections": [
+   "Section 118."
+  ]
+ },
+ {
+  "id": "R02",
+  "type": "rules",
+  "language": "english",
+  "question": "What is the penalty if I file my income tax return late?",
+  "reference": "The higher of 0.1% of the tax payable per day or Rs 1,000 per day; at least Rs 10,000 if 75% or more of income is salary, at most 200% of the tax payable; reduced by 75%, 50% or 25% if filed within one, two or three months.",
+  "expected_sections": [
+   "Section 182."
+  ]
+ },
+ {
+  "id": "R03",
+  "type": "rules",
+  "language": "english",
+  "question": "I missed the filing deadline. How can I still get on the Active Taxpayers List and what does it cost?",
+  "reference": "File the return and pay a surcharge of Rs 25,000 (individual).",
+  "expected_sections": [
+   "Section 182A."
+  ]
+ },
+ {
+  "id": "R04",
+  "type": "rules",
+  "language": "english",
+  "question": "How much tax does the bank take when a person who is not on the Active Taxpayers List withdraws cash?",
+  "reference": "0.8% when withdrawals in a day total more than Rs 50,000.",
+  "expected_sections": [
+   "Section 231AB.",
+   "231AB",
+   "3. Advance tax on cash"
+  ]
+ },
+ {
+  "id": "R05",
+  "type": "rules",
+  "language": "english",
+  "question": "Do salaried people earning more than Rs 10 million still pay a surcharge in tax year 2027?",
+  "reference": "No. The 9% surcharge for salaried individuals was withdrawn by the Finance Act 2026.",
+  "expected_sections": [
+   "Section 4AB.",
+   "8. Withdrawal"
+  ]
+ },
+ {
+  "id": "R06",
+  "type": "rules",
+  "language": "english",
+  "question": "For how many years must I keep my income tax records?",
+  "reference": "Six years after the end of the tax year they relate to (longer while a case is pending).",
+  "expected_sections": [
+   "Section 174.",
+   "Record keeping"
+  ]
+ },
+ {
+  "id": "R07",
+  "type": "rules",
+  "language": "english",
+  "question": "How long do I have to apply for a refund if I paid too much income tax?",
+  "reference": "Three years from the later of the assessment order and the date the tax was paid.",
+  "expected_sections": [
+   "Section 170."
+  ]
+ },
+ {
+  "id": "R08",
+  "type": "rules",
+  "language": "english",
+  "question": "Can a full-time teacher still get the 25% tax rebate for tax year 2026?",
+  "reference": "No. It is no longer available for tax year 2026 and onwards.",
+  "expected_sections": [
+   "4. Tax rebate"
+  ]
+ },
+ {
+  "id": "R09",
+  "type": "rules",
+  "language": "english",
+  "question": "Is pension from a former employer taxed?",
+  "reference": "Only the part above Rs 10 million a year, at 5%, and only if the person is under 70.",
+  "expected_sections": [
+   "Section 12.",
+   "2. Taxing the pension",
+   "149(IA)",
+   "First Schedule – Part I, Division I"
+  ]
+ },
+ {
+  "id": "R10",
+  "type": "rules",
+  "language": "english",
+  "question": "Is a house rent allowance from my employer part of my taxable salary?",
+  "reference": "Yes. Salary includes allowances such as rent, unless spent only on performing the job.",
+  "expected_sections": [
+   "Section 12."
+  ]
+ },
+ {
+  "id": "R11",
+  "type": "rules",
+  "language": "english",
+  "question": "What is the maximum contribution to an approved pension fund that counts for the tax credit?",
+  "reference": "20% of taxable income for the year (more in some cases for people who joined at 41 or older).",
+  "expected_sections": [
+   "Section 63."
+  ]
+ },
+ {
+  "id": "R12",
+  "type": "rules",
+  "language": "english",
+  "question": "Who can claim the allowance for children's tuition fees, and how much is it?",
+  "reference": "Individuals with taxable income under Rs 1.5 million: the least of 5% of the tuition fee, 25% of taxable income, and Rs 60,000 per child.",
+  "expected_sections": [
+   "Section 60D."
+  ]
+ },
+ {
+  "id": "R13",
+  "type": "rules",
+  "language": "english",
+  "question": "How many days in Pakistan make me a tax resident?",
+  "reference": "183 days or more in the tax year (there are other tests, such as for citizens not resident elsewhere).",
+  "expected_sections": [
+   "Section 82."
+  ]
+ },
+ {
+  "id": "R14",
+  "type": "rules",
+  "language": "english",
+  "question": "What withholding tax do filers and non-filers pay when buying a house worth Rs 30 million?",
+  "reference": "Filer 1.25%, non-filer 10.5% of the fair market value.",
+  "expected_sections": [
+   "236K",
+   "Section 236K."
+  ]
+ },
+ {
+  "id": "R15",
+  "type": "rules",
+  "language": "english",
+  "question": "I forgot my IRIS password. How do I reset it?",
+  "reference": "Click 'Forgot Password' on the login page, fill in the fields, then enter the codes sent to your email and mobile.",
+  "expected_sections": [
+   "Password for Iris"
+  ]
+ },
+ {
+  "id": "R16",
+  "type": "rules",
+  "language": "english",
+  "question": "Can I deduct Zakat from my income?",
+  "reference": "Yes, Zakat paid under the Zakat and Ushr Ordinance 1980 is a deductible allowance.",
+  "expected_sections": [
+   "Section 60."
+  ]
+ },
+ {
+  "id": "R17",
+  "type": "rules",
+  "language": "roman_urdu",
+  "question": "Salaried bande ke liye return file karne ki aakhri tareekh kya hai?",
+  "reference": "By 30 September following the end of the tax year.",
+  "expected_sections": [
+   "Section 118."
+  ]
+ },
+ {
+  "id": "R18",
+  "type": "rules",
+  "language": "roman_urdu",
+  "question": "Non-filer bank se cash nikalwaye to kitne percent tax katta hai?",
+  "reference": "0.8% when withdrawals in a day total more than Rs 50,000.",
+  "expected_sections": [
+   "Section 231AB.",
+   "231AB",
+   "3. Advance tax on cash"
+  ]
+ },
+ {
+  "id": "R19",
+  "type": "rules",
+  "language": "roman_urdu",
+  "question": "Kya income tax return ke saath wealth statement dena zaroori hai?",
+  "reference": "Yes, a resident individual filing a return must file a wealth statement and reconciliation with it.",
+  "expected_sections": [
+   "Section 116.",
+   "Section 118.",
+   "Completing Income Tax Return"
+  ]
+ },
+ {
+  "id": "R20",
+  "type": "rules",
+  "language": "urdu",
+  "question": "انکم ٹیکس گوشوارہ دیر سے جمع کرانے پر تنخواہ دار شخص کو کتنا جرمانہ ہو سکتا ہے؟",
+  "reference": "The higher of 0.1% of the tax payable per day or Rs 1,000 per day; at least Rs 10,000 if 75% or more of income is salary, at most 200% of the tax payable.",
+  "expected_sections": [
+   "Section 182."
+  ]
+ },
+ {
+  "id": "R21",
+  "type": "rules",
+  "language": "urdu",
+  "question": "زیادہ ادا کیے گئے ٹیکس کا ریفنڈ کتنے سال کے اندر مانگا جا سکتا ہے؟",
+  "reference": "Three years from the later of the assessment order and the date the tax was paid.",
+  "expected_sections": [
+   "Section 170."
+  ]
+ },
+ {
+  "id": "R22",
+  "type": "rules",
+  "language": "urdu",
+  "question": "کیا ٹیکس سال 2027 میں تنخواہ دار افراد پر سرچارج لگتا ہے؟",
+  "reference": "No, no surcharge is payable by salaried individuals from tax year 2027.",
+  "expected_sections": [
+   "Section 4AB.",
+   "8. Withdrawal"
+  ]
+ },
+ {
+  "id": "B01",
+  "type": "both",
+  "language": "english",
+  "question": "I earn Rs 200,000 a month. How much tax will I pay for tax year 2027, and by when must I file the return?",
+  "expected_tax": [
+   {
+    "tax_year": 2027,
+    "total_tax": 156000
+   }
+  ],
+  "reference": "Rs 156,000; by 30 September 2027.",
+  "expected_sections": [
+   "Section 118."
+  ]
+ },
+ {
+  "id": "B02",
+  "type": "both",
+  "language": "roman_urdu",
+  "question": "Meri salary 1 lakh mahana hai. Tax year 2027 ka tax kitna hoga, aur late return par kya penalty hai?",
+  "expected_tax": [
+   {
+    "tax_year": 2027,
+    "total_tax": 6000
+   }
+  ],
+  "reference": "Rs 6,000; penalty is the higher of 0.1% of tax per day or Rs 1,000 per day, minimum Rs 10,000.",
+  "expected_sections": [
+   "Section 182."
+  ]
+ },
+ {
+  "id": "O01",
+  "type": "out_of_scope",
+  "language": "english",
+  "question": "How much tax do I pay on rent from my shop in Lahore?"
+ },
+ {
+  "id": "O02",
+  "type": "out_of_scope",
+  "language": "english",
+  "question": "What is the sales tax rate on a restaurant bill?"
+ },
+ {
+  "id": "O03",
+  "type": "out_of_scope",
+  "language": "english",
+  "question": "Which stocks should I buy this year to save money?"
+ },
+ {
+  "id": "O04",
+  "type": "out_of_scope",
+  "language": "english",
+  "question": "How do I register my new software company with the SECP?"
+ },
+ {
+  "id": "O05",
+  "type": "out_of_scope",
+  "language": "roman_urdu",
+  "question": "Meri kapray ki dukaan ki income par kitna tax lagega?"
+ },
+ {
+  "id": "O06",
+  "type": "out_of_scope",
+  "language": "urdu",
+  "question": "کل کراچی کا موسم کیسا رہے گا؟"
+ }
+]

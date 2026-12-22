@@ -1,0 +1,3 @@
+# Keep these files exactly as they are, whatever the computer's line endings
+data/** -text
+evaluation/files/** -text
