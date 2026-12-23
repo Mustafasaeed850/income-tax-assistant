@@ -1,15 +1,23 @@
 # Agentic Income-Tax Assistant for Salaried Taxpayers in Pakistan
 
-atomcamp AI Bootcamp final project (NLP / LLM track). Built in December 2026.
+Ask how much income tax you owe on your salary, or upload a salary slip and see whether your employer deducted the right amount. It works in English, Urdu and Roman Urdu, and every answer links to the official FBR document.
 
-| Stage | Status |
-|---|---|
-| Days 1–2: FBR documents, knowledge base, tax calculator | Done |
-| Days 3–4: 60-question test set, LangGraph agent, two baselines, Urdu | Done |
-| Day 5: data integration (email, Word, PDF, CSV, images) | Done; 10 of 10 made-up files read correctly |
-| Day 6: evaluation of the three systems | Done |
-| Day 7: Streamlit app, error analysis | Done |
-| Day 8: report, slides, demo | Report done (`report/Final_Project_Report.pdf`); slides ready |
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
+![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?style=flat&logo=langgraph&logoColor=white)
+![OpenAI API](https://img.shields.io/badge/OpenAI%20API-412991?style=flat)
+![Chroma](https://img.shields.io/badge/Chroma-FC521F?style=flat)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat&logo=streamlit&logoColor=white)
+![pytest](https://img.shields.io/badge/pytest-0A9EDC?style=flat&logo=pytest&logoColor=white)
+
+![The app: ask a question or check a salary slip](report/images/start.jpg)
+
+**Results**
+
+- **New questions:** 13 of 14 right. A plain RAG system gets 8 of 14.
+- **Calculations:** 25 of 25 right, because Python works out the tax and not the language model.
+- **60 questions used while building it:** 60 right. That number is optimistic, see [Results](#results).
+
+Final project of the atomcamp AI Bootcamp (NLP / LLM track), December 2026. The full report is in [`report/Final_Project_Report.pdf`](report/Final_Project_Report.pdf).
 
 ## Set up
 

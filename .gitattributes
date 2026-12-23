@@ -1,3 +1,7 @@
 # Keep these files exactly as they are, whatever the computer's line endings
 data/** -text
 evaluation/files/** -text
+
+# Downloaded documents and the report are not code of this project
+data/** linguist-vendored
+report/** linguist-documentation
