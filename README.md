@@ -159,3 +159,7 @@ Run it again with `.venv\Scripts\python -m evaluation.run_evaluation`, or add `a
 The 10 test files are clean, made-up samples in English. Automatic tests also cover sideways photos, scans with a printed footer, forwarded emails and several bank layouts. Real slips vary more, so check the values shown. One file is used at a time.
 
 The calculator uses the salary table, which applies when salary is more than 75% of taxable income. It treats the amount entered as taxable income and does not apply tax credits. This is general information, not professional tax advice.
+
+## License
+
+The code is under the [MIT License](LICENSE). The FBR documents in `data/raw` belong to their publishers.
