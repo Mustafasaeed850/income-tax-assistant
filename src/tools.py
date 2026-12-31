@@ -52,6 +52,7 @@ def start(name, given=None):
     """Opens a tool at the end of the chat. given: a sentence, or {field: rupees}, that fills in its form."""
     state = st.session_state
     state.tools.pop(name, None)
+    state.opened_tools = state.get("opened_tools", 0) + 1
     state.tools[name] = len(state.messages)                     # how many messages stand above it
     if not (isinstance(given, dict) and "read" in given):       # papers from the chat: the answer above the form is read first
         state.opened = name
@@ -205,7 +206,7 @@ def menu():
 def picker():
     """The same tools as a short list, above the question box of a chat."""
     t = TOOLS_TEXT[language()]
-    with st.popover(t["all_tools"], icon=":material/apps:"):
+    with st.popover(t["all_tools"], icon=":material/apps:", key=f"more-{st.session_state.get('opened_tools', 0)}"):        # a new key closes the list after a choice
         for group, names in GROUPS.items():
             st.caption(t["groups"][group])
             for name in names:
