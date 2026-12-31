@@ -1,0 +1,701 @@
+"""The screens of the tools on the start page. The sums are in planner.py, the law in law_changes.py and law_graph.py."""
+import html
+import os
+import re
+from dataclasses import replace
+from datetime import date
+
+import altair as alt
+import pandas as pd
+import streamlit as st
+
+from src import fill, law_changes, law_graph, learning, local_mode, memory, notice, payroll_file, planner, search_model, slip_model, trap_chat, traps, voice
+from src.agent import current_tax_year
+from src.file_intake import SUPPORTED, FileError, file_error, read_pay_file, read_text
+from src.style import COLOURS
+from src.tax_calculator import SLABS, calculate_tax, parse_amount
+from src.tools_text import MONTHS, TOOLS_TEXT
+
+ICONS = {"letter": "edit_document", "simulator": "tune", "notice": "mail", "year": "calendar_month", "return": "assignment_turned_in", "budget": "account_balance_wallet", "savings": "savings", "offers": "compare_arrows", "payroll": "groups", "traps": "crisis_alert", "changes": "difference", "map": "account_tree", "meaning": "manage_search", "learned": "school"}
+EXAMPLE = "Employee,Gross Salary,Income Tax\nE-101,150000,6000\nE-102,300000,38833\nE-103,95000,0\n"
+SHOWN_EDITS = 5
+
+
+def language():
+    return st.session_state.language
+
+
+def rs(n):
+    return f"Rs {n:,}"
+
+
+def amounts(typed):
+    """{name: text} -> {name: rupees}, or None with a message if one is not an amount. Empty means 0."""
+    try:
+        return {name: parse_amount(text) if text.strip() else 0 for name, text in typed.items()}
+    except ValueError:
+        st.error(TOOLS_TEXT[language()]["bad_amount"], icon=":material/error:")
+        return None
+
+
+def this_year():
+    return current_tax_year() if current_tax_year() in SLABS else max(SLABS)
+
+
+def tax_year(key):
+    years = sorted(SLABS, reverse=True)
+    return st.radio(TOOLS_TEXT[language()]["tax_year"], years, years.index(this_year()), key=key, horizontal=True)
+
+
+def fill_in(t, name, fields, period="monthly", private=True):
+    """Fills a form from a sentence, a voice note or photos. fields: {what it is: (label, key of the widget)}. The user then checks the form."""
+    state, note = st.session_state, f"filled-{name}"
+    with st.expander(t["fill_title"], icon=":material/photo_camera:", expanded=note not in state), st.form(f"fill-{name}", clear_on_submit=True, border=False):
+        said = st.text_input(t["fill_say"], placeholder=t["fill_examples"].get(name, t["fill_examples"]["budget"]), key=f"fill-text-{name}")
+        files = st.file_uploader(t["fill_files"], [s[1:] for s in SUPPORTED if s != ".csv"], accept_multiple_files=True, key=f"fill-files-{name}")
+        audio = None if private else st.audio_input(t["fill_voice"], key=f"fill-voice-{name}")
+        st.caption(t["fill_private"] if private else t["fill_note"])
+        go = st.form_submit_button(t["fill_go"], icon=":material/edit:")
+    if go:
+        with st.spinner(t["fill_reading"]):
+            read = _read_into(t, name, set(fields), period, said, files, audio)
+        for what, value in read["found"].items():
+            state[fields[what][1]] = value if what == "children" else f"{value:,}"
+        state[note] = read
+        st.rerun()
+    if not (read := state.get(note)):
+        return
+    if read["heard"]:
+        st.markdown(f"{t['fill_heard']} *{read['heard']}*")
+    if read["found"]:
+        st.success(t["fill_done"].format(items=", ".join(f"{fields[what][0]}: {value:,}" for what, value in read["found"].items())), icon=":material/check_circle:")
+    for file in read["failed"]:
+        st.warning(t["fill_failed"].format(file=file), icon=":material/warning:")
+    for n, (words, value) in enumerate(read["unplaced"]):
+        choice = st.selectbox(t["fill_which"].format(n=value, words=words), [f for f in fields if f != "children"], None, format_func=lambda f: fields[f][0], key=f"fill-which-{name}-{n}-{value}")
+        if choice:
+            read["unplaced"].pop(n)
+            read["found"][choice] = read["found"].get(choice, 0) + value
+            state[fields[choice][1]] = f"{read['found'][choice]:,}"
+            if choice in fill.WORDS and memory.ready() and (word := learning.learn_word(words, choice)):
+                st.toast(t["word_learned"].format(word=word, field=fields[choice][0]), icon=":material/school:")
+            st.rerun()
+    if not read["found"] and not read["failed"] and not read["unplaced"]:
+        st.warning(t["fill_nothing"], icon=":material/warning:")
+
+
+def _read_into(t, name, fields, period, said, files, audio):
+    read = {"found": {}, "unplaced": [], "failed": [], "heard": ""}
+    if audio:
+        try:
+            read["heard"] = voice.transcribe(audio.getvalue(), language=language(), hint=voice.FORM_HINT)
+        except Exception:                          # the online service refused or is offline; the photos and the sentence still count
+            read["failed"].append(t["fill_voice"])
+
+    def add(found, unplaced):
+        for what, value in found.items():
+            read["found"][what] = read["found"].get(what, 0) + value
+        read["unplaced"] += unplaced
+
+    sides = name == "offers"                       # two salaries: the first file or half of the sentence is the first one
+    for n, file in enumerate(files or []):
+        try:
+            text = read_text(file.name, file.getvalue())
+        except Exception:                          # a damaged or unreadable file
+            read["failed"].append(file.name)
+            continue
+        found, unplaced = fill.read_paper(text, {"salary", "bonus"} if sides else fields, period, slip_model.read)
+        if not found and not unplaced:
+            read["failed"].append(file.name)
+        add({f"{what}{min(n, 1)}": value for what, value in found.items()} if sides else found, unplaced)
+    for text in filter(None, (said, read["heard"])):
+        if sides:
+            for n, half in enumerate(fill.two_halves(text)):
+                found, unplaced = fill.read_sentence(half, {"salary", "bonus"})
+                if "salary" not in found and unplaced:
+                    found["salary"] = unplaced.pop(0)[1]
+                add({f"{what}{n}": value for what, value in found.items()}, unplaced)
+        else:
+            add(*fill.read_sentence(text, fields, period))
+        if "children" in fields and (m := fill.CHILDREN.search(text)):
+            read["found"]["children"] = min(20, int(m[1]))
+    return read
+
+
+def menu():
+    """The tools as buttons on the start page. Returns the one that was chosen."""
+    t, chosen = TOOLS_TEXT[language()], []
+
+    def card(place, name):
+        title, hint = t["names"][name]
+        if place.button(f"**{title}**  \n{hint}", key=f"tool-{name}", icon=f":material/{ICONS[name]}:", width="stretch"):
+            chosen.append(name)
+    with st.container(key="tools-check"):
+        st.subheader(t["groups"]["check"], anchor=False)
+        for column, name in zip([*st.columns(2), *st.columns(2)], ("year", "return", "payroll", "letter")):
+            card(column, name)
+    with st.container(key="tools-plan"):
+        st.subheader(t["groups"]["plan"], anchor=False)
+        card(st, "traps")
+        for column, name in zip([*st.columns(2), *st.columns(2)], ("budget", "savings", "offers", "simulator")):
+            card(column, name)
+    with st.container(key="tools-law"):
+        st.subheader(t["groups"]["law"], anchor=False)
+        for column, name in zip(st.columns(3), ("notice", "changes", "map")):
+            card(column, name)
+    with st.container(key="tools-smart"):
+        st.subheader(t["groups"]["smart"], anchor=False)
+        for column, name in zip(st.columns(2), ("meaning",) if os.environ.get("TAX_APP_ONLINE") else ("meaning", "learned")):
+            card(column, name)
+    return chosen[0] if chosen else None
+
+
+def show(name, private):
+    title, hint = TOOLS_TEXT[language()]["names"][name]
+    st.header(title, anchor=False)
+    st.markdown(hint)
+    SCREENS[name](TOOLS_TEXT[language()], private)
+
+
+# ---------- Salaries ----------
+
+def offers(t, private):
+    fill_in(t, "offers", {f"{what}{n}": (f"{t[side]}, {t[label]}", f"offer-{what}-{n}") for n, side in enumerate(("first", "second")) for what, label in (("salary", "monthly_salary"), ("bonus", "yearly_bonus"))}, private=private)
+    with st.form("offers"):
+        year, typed = tax_year("offers-year"), {}
+        for n, (column, name) in enumerate(zip(st.columns(2), ("first", "second"))):
+            with column:
+                st.markdown(f"**{t[name]}**")
+                typed[f"salary{n}"] = st.text_input(t["monthly_salary"], key=f"offer-salary-{n}", placeholder="150,000")
+                typed[f"bonus{n}"] = st.text_input(t["yearly_bonus"], key=f"offer-bonus-{n}", placeholder="0")
+        go = st.form_submit_button(t["calculate"], type="primary")
+    if not go or not (a := amounts(typed)):
+        return
+    if not a["salary0"] or not a["salary1"]:
+        st.error(t["bad_amount"], icon=":material/error:")
+        return
+    both = [planner.offer(a[f"salary{n}"], a[f"bonus{n}"], year) for n in (0, 1)]
+    gap = both[1].take_home - both[0].take_home
+    st.success(t["offer_result"].format(better=t["order"][gap > 0], month=abs(gap), year=abs((both[1].yearly - both[1].tax) - (both[0].yearly - both[0].tax)))
+               if gap else t["offer_same"], icon=":material/check_circle:")
+    for column, name, o in zip(st.columns(2), ("first", "second"), both):
+        with column, st.container(border=True):
+            st.metric(f"{t[name]}: {t['take_home']}", rs(o.take_home))
+            st.markdown(f"{t['tax_year_total']}: **{rs(o.tax)}**  \n{t['share']}: **{100 * o.tax / o.yearly:.1f}%**")
+
+
+def savings(t, private):
+    fill_in(t, "savings", {"salary": (t["yearly_salary"], "saving-yearly_salary"), "children": (t["children"], "saving-children"),
+                           **{name: (t[name], f"saving-{name}") for name in ("zakat", "donations", "pension", "tuition")}}, "yearly", private)
+    with st.form("savings"):
+        year = tax_year("savings-year")
+        names = ["yearly_salary", "zakat", "donations", "pension", "tuition"]
+        columns = st.columns(2)
+        typed = {name: columns[n % 2].text_input(t[name], key=f"saving-{name}", placeholder="0") for n, name in enumerate(names)}
+        children = columns[1].number_input(t["children"], 0, 20, key="saving-children")
+        go = st.form_submit_button(t["calculate"], type="primary")
+    if go and (a := amounts(typed)):
+        salary = a.pop("yearly_salary")
+        if not salary:
+            st.error(t["bad_amount"], icon=":material/error:")
+            return
+        s = planner.savings(salary, year, children=children, **a)
+        for column, label, value in zip(st.columns(3), ("before", "after", "saved"), (s.before, s.after, s.before - s.after)):
+            column.metric(t[label], rs(value))
+        limits = {"zakat": t["no_limit"], "tuition": t["tuition_limit"], "donations": rs(s.donation_limit), "pension": rs(s.pension_limit)}
+        more = {"donations": rs(s.donation_more), "pension": rs(s.pension_more)}
+        law = {"zakat": "60", "tuition": "60D", "donations": "61", "pension": "63"}
+        st.table([dict(zip(t["savings_table"], (label, rs(getattr(s, name)), limits[name], more.get(name, "-"), law[name]))) for name, label in t["savings_rows"].items()], hide_index=True)
+    if not planner.limits_are_current():
+        st.warning(t["old_limits"], icon=":material/warning:")
+    st.caption(t["savings_note"])
+
+
+# ---------- A monthly budget ----------
+
+def budget(t, private):
+    fill_in(t, "budget", {"salary": (t["monthly_salary"], "budget-salary"), "goal": (t["goal"], "budget-goal"), "children": (t["children"], "budget-children"),
+                          **{name: (label, f"budget-{name}") for group in ("spending", "lowers_tax_items") for name, label in t[group].items()}}, private=private)
+    with st.form("budget"):
+        year = tax_year("budget-year")
+        left, right = st.columns(2)
+        typed = {"salary": left.text_input(t["monthly_salary"], key="budget-salary", placeholder="150,000"),
+                 "goal": right.text_input(t["goal"], key="budget-goal", placeholder="0")}
+        for heading, group in ((t["spending_heading"], "spending"), (t["lowers_tax"], "lowers_tax_items")):
+            st.markdown(f"**{heading}**")
+            columns = st.columns(2)
+            for n, (name, label) in enumerate(t[group].items()):
+                typed[name] = columns[n % 2].text_input(label, key=f"budget-{name}", placeholder="0")
+        children = st.number_input(t["children"], 0, 20, key="budget-children")
+        go = st.form_submit_button(t["calculate"], type="primary")
+    if go and (a := amounts(typed)):
+        salary, goal = a.pop("salary"), a.pop("goal")
+        if not salary:
+            st.error(t["bad_amount"], icon=":material/error:")
+            return
+        b = planner.budget(salary, a, goal, year, children)
+        for column, label, value in zip(st.columns(3), ("take_home", "spent", "left"), (b.take_home, b.spent, b.left)):
+            column.metric(t[label], rs(value))
+        if b.left >= goal:
+            st.success(t["budget_fits"].format(n=b.left - goal), icon=":material/check_circle:")
+        else:
+            st.warning(t["budget_short"].format(n=goal - b.left, needed=b.needed), icon=":material/warning:")
+        if lower := [t["lowers_tax_items"][name] for name in planner.LOWERS_TAX if getattr(b.saved, name)]:
+            st.info(t["budget_tax"].format(n=b.saved.before - b.saved.after, items=", ".join(lower)), icon=":material/savings:")
+        labels = {**t["spending"], **t["lowers_tax_items"]}
+        _budget_chart(t, {t["tax_word"]: salary - b.take_home, **{labels[name]: value for name, value in a.items() if value}, t["left"]: max(0, b.left)}, salary)
+        st.caption(t["budget_note"])
+
+
+def _budget_chart(t, parts, salary):
+    """Where the salary goes: the tax first, then the largest expense first, then what is left."""
+    tax, *spending, left = parts.items()
+    order = [tax, *sorted(spending, key=lambda p: -p[1]), left]
+    data = pd.DataFrame([{"part": name, "rs": value, "text": f"{rs(value)} ({value / salary:.0%})", "tax": name == tax[0]} for name, value in order])
+    bars = alt.Chart(data).encode(y=alt.Y("part:N", sort=list(data["part"]), title=None, axis=alt.Axis(labelLimit=220)),
+                                  x=alt.X("rs:Q", title=None, axis=None, scale=alt.Scale(domain=[0, int(data["rs"].max() * 1.35) or 1])),
+                                  tooltip=[alt.Tooltip("part:N", title=" "), alt.Tooltip("text:N", title="Rs")])
+    st.altair_chart((bars.mark_bar(cornerRadiusEnd=4, size=18).encode(color=alt.condition("datum.tax", alt.value(COLOURS["tax"]), alt.value(COLOURS["kept"])))
+                     + bars.mark_text(align="left", dx=6, color=COLOURS["text"], fontSize=13).encode(text="text:N")).properties(height=34 * len(data) + 10))
+
+
+def simulator(t, private):
+    """Change the slabs and see what happens to the tax."""
+    st.info(t["sim_note"], icon=":material/science:")
+    year = tax_year("sim-year")
+    start = pd.DataFrame([(low, rate) for low, _, rate in SLABS[year]], columns=["above", "rate"])
+    left, right = st.columns([2, 1])
+    with left:
+        table = st.data_editor(start, key=f"sim-slabs-{year}", num_rows="dynamic", hide_index=True, width="stretch", column_config={
+            "above": st.column_config.NumberColumn(t["sim_above"], min_value=0, step=1, format="localized", required=True),
+            "rate": st.column_config.NumberColumn(t["sim_rate"], min_value=0, max_value=100, step=0.5, format="%g%%", required=True)})
+    with right:
+        a = amounts({"salary": st.text_input(t["monthly_salary"], "200,000", key="sim-salary")})
+    if a is None:
+        return
+    if not a["salary"]:
+        st.error(t["bad_amount"], icon=":material/error:")
+        return
+    try:
+        slabs = planner.check_slabs([(int(row.above), float(row.rate)) for row in table.dropna().itertuples()])
+    except planner.SlabError as error:
+        st.error(t["sim_errors"][error.args[0]], icon=":material/error:")
+        return
+
+    def both(monthly):
+        return round(calculate_tax(monthly * 12, year).total_tax / 12), round(planner.tax_with(slabs, monthly * 12, year) / 12)
+
+    now, then = both(a["salary"])
+    for column, label, value in zip(st.columns(3), ("sim_now", "sim_then", "sim_change"), (rs(now), rs(then), f"Rs {then - now:+,}")):
+        column.metric(t[label], value)
+    points = sorted({*range(0, 1_000_001, 25_000), *([a["salary"]] if a["salary"] <= 1_000_000 else [])})
+    data = pd.DataFrame([{"salary": m, "kind": t[kind], "rs": value} for m in points for kind, value in zip(("sim_now", "sim_then"), both(m))])
+    kinds = [t["sim_now"], t["sim_then"]]
+    st.altair_chart(alt.Chart(data).mark_line(strokeWidth=2).encode(
+        x=alt.X("salary:Q", title=t["monthly_salary"], axis=alt.Axis(format=",.0f", tickCount=6)),
+        y=alt.Y("rs:Q", title=t["sim_axis"], axis=alt.Axis(format=",.0f", tickCount=5)),
+        color=alt.Color("kind:N", sort=kinds, title=None, legend=alt.Legend(orient="top", labelLimit=300), scale=alt.Scale(domain=kinds, range=[COLOURS["kept"], COLOURS["tax"]])),
+        strokeDash=alt.StrokeDash("kind:N", sort=kinds, legend=None, scale=alt.Scale(domain=kinds, range=[[1, 0], [6, 4]])),
+        tooltip=[alt.Tooltip("salary:Q", title=t["monthly_salary"], format=","), alt.Tooltip("kind:N", title=" "), alt.Tooltip("rs:Q", title="Rs", format=",")]).properties(height=300))
+    st.table([dict(zip(t["sim_table"], (f"{m:,}", f"{x:,}", f"{y:,}", f"{y - x:+,}"))) for m in (50_000, 100_000, 150_000, 200_000, 300_000, 500_000, 1_000_000) for x, y in [both(m)]], hide_index=True)
+
+
+# ---------- Traps in the law ----------
+
+def trap_finder(t, private):
+    """Leaves the report in session_state["trap"] for the chat below it (ask_about_traps in app.py)."""
+    words, state = t["trap"], st.session_state
+    fill_in(t, "traps", {"salary": (t["monthly_salary"], "trap-salary"), "bonus": (t["yearly_bonus"], "trap-bonus"), "children": (t["children"], "trap-children")}, private=private)
+    with st.form("traps"):
+        year = tax_year("trap-year")
+        columns = st.columns(2)
+        labels = {"salary": t["monthly_salary"], "bonus": t["yearly_bonus"], "other": words["other"], "zakat": words["zakat"], "tuition": words["tuition"]}
+        typed = {name: columns[n % 2].text_input(label, key=f"trap-{name}", placeholder="0", help=words["other_help"] if name == "other" else None)
+                 for n, (name, label) in enumerate(labels.items())}
+        children = columns[1].number_input(t["children"], 0, 20, key="trap-children")
+        go = st.form_submit_button(words["find"], type="primary")
+    if go:
+        state.pop("trap", None)
+        if (a := amounts(typed)) and a["salary"]:
+            bonus = a.pop("bonus")
+            state["trap"] = traps.report(traps.Facts(year, **a | {"salary": a["salary"] * 12 + bonus}, children=children), bonus), bonus
+        elif a:
+            st.error(t["bad_amount"], icon=":material/error:")
+    if "trap" not in state:
+        st.caption(words["note"])
+        return
+    r, _ = state["trap"]
+    ahead = {x.what: x for x in r.ahead}
+    space = [rs(ahead[what].last - getattr(r.facts, what)) if what in ahead else words["no_trap"] for what in ("salary", "other")]
+    for column, label, value in zip([*st.columns(2), *st.columns(2)], words["metrics"], (rs(r.tax.total), rs(r.in_hand), *space)):
+        column.metric(label, value)
+    (st.error if r.inside else st.success)(trap_chat.position(t, r), icon=":material/crisis_alert:" if r.inside else ":material/check_circle:")
+    if r.inside:
+        st.subheader(words["ways_title"], anchor=False)
+        st.markdown("\n".join(f"- {way}" for way in trap_chat.ways(t, r)) or words["no_way"])
+    else:
+        st.markdown("\n".join(f"- {line}" for line in trap_chat.room(t, r)))
+    if shown := next(iter(r.inside or sorted(r.ahead, key=lambda x: x.last - getattr(r.facts, x.what))), None):
+        _trap_chart(words, r, shown)
+        st.markdown(words["rules"][shown.rule])
+        if passage := traps.law(shown.rule):
+            _passage(t, passage)
+    st.subheader(words["lowest_title"], anchor=False)
+    st.markdown(trap_chat.lowest(t, r))
+    st.caption(words["note"])
+
+
+def _trap_chart(words, r, trap):
+    """What is left in hand around the trap, as one amount grows."""
+    here, name = getattr(r.facts, trap.what), words["what"][trap.what]
+    side = max(trap.until - trap.last, 1000)
+    low, high = max(0, min(here, trap.last - side)), max(here, trap.until + side)
+    points = sorted({*range(low, high + 1, max(1, (high - low) // 60)), trap.last, trap.last + 1, here})
+    data = pd.DataFrame([{"x": x, "rs": traps.in_hand(replace(r.facts, **{trap.what: x}))} for x in points])
+    axes = dict(x=alt.X("x:Q", title=f"{name}, {words['chart'][1]}", scale=alt.Scale(domain=[low, high], nice=False), axis=alt.Axis(format=",.0f", tickCount=5)),
+                y=alt.Y("rs:Q", title=words["chart"][0], scale=alt.Scale(zero=False), axis=alt.Axis(format=",.0f", tickCount=5)),
+                tooltip=[alt.Tooltip("x:Q", title=name, format=","), alt.Tooltip("rs:Q", title=words["chart"][0], format=",")])
+    line = alt.Chart(data).mark_line(strokeWidth=2.5, color=COLOURS["kept"]).encode(**axes)
+    drop = alt.Chart(data[data.x.isin([trap.last, trap.last + 1])]).mark_line(strokeWidth=4, color=COLOURS["removed"]).encode(**axes)
+    you = alt.Chart(data[data.x == here].assign(you=words["chart"][2])).encode(**axes)
+    st.altair_chart((line + drop + you.mark_point(size=110, filled=True, opacity=1, color=COLOURS["text"])
+                     + you.mark_text(dy=-16, fontSize=14, fontWeight="bold", color=COLOURS["text"]).encode(text="you:N")).properties(height=300))
+    st.caption(words["chart_note"].format(what=name))
+
+
+def _passage(t, passage):
+    with st.expander(t["notice_law"].format(section=passage["section"])), st.container(key="ltr-notice"):
+        before, line, after = passage["text"].split("\n", 1)[-1].partition(passage["key_line"])
+        st.html(f'<p class="passage">{html.escape(before)}<mark>{html.escape(line)}</mark>{html.escape(after)}</p>')
+        st.markdown(f"[{t['open_page'].format(n=passage['page'])}]({passage['url']}#page={passage['page']})")
+
+
+# ---------- A letter to the employer ----------
+
+def letter(t, private):
+    fill_in(t, "letter", {"salary": (t["monthly_salary"], "letter-salary"), "tax": (t["letter_deducted"], "letter-tax")}, private=private)
+    facts = st.session_state.get("facts")
+    part = {"monthly": 1, "yearly": 12}
+    known = lambda amount, period: f"{round(amount / part[period]):,}" if facts and amount is not None and period in part else ""
+    year = tax_year("letter-year")
+    names, columns = MONTHS[language()], st.columns(3)
+    salary = columns[0].text_input(t["monthly_salary"], known(facts and facts.salary, facts and facts.salary_period), key="letter-salary", placeholder="300,000")
+    deducted = columns[1].text_input(t["letter_deducted"], known(facts and facts.tax_deducted, facts and facts.tax_period), key="letter-tax", placeholder="45,000")
+    month = columns[2].selectbox(t["letter_month"], range(12), ((facts and facts.month or date.today().month) - 7) % 12, format_func=names.__getitem__, key="letter-month")
+    if not salary.strip() or not deducted.strip() or not (a := amounts({"salary": salary, "deducted": deducted})):
+        return
+    if not a["salary"]:
+        st.error(t["bad_amount"], icon=":material/error:")
+        return
+    text = planner.employer_letter(a["salary"], a["deducted"], year, MONTHS["english"][month])
+    if not text:
+        st.success(t["letter_right"], icon=":material/check_circle:")
+        return
+    gap = a["deducted"] - calculate_tax(a["salary"] * 12, year).monthly_tax
+    st.warning(_result(t, planner.verdict(gap), gap, planner.cause(a["salary"], a["deducted"], year)), icon=":material/warning:")
+    with st.container(key="ltr-letter"):
+        st.code(text, language=None, wrap_lines=True)
+    st.download_button(t["letter_download"], text, "letter-to-employer.txt", "text/plain", icon=":material/download:")
+    st.caption(t["letter_note"])
+
+
+# ---------- A notice from FBR ----------
+
+def fbr_notice(t, private):
+    state, kinds = st.session_state, list(notice.KINDS)
+    st.caption(":material/lock: " + t["notice_private"])
+    files = st.file_uploader(t["notice_file"], [s[1:] for s in SUPPORTED if s != ".csv"], key="notice-file", accept_multiple_files=True)
+    if files and state.get("notice_name") != (name := " ".join(f.file_id for f in files)):
+        try:
+            with st.spinner(""):
+                state.notice = notice.read("\n".join(read_text(f.name, f.getvalue()) for f in files))
+        except Exception:                                   # whatever is wrong with the file, the kind can still be chosen by hand
+            state.notice = notice.Notice()
+        state.notice_name = name
+    found = state.get("notice") or notice.Notice()
+    if files and not found.section:
+        st.warning(t["notice_unknown"], icon=":material/warning:")
+    elif files:
+        st.markdown(t["notice_check"])
+    key = state.get("notice_name", "")                      # a new notice fills the fields again
+    left, right = st.columns(2)
+    section = left.selectbox(t["notice_kind"], kinds, kinds.index(found.section) if found.section else None,
+                             format_func=lambda s: f"{t['notice_kinds'][notice.KINDS[s][0]][0]} ({s})", key=f"notice-kind-{key}")
+    if not section:
+        return
+    year = right.selectbox(t["tax_year"], range(date.today().year + 1, 2014, -1), None if not found.tax_year else date.today().year + 1 - found.tax_year, key=f"notice-year-{key}")
+    dated = left.date_input(t["notice_dated"], found.dated, key=f"notice-dated-{key}", format="DD/MM/YYYY")
+    deadline = right.date_input(t["notice_deadline"], found.deadline, key=f"notice-deadline-{key}", format="DD/MM/YYYY")
+    n = replace(found, section=section, cited=found.cited if section == found.section else "", dated=dated, deadline=deadline, tax_year=year)
+    _, meaning, to_do = t["notice_kinds"][notice.KINDS[section][0]]
+    if deadline:
+        days = (deadline - date.today()).days
+        text = t["days_left"].format(n=days) if days > 0 else t["last_day"] if days == 0 else t["days_late"].format(n=-days)
+        (st.info if days > 7 else st.warning if days >= 0 else st.error)(text + (" " + t["deadline_law"] if found.from_law and deadline == found.deadline else ""), icon=":material/event:")
+    st.subheader(t["notice_meaning"], anchor=False)
+    st.markdown(meaning)
+    st.markdown("\n".join(f"- {step}" for step in to_do))
+    if passage := notice.law(section):
+        _passage(t, passage)
+    st.subheader(t["notice_reply"], anchor=False)
+    stance = st.radio(t["notice_stance"], notice.STANCES, format_func=lambda s: t["stances"][s], horizontal=True, key="notice-stance")
+    reason = st.text_area(t["notice_reason"], key="notice-reason", placeholder=t["notice_reason_hint"])
+    letter = notice.reply(n, stance, reason)
+    with st.container(key="ltr-letter"):
+        st.code(letter, language=None, wrap_lines=True)
+    st.download_button(t["notice_download"], letter, "reply-to-notice.txt", "text/plain", icon=":material/download:")
+    st.warning(t["notice_note"], icon=":material/warning:")
+
+
+# ---------- A whole year ----------
+
+def _reason(t, cause):
+    return "" if cause is None else t["causes"]["none"] if cause == "none" else t["causes"]["old"].format(year=cause)
+
+
+def _result(t, kind, difference, cause):
+    text = t["verdicts"][kind].format(n=abs(difference))
+    return f"{text} ({_reason(t, cause)})" if cause is not None else text
+
+
+def _chart(t, months, names):
+    """Deducted beside due, month by month."""
+    data = pd.DataFrame([{"month": names[m.number], "kind": kind, "rs": value} for m in months for kind, value in ((t["deducted"], m.deducted), (t["due"], m.due))])
+    st.altair_chart(alt.Chart(data).mark_bar(cornerRadiusEnd=4, size=14).encode(
+        x=alt.X("month:N", sort=names, title=None, axis=alt.Axis(labelAngle=-40)), xOffset=alt.XOffset("kind:N", sort=[t["deducted"], t["due"]]),
+        y=alt.Y("rs:Q", title="Rs", axis=alt.Axis(format=",.0f", tickCount=5)),
+        color=alt.Color("kind:N", sort=[t["deducted"], t["due"]], title=None, legend=alt.Legend(orient="top"),
+                        scale=alt.Scale(domain=[t["deducted"], t["due"]], range=[COLOURS["tax"], COLOURS["kept"]])),
+        tooltip=[alt.Tooltip("month:N", title=" "), alt.Tooltip("kind:N", title="  "), alt.Tooltip("rs:Q", title="Rs", format=",")]).properties(height=280))
+
+
+def whole_year(t, private):
+    state, names = st.session_state, MONTHS[language()]
+    state.setdefault("year_rows", [[None, None, None] for _ in range(12)])
+    state.setdefault("year_table", 0)
+    year = tax_year("whole-year")
+    with st.expander(t["same_every_month"]), st.form("fill"):
+        left, right = st.columns(2)
+        typed = {"salary": left.text_input(t["monthly_salary"], placeholder="150,000"), "tax": right.text_input(t["monthly_tax"], placeholder="6,000")}
+        if st.form_submit_button(t["fill"]) and (a := amounts(typed)) and a["salary"]:
+            state.year_rows, state.year_table, state.year_result = [[a["salary"], None, a["tax"]] for _ in range(12)], state.year_table + 1, None
+            st.rerun()
+    files = st.file_uploader(t["slips"], [s[1:] for s in SUPPORTED if s != ".csv"], accept_multiple_files=True, key=f"slips-{state.year_table}")
+    if files:
+        _read_slips(files, year, private)
+    for problem in state.pop("slip_problems", []):
+        st.warning(problem, icon=":material/warning:")
+    st.markdown(t["year_hint"])
+    table = pd.DataFrame(state.year_rows, columns=t["year_table"][1:], dtype="Int64")
+    table.insert(0, t["year_table"][0], names)
+    number = st.column_config.NumberColumn(min_value=0, max_value=10 ** 9, step=1, format="localized")
+    edited = st.data_editor(table, hide_index=True, disabled=[t["year_table"][0]], num_rows="fixed", height=460, placeholder="", key=f"year-{state.year_table}-{language()}",
+                            column_config={name: number for name in t["year_table"][1:]})
+    if st.button(t["check_year"], type="primary"):
+        rows = [[None if pd.isna(v) else int(v) for v in row] for row in edited[t["year_table"][1:]].itertuples(index=False)]
+        state.year_result = planner.year_check([(s, b or 0, d or 0) if s else None for s, b, d in rows], year), year
+    if state.get("year_result") and state.year_result[1] == year:
+        _year_result(t, state.year_result[0], year, names, private)
+
+
+def _read_slips(files, year, private):
+    state, failed, other = st.session_state, [], []
+    t = TOOLS_TEXT[language()]
+    rows = [list(row) for row in state.year_rows]
+    with st.spinner(", ".join(f.name for f in files)):
+        for file in files:
+            try:
+                pay = read_pay_file(file.name, file.getvalue(), private)
+            except Exception:                      # a damaged file, or the online service refused; the user types these in
+                failed.append(file.name)
+                continue
+            if pay.tax_year and pay.tax_year != year:
+                other.append(file.name)
+            elif not pay.month or not pay.salary or pay.salary_period != "monthly":
+                failed.append(file.name)
+            else:
+                rows[(pay.month - 7) % 12] = [pay.salary, None, pay.tax_deducted]
+    state.slip_problems = [t[key].format(files=", ".join(names)) for key, names in (("slip_failed", failed), ("slip_year", other)) if names]
+    state.year_rows, state.year_table, state.year_result = rows, state.year_table + 1, None
+    st.rerun()
+
+
+def _year_result(t, result, year, names, private):
+    if not result.months:
+        st.error(t["bad_amount"], icon=":material/error:")
+        return
+    gap = result.deducted - result.due
+    if not result.complete:
+        st.info(t["so_far"].format(due=result.due, deducted=result.deducted), icon=":material/info:")
+    elif planner.verdict(gap) == "same":
+        st.success(t["year_right"], icon=":material/check_circle:")
+    else:
+        st.warning(t[f"year_{planner.verdict(gap)}"].format(n=abs(gap)), icon=":material/warning:")
+    _chart(t, result.months, names)
+    st.table([dict(zip(t["month_table"], (names[m.number], f"{m.deducted:,}", f"{m.due:,}", _result(t, m.verdict, m.deducted - m.due, m.cause)))) for m in result.months], hide_index=True)
+    st.caption(t["year_note"])
+    if not result.complete:
+        return
+    st.subheader(t["return_heading"], anchor=False)
+    st.markdown(t["return_hint"])
+    fill_in(t, "return", {"children": (t["children"], "return-children"), **{name: (t[name], f"return-{name}") for name in ("other_tax", "zakat", "donations", "pension", "tuition")}}, "yearly", private)
+    with st.form("return"):
+        columns = st.columns(2)
+        typed = {name: columns[n % 2].text_input(t[name], key=f"return-{name}", placeholder="0") for n, name in enumerate(("other_tax", "zakat", "donations", "pension", "tuition"))}
+        children = columns[1].number_input(t["children"], 0, 20, key="return-children")
+        go = st.form_submit_button(t["prepare"], type="primary")
+    if go and (a := amounts(typed)) is not None:
+        figures = planner.return_figures(result, year, children=children, **a)
+        rows = [(t["refund"] if name == "balance" and value < 0 else t["figures"][name], abs(value)) for name, value in figures.items()]
+        st.table([dict(zip(t["figure"], (name, f"{value:,}"))) for name, value in rows], hide_index=True)
+        st.download_button(t["download"], planner.to_csv(t["figure"], rows), f"return-figures-{year}.csv", "text/csv", on_click="ignore")
+        st.caption(t["return_note"])
+
+
+# ---------- A payroll ----------
+
+def _plain(text):
+    """Text from a file, with nothing in it read as formatting."""
+    return re.sub(r"([^\w\s])", r"\\\1", text)
+
+
+def payroll(t, private):
+    st.markdown(t["payroll_hint"])
+    year = tax_year("payroll-year")
+    files = st.file_uploader(t["payroll_file"], payroll_file.TYPES, accept_multiple_files=True)
+    typed = st.text_area(t["payroll_paste"], placeholder=EXAMPLE)
+    st.download_button(t["example"], EXAMPLE, "payroll-example.csv", "text/csv", on_click="ignore")
+    if not files and not typed.strip():
+        return
+    source, state = (" ".join(f.file_id for f in files) or typed), st.session_state
+    if state.get("payroll-read", ("",))[0] != source:                 # a scan takes a while, so it is not read again at every click
+        try:
+            with st.spinner(t["fill_reading"]):
+                state["payroll-read"] = source, payroll_file.read_payrolls([(f.name, f.getvalue()) for f in files] or [("pasted.txt", typed.encode())])
+        except Exception as error:
+            st.error(t["payroll_errors"][error.args[0]] if isinstance(error, payroll_file.PayrollError)
+                     else file_error(error.code if isinstance(error, FileError) else "damaged", language()), icon=":material/error:")
+            return
+    read = state["payroll-read"][1]
+    found = planner.audit(read.people, year)
+    wrong = [e for e in found if e.verdict != "same"]
+    for column, label, value in zip(st.columns(4), ("people", "right", "wrong", "net"), (len(found), len(found) - len(wrong), len(wrong), f"Rs {sum(e.deducted - e.due for e in found):+,}")):
+        column.metric(t[label], value)
+    st.caption(t["payroll_read"].format(salary=_plain(read.columns[0]), tax=_plain(read.columns[1])))
+    if read.unread:
+        rows = "".join(f"\n- {_plain(row[:120])}" for row in read.unread[:20])
+        st.warning(t["unread"].format(n=len(read.unread)) + rows + ("\n- ..." if len(read.unread) > 20 else ""), icon=":material/warning:")
+    rows = [(e.name, e.salary, e.deducted, e.due, e.deducted - e.due, _result(t, e.verdict, e.deducted - e.due, None), _reason(t, e.cause))
+            for e in (wrong if st.toggle(t["only_wrong"], value=bool(wrong)) else found)]
+    st.dataframe(pd.DataFrame(rows, columns=t["payroll_table"]), hide_index=True,
+                 column_config={name: st.column_config.NumberColumn(format="localized") for name in t["payroll_table"][1:5]})
+    st.download_button(t["download"], planner.to_csv(t["payroll_table"], rows), f"payroll-check-{year}.csv", "text/csv", on_click="ignore")
+    st.caption(t["payroll_note"])
+
+
+# ---------- The law ----------
+
+@st.cache_data(show_spinner=True)
+def _changes(old, new):
+    return law_changes.compare(old, new)
+
+
+def _change(t, c, url):
+    title = c.title.removeprefix(c.section).strip(" .") or c.section
+    with st.expander(f"**{c.section}** {title[:70]} ({t['kinds'][c.kind]})"), st.container(key=f"ltr-change-{c.kind}-{c.section}"):
+        for before, old, new, after in c.edits[:SHOWN_EDITS]:
+            cut = lambda text: html.escape(text if len(text) < 700 else text[:700] + "...")
+            st.html(f'<p class="edit">{cut(before)} {f"<del>{cut(old)}</del>" if old else ""} {f"<ins>{cut(new)}</ins>" if new else ""} {cut(after)}</p>')
+        if len(c.edits) > SHOWN_EDITS:
+            st.caption(t["more_edits"].format(n=len(c.edits) - SHOWN_EDITS))
+        if url and c.kind != "removed":
+            st.markdown(f"[{t['open_page'].format(n=c.page)}]({url}#page={c.page})")
+
+
+def changes(t, private):
+    (old, old_pdf), (new, new_pdf) = law_changes.versions()
+    found = _changes(old_pdf, new_pdf)
+    count = lambda kind: sum(c.kind == kind for c in found)
+    st.info(t["changes_summary"].format(old=old, new=new, changed=count("changed"), added=count("new"), removed=count("removed")), icon=":material/difference:")
+    st.subheader(t["changes_you"], anchor=False)
+    typed = st.text_input(t["monthly_salary"], "300,000", key="changes-salary")
+    if (a := amounts({"salary": typed})) and a["salary"]:
+        first, second = sorted(SLABS)[-2:]
+        before, after = (calculate_tax(a["salary"] * 12, y).total_tax for y in (first, second))
+        st.markdown(t["changes_result"].format(a=first, b=second, old=before, new=after, n=abs(after - before), way=t["ways"][after > before])
+                    if after != before else t["changes_same"].format(a=first, b=second, new=after))
+    url = next((d["url"] for _, d in law_graph.law_graph().nodes(data=True) if d.get("url")), "")
+    st.subheader(t["changes_mine"], anchor=False)
+    for c in found:
+        if c.personal:
+            _change(t, c, url)
+    if st.toggle(t["changes_rest"]):
+        for c in found:
+            if not c.personal:
+                _change(t, c, url)
+    st.caption(t["changes_note"])
+
+
+def law_map(t, private):
+    graph = law_graph.law_graph()
+    sections = [n for n in graph if n.startswith(("Section", "First Schedule – Part I, Division I")) and graph.degree(n)]
+    state = st.session_state
+    if answered := state.pop("map-answered", None):                    # the sections of the last answer (map_chat in app.py)
+        state["map-marked"] = answered
+        state["map-section"] = next((s for s in answered if s in sections), state["map-section"])
+    chosen = st.selectbox(t["map_choose"], sections, sections.index("Section 149") if "Section 149" in sections else 0,
+                          format_func=lambda n: graph.nodes[n]["title"][:80], key="map-section")
+    marked = state.get("map-marked", [])
+    marked = marked if chosen in marked else [chosen]
+    st.graphviz_chart(law_graph.drawing(marked, limit=10 // len(marked)))
+    st.caption(t["map_note"])
+    node = graph.nodes[chosen]
+    st.markdown(f"[{t['open_page'].format(n=node['page'])}]({node['url']}#page={node['page']})")
+
+
+def meaning(t, private):
+    """The fine-tuned model finds the passages that mean the same as the question."""
+    question = st.text_input(t["meaning_ask"], placeholder=t["meaning_example"], key="meaning-question", max_chars=300)
+    st.caption(t["meaning_note"])
+    if not search_model.available():
+        st.warning(t["meaning_missing"], icon=":material/warning:")
+    elif question.strip():
+        with st.spinner(""):
+            found = local_mode.by_meaning(question, 5)
+        for n, passage in enumerate(found, 1):
+            page = f"#page={passage['page']}" if passage["page"] else ""
+            with st.expander(f"{n}. {passage['section']}", expanded=n == 1), st.container(key=f"ltr-meaning-{n}"):
+                st.markdown(f"[{passage['title']}]({passage['url']}{page})")
+                _, line = local_mode.key_line(passage, local_mode.in_english(question))
+                before, line, after = passage["text"].split("\n", 1)[-1].partition(line) if line else (passage["text"], "", "")
+                st.html(f'<p class="passage">{html.escape(before)}<mark>{html.escape(line)}</mark>{html.escape(after)}</p>')
+
+
+def learned(t, private):
+    """Every mistake in MongoDB, with what the app learned from it."""
+    if not memory.ready():
+        st.warning(t["mongo_off"], icon=":material/database_off:")
+        return
+    mistakes = memory.every()
+    st.success(t["mongo_on"], icon=":material/database:")
+    st.caption(t["learned_note"])
+    if not mistakes:
+        st.info(t["learned_none"], icon=":material/school:")
+    fields = {**t["spending"], **t["lowers_tax_items"], "salary": t["monthly_salary"], "goal": t["goal"], "bonus": t["yearly_bonus"], "tax": t["letter_deducted"], "other_tax": t["other_tax"]}
+    for kind, heading in t["learned_kinds"].items():
+        if not (rows := [m for m in mistakes if m["kind"] == kind]):
+            continue
+        st.subheader(f"{heading} ({len(rows)})", anchor=False)
+        for m in rows:
+            right = (t["topics"][m["right"]] if kind == "topic" else fields.get(m["right"], m["right"]) if kind == "word" else m["right"] if kind == "answer" else
+                     ", ".join(f"{label} = {t['slip_kinds'][what]}" for label, _, what in m["right"] if what in t["slip_kinds"]))
+            with st.container(border=True, horizontal=True, vertical_alignment="center"):
+                said = "" if kind == "slip" else f"**{m['text']}** → "
+                st.markdown(f"{said}{right}  \n:small[{m['at']:%d.%m.%Y}, {t['learned_used' if m['learned'] else 'learned_unused']}]".replace("$", "\\$"), width="stretch")
+                if st.button(t["forget"], key=f"forget-{m['_id']}", icon=":material/delete:"):
+                    with st.spinner(""):
+                        learning.forget(m)
+                    st.rerun()
+
+
+SCREENS = {"traps": trap_finder, "meaning": meaning, "learned": learned, "letter": letter, "simulator": simulator, "notice": fbr_notice, "budget": budget, "offers": offers, "savings": savings, "year": whole_year, "return": whole_year, "payroll": payroll, "changes": changes, "map": law_map}

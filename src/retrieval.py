@@ -1,4 +1,4 @@
-"""Hybrid search over the FBR chunks: BM25 keywords + OpenAI embeddings, merged by reciprocal rank fusion.
+"""Hybrid search over the FBR chunks: BM25 keywords + embeddings, merged by reciprocal rank fusion.
 
 BM25 works without an API key. The vector index needs OPENAI_API_KEY; build it once with:
     python -m src.retrieval
@@ -46,20 +46,28 @@ _opening = Lock()
 
 def vector_store():
     with _opening:                      # Chroma fails if two threads open the same folder at once
-        return _open_store()
+        return _open_store(CHROMA_DIR)
 
 
 @lru_cache
-def _open_store():
+def _open_store(folder):
     from langchain_chroma import Chroma
     from langchain_openai import OpenAIEmbeddings
     return Chroma(collection_name="fbr_income_tax", embedding_function=OpenAIEmbeddings(model=EMBED_MODEL),
-                  persist_directory=CHROMA_DIR, collection_metadata={"hnsw:space": "cosine"})
+                  persist_directory=folder, collection_metadata={"hnsw:space": "cosine"})
 
 
-def build_vector_index():
+def use(chunks_file, chroma_dir):
+    """Search another set of documents from now on (see src/updates.py)."""
+    global CHUNKS_FILE, CHROMA_DIR
+    CHUNKS_FILE, CHROMA_DIR = chunks_file, chroma_dir
+    load_chunks.cache_clear()
+    _bm25.cache_clear()
+
+
+def build_vector_index(chunks=None, store=None):
     """Embed the chunks. Does nothing if the stored index already matches chunks.jsonl."""
-    chunks, store = load_chunks(), vector_store()
+    chunks, store = chunks or load_chunks(), store or vector_store()
     stored = store.get()
     if dict(zip(stored["ids"], stored["documents"])) == {c["chunk_id"]: c["text"] for c in chunks}:
         return 0

@@ -18,6 +18,9 @@ SLABS = {
            (3_200_000, 316_000, 25), (4_100_000, 541_000, 29), (5_600_000, 976_000, 32),
            (7_000_000, 1_424_000, 35)],
 }
+# Division I, clause (1): for people whose salary is 75% of their taxable income or less. Only src/traps.py uses it.
+OTHER_SLABS = {year: [(0, 0, 0), (600_000, 0, 15), (1_200_000, 90_000, 20), (1_600_000, 170_000, 30), (3_200_000, 650_000, 40),
+                      (5_600_000, 1_610_000, 45)] for year in SLABS}
 SURCHARGE_PERCENT = {2026: 9, 2027: 0}
 SURCHARGE_THRESHOLD = 10_000_000
 

@@ -5,5 +5,11 @@ __pycache__/
 .ipynb_checkpoints/
 .env
 user_files/
+# Newer versions of the law that the app downloaded by itself
+data/updates/
+# Downloads and steps of the fine-tuning
+training/work/
+# Models trained with the corrections made on this computer
+data/learned/
 # Presenter's own notes
 report/demo_script.md

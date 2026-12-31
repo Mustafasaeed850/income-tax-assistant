@@ -1,0 +1,458 @@
+{
+ "clear": [
+  [
+   "Loan Balance | 14159\nBasic Sal.: Rs. 316,000/-\nEARNINGS TOTAL: 316,000\nLOAN RECOVERY: Rs 2,900\nGroup Insurance: PKR 1,800\nsecurity deposit: Rs 100\nAdvance Salary: PKR 1,500\nit deduction: PKR 40,535\nTotal Deductions: 46,835\nNet Wages: 269, 165.00\nBank Account | 23776",
+   316000,
+   40535
+  ],
+  [
+   "Basic Pay | PKR 101,000\nMobile Allow. | 29,400\nGross Wages | 130400\nWith. Tax | Rs 30,573\nSECURITY DEPOSIT | 3,300\nnet wages | 96527",
+   130400,
+   30573
+  ],
+  [
+   "Sales Tax | 22754\nBASIC SALARY: PKR 299,000\nMedical Allowance: 113,800\nGross Salary (A): 412,800\nTAXABLE MONTHLY SALARY: 365749\nIncome Tax (Sec 149): 57926\ntotal deductions: 57,926.00\nNET PAYMENT: 354874",
+   365749,
+   57926
+  ],
+  [
+   "Loan Balance | 18001\nBasic Pay | 689,000 | Welfare Fund | Rs 4,400\nCONVEYANCE ALLOWAMRSE56,000/- | TAX DED. | 254344\nLeave Encashment | 104,600 | LATE DEDUCTION | PKR 3,900\nTax Exempt Allowance PKR 193,400 | PF Contribution | PKR 4,800\nGross Package | Rs. 1,043,000/- | Professional Tax | 1200\nLess Deductions | 268,644.00\nNet Wages | 774356\nRebate on Tax | 11612\nDays Worked | 7621",
+   1043000,
+   254344
+  ],
+  [
+   "leave balance | 39639\nBASIC PAY | Rs. 184,000/- | advance salary | PKR 600\nOvertime | 34,900.00 | monthly income tax | Rs 73,684\nHouse Rent Allow. | 62,900 | total deductions | 74284\nTaxable Wages | 276,030.00 | Net Wages | PKR 207,516\nGrade | 7632",
+   276030,
+   73684
+  ],
+  [
+   "Bank Account | 9585\nBasic Pay | PKR 317,000\nEXEMPT MEDICAL | 21,700\nHouse Rent | 131,700.00\nEarnings Total | Rs 470,400\nHEALTH INSURANCE | PKR 5,300\ntax withheld | 69,586.00\nPF CONTRIBUTION | PKR 5,400\nWELFARE FUND | Rs. 2,300/-\nGroup Insurance | 1,500\ntotal deductions | 84,086\nBANK TRANSFER | 386,314\nTax Credit | 19670",
+   470400,
+   69586
+  ],
+  [
+   "employee no | 11580\nBasic Pay PKR 615,000\nMedical AllowanceRs. 232,900/-\nUtilities238400\nTotal Gross Pay PKR 1,086,300\nINC TAX DEDUCTED 102,682\nnet paymentRs 983,618\nTAX YEAR | 28076\nBank Account | 11194",
+   1086300,
+   102682
+  ],
+  [
+   "rebate on tax | 31471\nbasic pay PKR 428,000\nEarnings Total PKR 428,000\nIncome Tax (Sec 149) Rs 9,726\nWORKING DAYS | 37733",
+   428000,
+   9726
+  ],
+  [
+   "PF BALANCE | 27841\nBasic Salary | PKR 276,000\nTax Exempt Allowance Rs 87,700\nGross Wages | 363700\nTAXABLE MONTHLY SALRSR278,035/-\nWith. Tax | 3772\nDays Worked | 32976",
+   278035,
+   3772
+  ],
+  [
+   "BANK ACCOUNT | 38143\nBasic Pay: Rs. 119,000/-\nTOTAL SALARY & ALLOWANCES: 119000\nLoan Recovery: Rs 5,500\nIT DEDUCTION: 705.00\nLATE DEDUCTION: Rs 800\nEOBI: 500.00\nless deductions: 7,505.00\nNet Wages: 111,495",
+   119000,
+   705
+  ],
+  [
+   "Sales Tax | 19508\nBASIC SALARY | 123,000\nConveyance Allowance PKR 36,700\nleave encashment | 13400\nOvertime | Rs. 8,800/-\nbonus | 24,900\nGross Package | 206,800\nLoan Recovery | 1,200\nWelfare Fund | 2,400\nFBR Income Tax | 12954\nAbsent Ded. | 4,100.00\nTotal Ded.s | 20,654\nBANK TRANSFER | 186,146",
+   206800,
+   12954
+  ],
+  [
+   "Bank Account | 17302\nBasic Sal. | 630,000\nspecial allowance | Rs.244,500/-\nEXEMPT MEDICAL | 91,100.00\nTOTAL MONTHLY EARNRG5,600\nTAXABLE WAGES | Rs. 828,467/-\nTax Ded. | Rs. 115,543/-\nloan recovery | 5,600\ngroup insurance | 200\nNet Wages | 844,257",
+   828467,
+   115543
+  ],
+  [
+   "Basic Pay | 684,000\nFuel Allowance | 248800\nUtilities | 235,700\ntax exempt allowance 42,400.00\ntotal gross pay | PKR 1,210,900\nTaxable Wages | 883,859\nFBR Income Tax | Rs. 226,230/-\nSal, Advance Recovery 200\nProvident Fund | PKR 4,700\nNet Wages | Rs 979,770",
+   883859,
+   226230
+  ],
+  [
+   "Tax Credit | 23109\nBasic Pay | Rs 185,000 | Union Fund | PKR 3,300\nMedical Allowance | PKR 48,000 | Lunch Ded. | 400\nTAX EXEMPT ALLOWANBE36,000 | late deduction | Rs.3,000/-\nGross Wages | Rs 269,000 | FBR INCOME TAX | Rs. 41,950/-\nTaxable Wages | 262,458 | TOTAL DEDUCTIONS | Rs 48,650\nNet Wages | Rs 220,350",
+   262458,
+   41950
+  ],
+  [
+   "Income Tax Slab Limit 9704\nbasic pay | Rs 469,000\nMedical Allowance | PKR 49,300\nTax Exempt Allowance 87500\nMOBILE ALLOWANCE 140000\nhouse rent | Rs. 148,500/-\nTOTAL SALARY & ALLOV&ANGE0.00\nTax Withheld\nwelfare fund | Rs 4,500\nTOTAL DEDUCTIONS 4,500\nNet Payment | PKR 889,800\ncost centre | 35271\nDAYS WORKED | 5381",
+   894300,
+   0
+  ],
+  [
+   "PF BALANCE | 17923\nbasic pay | PKR 683,000\nHouse Rent | 124,900\nearnings total | 807900\nInc Tax Deducted | 40,818\nTotal Ded.s | Rs 40,818\nbank transfer | 767,082.00",
+   807900,
+   40818
+  ],
+  [
+   "DAYS WORKED | 1417\nBasic Pay | PKR 444,000\nADHOC RELIEF | 207,100\nHouse Rent Allow. | 91,900\nFuel Allowance | 93,800\nMedical Allow. | 73400\nEARNINGS TOTAL | 910200\nWith. Tax | Rs. 118,224/-\nPF Contribution | Rs. 1,700/-\nAbsent Ded. | Rs 5,800\nTotal Ded.s | Rs. 125,724/-\nbank transfer | PKR 784,476\nSales Tax | 38808",
+   910200,
+   118224
+  ],
+  [
+   "Tax Year | 22606\nBasic Salary | 556000\nleave encashment | Rs. 56,100/-\nFuel Allowance | Rs. 220,000/-\nGross Salary (A) | Rs. 832,100/-\nProvident Fund | 100\nLUNCH DEDUCTION | 1,400\nINCOME TAX (SEC 149) Rs. 145,209/-\nUNION FUND | 3,400\nsecurity deposit | Rs 400\ntotal deductions | 150,509\nnet disbursed | 681591\nRebate on Tax | 25464\nBank Account | 24188",
+   832100,
+   145209
+  ],
+  [
+   "Working Days | 6136\nBasic Pay | Rs. 235,000/-\nHOUSE RENT ALLOWANCE000.00\nTotal Gross Pay | Rs.276,000/-\nLATE DEDUCTION | 4,300\nMonthly Income Tax | Rs. 72,271/-\nADVANCE SALARY | 5000\nNET WAGES | Rs 194,429\nGrade | 12634\nLEAVE BALANCE | 7783",
+   276000,
+   72271
+  ],
+  [
+   "Tax Credit | 16360\nBasic Pay: 552,000.00\nExempt Medical: Rs 96,800\nHOUSE RENT: 136,700\nArrears: 106300\nMobile Allowance: 44,500\nOvertime: PKR 187,200\ngross package: 1123500\nTaxable Wages: 887,013\nHEALTH INSURANCE: 4,200.00\nLunch Deduction: 3000\nFBR Income Tax: 178645\nTotal Ded.: 185845",
+   887013,
+   178645
+  ],
+  [
+   "TAX YEAR | 14856\nBasic Pay | Rs 119,000 | Union Fund | 400.00\nEXEMPT MEDICAL | 28,100 | FBR Income Tax | 60,813\nUtilities | PKR 49,700 | Professional Tax | 2,000\nMEDICAL ALLOWANCE Rs. 13,400/- | Advance Salary | PKR 2,600\nARREARS | 28,300 | Loan Recovery | 3,000.00\nTOTAL MONTHLY EARNIN&S500.00 | Net Disbursed | 169687\nBank Account | 12728\nLeave Balance | 2320",
+   238500,
+   60813
+  ],
+  [
+   "Bank Account | 36492\nbasic pay | Rs 689,000 | PROVIDENT FUND | PKR 900\nPerformance Pay | PKR 116,300 | Union Fund | 5,300.00\nAdhoc Relief | 293800 | loan recovery | Rs.700/-\nTOTAL MONTHLY EARNRG$,099, 100/- | lunch deduction | 3,000\ntax ded. | 267,630\nLess Deductions | 277530\nEmployee No | 15296",
+   1099100,
+   267630
+  ],
+  [
+   "SALES TAX | 39113\nbasic salary 560,000\nhouse rent PKR 83,200\nOvertime 264900\nSpecial Allowance 32,900.00\nMobile Allow. Rs. 41,600/-\nTOTAL MONTHLY EARNINGS 982,600\nTAXABLE WAGES 824,648.00\nAbsent Deduction Rs. 5,800/-\nMonthly Income Tax 71,939\nTotal Ded. 77,739\nLoan Balance | 28093\ndays worked | 9643",
+   824648,
+   71939
+  ],
+  [
+   "grade | 5085\nBASIC SALARY | Rs. 169,000/-\nutilities | PKR 28,300\nConveyance Allowance 54,800\nLEAVE ENCASHMENT Rs. 68,500/-\nTotal Monthly Earnings 320,600\nPROVIDENT FUND | 2,000\nGroup Insurance | Rs. 500/-\nFBR INCOME TAX | 61,367\neobi | 1,600\nLess Deductions | Rs 65,467\nBank Transfer | 255133\nIncome Tax Slab Limit 3534\nSales Tax | 37934",
+   320600,
+   61367
+  ],
+  [
+   "Basic Pay | 598,000.00 | WITH. TAX | 284,046\nLeave Encashment | 277800 | pf contribution | 1,100\nfuel allowance | 75,700 | union fund | Rs 1,100\nCost of Living Allowance3000 | Lunch Deduction | 3,800\nExempt Medical | 100000 | ADVANCE SALARY | 1,000.00\nGross Salary (A) | 1,084,500 | NET PAYMENT | Rs 793,454",
+   1084500,
+   284046
+  ],
+  [
+   "Basic Salary | 352,000\nutilities | 20,800\nHouse Rent | 29,900\nLeave Encashment | Rs.95,800/-\nEarnings Total | 498,500\nIT Ded. | 48,414\ndeductions | Rs 48,414\nNet Wages | 450,086",
+   498500,
+   48414
+  ],
+  [
+   "PF Balance | 15005\nBasic Pay: 666,000\nAdhoc Relief: 210,500\nUTILITIES: PKR 269,900\nHouse Rent Allowance: Rs. 306,900/-\nOvertime: 208700\nTotal Gross Pay: PKR1,662,000\nmonthly income tax: 488,004.00\nlate deduction: 4,900.00",
+   1662000,
+   488004
+  ],
+  [
+   "Sales Tax | 22900\nBasic Pay | Rs. 594,000/-\nTax Exempt Allowance 41,000.00\nUtilities | 40,800.00\nOVERTIME | PKR 26,100\nTotal Gross Pay | 701,900\nwith. tax | 90210\nadvance salary | 1,900\nHEALTH INSURANCE | 5,100\nUnion Fund | 4,300\nGroup Insurance | PKR 1,200\nDeductions | 102710\nNet Disbursed | 599,190",
+   701900,
+   90210
+  ],
+  [
+   "loan balance | 19708\nBasic Sal. | 419,000.00 | WITH. TAX | 301,454\nhouse rent allowance PKR 155,300 | Total Ded.s | Rs 301,454\nHouse Rent | 92200 | Net Wages | 720,646\nMedical Allowance | PKR 98,200\nCOST OF LIVING ALLOW&ITO\nbonus | 168,100.00\nEarnings Total | Rs 1,022,100\nDAYS WORKED | 5828",
+   1022100,
+   301454
+  ],
+  [
+   "bank account | 3941\nBasíc Salary: 585,000.00\ntax exempt allowance: 230,800\nSPECIAL ALLOWANCE: PKR 76,500\nHOUSE RENT ALLOWANCE: 177,000\nCost of Living Allowance: 25,500\ntotal monthly earnings: 1,094,800.00\nSecurity Deposit: PKR 2,300\nTax Ded.: 108,519.00\nDEDUCTIONS: 110,819\nNet Payment: Rs 983,981\nDAYS WORKED | 24104",
+   1094800,
+   108519
+  ]
+ ],
+ "poor": [
+  [
+   "Loan Balance | 14159\nBasic Sal: Rs. 316,000/-\nEARNINGS TOTAL: 316,000\nLOAN RECOVERY: Rs 2,900\nGroup Insurance: PKR 1,800\nsecurity deposit: Rs 100\nAdvance Salary: PKR 1,500\nit deduction: PKR 40,535\nTotal Deductions: 46,835\nNet Wages: 269,165.00\nBank Account | 23776",
+   316000,
+   40535
+  ],
+  [
+   "Basic Pay | PKR 101,000\nMobile Allow. | 29,400\nGross Wages | 130400\nWith. Tax | Rs 30,573\nSECURITY DEPOSIT | 3,300\nnet wages | 96527",
+   130400,
+   30573
+  ],
+  [
+   "Sales Tax | 22754\nBASIC SALARY: PKR 299,000\nMedical Allowance: 113,800\nGross Salary (A): 412,800\nTAXABLE MONTHLY SALARY: 365749\nIncome Tax (Sec 149): 57926\ntotal deductions: 57,926.00\nNET PAYMENT: 354874",
+   365749,
+   57926
+  ],
+  [
+   "Loan Balance | 18001\nBasic Pay | 689,000 | Welfare Fund | Rs 4,400\nCONVEYANCE ALLOWAMSE56,000/- | TAX DED. | 254344\nLeave Encashment | 104,600 | LATEDEDUCTION | PKR 3,900\nTax Exempt Allowance F | PKR 193,400 | PF Contribution | PKR 4,800\nGross Package | Rs. 1,043,000/- | Professional Tax | 1200\nLess Deductions | 268,644.00\nNet Wages | 774356\nRebate on Tax | 11612\nDays Worked | 7621",
+   1043000,
+   254344
+  ],
+  [
+   "leave balance | 39639\nBASIC PAY | Rs. 184,000/- | advance salary | PKR 600\nOvertime | 34,900.00 | monthly income tax | Rs 73,684\nHouse Rent Allow. | 62,900 | total deductions | 74284\nTaxable Wages | 276,030.00 | Net Wages | PKR 207,516\nGrade | 7632",
+   276030,
+   73684
+  ],
+  [
+   "Bank Account | 9585\nBasic Pay | PKR 317,000\nEXEMPT MEDICAL | 21,700\nHouse Rent | 131,700.00\nEarnings Total | Rs 470,400\nHEALTH INSURANCE | PKR 5,300\ntax withheld | 69,586.00\nPF CONTRIBUTION | PKR 5,400\nWELFARE FUND | Rs. 2,300/-\nGroup Insurance | 1,500\ntotal deductions | 84,086\nBANK TRANSFER | 386,314\nTax Credit | 19670",
+   470400,
+   69586
+  ],
+  [
+   "employee no | 11580\nBasic Pay PKR 615,000\nMedical Allowance Rs. 232,900/-\nUtilities 238400\nTotal Gross Pay PKR 1,086,300\nINC TAX DEDUCTED 102,682\nnet payment Rs 983,618\nTAXYEAR | 28076\nBank Account | 11194",
+   1086300,
+   102682
+  ],
+  [
+   "rebate on tax | 31471\nbasic pay PKR 428,000\nEarnings Total PKR 428,000\nIncome Tax (Sec 149) Rs 9,726\nWORKING DAYS | 37733",
+   428000,
+   9726
+  ],
+  [
+   "PF BALANCE | 27841\nBasic Salary | PKR 276,000\nTax Exempt Allowance Rs 87,700\nGrossWages | 363700\nTAXABLE MONTHLY SABARN78,035/-\nWith. Tax | 3772\nDays Worked | 32976",
+   278035,
+   3772
+  ],
+  [
+   "BANK ACCOUNT | 38143\nBasic Pay: Rs. 119,000/-\nTOTAL SALARY & ALLOWANCES: 119000\nLoan Recovery: Rs 5,500\nIT DEDUCTION: 705.00\nLATE DEDUCTION: Rs 800\nEOBI:500.00\nless deductions: 7,505.00\nNet Wages: 111,495",
+   119000,
+   705
+  ],
+  [
+   "Sales Tax | 19508\nBASIC SALARY | 123,000\nConveyance Allowance | PKR 36,700\nleave encashment | 13400\nOvertime | Rs. 8,800/-\nbonus | 24,900\nGross Package | 206,800\nLoan Recovery | 1,200\nWelfare Fund | 2,400\nFBR Income Tax | 12954\nAbsed | 4,100.00\nTotal Ded.s | 20,654\nBANK TRANSFER | 186,146",
+   206800,
+   12954
+  ],
+  [
+   "Bank Account | 17302\nBasic Sal. | 630,000\nspecial allowance | Rs. 244,500/-\nEXEMPT MEDICAL | 91,100.00\nTOTAL MONTHLY EARNFNG85,600\nTAXABLE WAGES | Rs. 828,467/-\nTax Ded. | Rs. 115,543/-\nloan recovery | 5,600\ngroup insurance | 200\nNet Wages | 844,257",
+   828467,
+   115543
+  ],
+  [
+   "Basic Pay | 684,000\nFuel Allowance | 248800\ntes | 235,700\ntax exempt allowance | 42,400.00\ntotal gross pay | PKR 1,210,900\nTaxable Wages | 883,859\nFBR Income Tax | Rs.226,230/-\nSal. Advance Recovery 200\nProvident Fund | PKR 4,700\nNet Wages | Rs 979,770",
+   883859,
+   226230
+  ],
+  [
+   "Tax Credit | 23109\nBasic Pay | Rs 185,000 | Union Fund | PKR 3,300\nMedical Allowance | PKR 48,000 | Lunch Ded. | 400\nTAX EXEMPT ALLOWANBE36,000 | late deduction | Rs. 3,000/-\nGross Wages | Rs 269,000 | FBR INCOME TAX | Rs. 41,950/-\nTaxable Wages | 262,458 | TOTAL DEDUCTIONS Rs 48,650\nNet Wages | Rs 220,350",
+   262458,
+   41950
+  ],
+  [
+   "Income Tax Slab Limit 9704\nbasic pay | Rs 469,000\nMedical Allowance | PKR 49,300\nTax Exempt Allowance | 87500\nMOBILE ALLOWANCE | 140000\nhouserent | Rs. 148,500/-\nTOTAL SALARY & ALLOBSOO\nTax Withheld\nwelfare fund | Rs 4,500\nTOTAL DEDUCTIONS 4,500\nNet Payment | PKR 889,800\ncostct cntre | 35271\nDAYS WORKED | 5381",
+   894300,
+   0
+  ],
+  [
+   "PF BALANCE | 17923\nbasic pay | PKR 683,000\nHouse Rent | 124,900\nearnings total | 807900\nInc Tax Deducted | 40,818\nTotal Ded.s | Rs 40,818\nbank transfer | 767,082.00",
+   807900,
+   40818
+  ],
+  [
+   "DAYS WORKED | 1417\nBasic Pay | PKR 444,000\nADHOC RELIEF | 207,100\nHouse Rent Allow. | 91,900\nFuel Allowance | 93,800\nMedical Allow. | 73400\nEARNINGS TOTAL | 910200\nWith. Tax | Rs. 118,224/-\nPF Contribution | Rs. 1,700/-\nAbsent Ded. | Rs 5,800\nTotal Ded.s | Rs.125,724/-\nbank transfer | PKR 784,476\nSales Tax | 38808",
+   910200,
+   118224
+  ],
+  [
+   "Tax Year | 22606\nBasic Salary | 556000\nleave encashment | Rs.56,100/-\nFuel Allowance | Rs. 220,000/-\nGross Salary (A) | Rs. 832,100/-\nProvident Fund | 100\nLUNCH DEDUCTION | 1,400\nINCOME TAX (SEC 149) Rs. 145,209/-\nUNION FUND | 3,400\nsecurity deposit | Rs 400\ntotal deductions | 150,509\nnet disbursed | 681591\nRebate on Tax | 25464\nBank Account | 24188",
+   832100,
+   145209
+  ],
+  [
+   "Working Days | 6136\nBasic Pay | Rs. 235,000/-\nHOUSE RENT ALLOWANCE000.00\nTotal Gross Pay | Rs. 276,000/-\nLATEDEDUCTION | 4,300\nMonthly Income Tax | Rs. 72,271/-\nADVANCE SALARY | 5000\nNET WAGES | Rs 194,429\nGrade | 12634\nLEAVE BALANCE | 7783",
+   276000,
+   72271
+  ],
+  [
+   "Tax Credit | 16360\nBasic Pay: 552,000.00\nExempt Medical: Rs 96,800\nHOUSE RENT: 136,700\nArrears: 106300\nMobile Allowance: 44,500\nOvertime: PKR 187,200\ngross package: 1123500\nTaxable Wages: 887,013\nHEALTH INSURANCE: 4,200.00\nLunch Deduction: 3000\nFBR Income Tax: 178645\nTotal Ded.: 185845",
+   887013,
+   178645
+  ],
+  [
+   "TAXYEAR | 14856\nBasic Pay | Rs 119,000 | Union Fund | 400.00\nEXEMPT MEDICAL | 28,100 | FBR Income Tax | 60,813\nutes | PKR 49,700 | Professional Tax | 2,000\nMEDICAL ALLOWANCE Rs. 13,400/- | Advance Salary | PKR 2,600\nARREARS | 28,300 | Loan Recovery | 3,000.00\nTOTAL MONTHLY EARNZ96S00.00 | Net Disbursed | 169687\nBank Account | 12728\nLeave Balance | 2320",
+   238500,
+   60813
+  ],
+  [
+   "Bank Account | 36492\nbasic pay | Rs 689,000 | PROVIDENT FUND | PKR 900\nPerformance Pay | PKR 116,300 | Union Fund | 5,300.00\nAdhoc Relief | 293800 | loan recovery | Rs. 700/-\nTOTAL MONTHLY EARNANGIS099,100/- | lunch deduction | 3,000\ntax ded. | 267,630\nLess Deductions | 277530\nEmployee No | 15296",
+   1099100,
+   267630
+  ],
+  [
+   "SALES TAX | 39113\nbasic salary 560,000\nhouserent PKR 83,200\nOvertime 264900\nSpecial Allowance 32,900.00\nMobile Allow. Rs. 41,600/-\nTOTAL MONTHLY EARNINGS 982,600\nTAXABLE WAGES 824,648.00\nAbsent DeductionRs. 5,800/-\nMonthly Income Tax 71,939\nTotal Ded. 77,739\nLoan Balance | 28093\ndays worked | 9643",
+   824648,
+   71939
+  ],
+  [
+   "grade | 5085\nBASIC SALARY | Rs. 169,000/-\nutilities | PKR 28,300\nConveyance Allowance | 54,800\nLEAVE ENCASHMENT | Rs. 68,500/-\nTotal Monthly Earnings | 320,600\nPROVIDENT FUND | 2,000\nGroup Insurance | Rs. 500/-\nFBR INCOME TAX | 61,367\neobi | 1,600\nLess Deductions | Rs 65,467\nBank Transfer | 255133\nIncome Tax Slab Limit | 3534\nSales Tax | 37934",
+   320600,
+   61367
+  ],
+  [
+   "Basic Pay | 598,000.00 | WITH. TAX | 284,046\nLeave Encashment | 277800 | pf contribution | 1,100\nfuel allowance | 75,700 | union fund | Rs 1,100\nCost of Living Allowance 33000 | Lunch Deduction | 3,800\nExempt Medical | 100000 | ADVANCE SALARY | 1,000.00\nGross Salary (A) | 1,084,500 | NET PAYMENT | Rs 793,454",
+   1084500,
+   284046
+  ],
+  [
+   "Basic Salary | 352,000\nutilities | 20,800\nHouse Rent | 29,900\nLeave Encashment | Rs. 95,800/-\nEarnings Total | 498,500\nIT Ded. | 48,414\ndeductions | Rs 48,414\nNet Wages | 450,086",
+   498500,
+   48414
+  ],
+  [
+   "PF Balance | 15005\nBasic Pay: 666,000\nAdhoc Relief: 210,500\nUTILITIES: PKR 269,900\nHouse Rent Allowance: Rs. 306,900/-\nOvertime: 208700\nTotal Gross Pay: PKR 1,662,000\nmonthly income tax: 488,004.00\nlate deduction: 4,900.00",
+   1662000,
+   488004
+  ],
+  [
+   "Sales Tax | 22900\nBasic Pay | Rs. 594,000/-\nTax Exempt Allowance | 41,000.00\nUutes | 40,800.00\nOVERTIME | PKR 26,100\nTotal Gross Pay | 701,900\nwith. tax | 90210\nadvance salary | 1,900\nHEALTH INSURANCE | 5,100\nUnion Fund | 4,300\nGroup Insurance | PKR 1,200\nDeductions | 102710\nNet Disbursed | 599,190",
+   701900,
+   90210
+  ],
+  [
+   "loan balance | 19708\nBasic Sal. | 419,000.00 | WIH TAX | 301,454\nhouse rent allowance | PKR 155,300 | Total Ded.s | Rs 301,454\nHouse Rent | 92200 | Net Wages | 720,646\nMedical Allowance | PKR 98,200\nCOST OF LIVING ALLOWBNED\nbonus | 168,100.00\nEarnings Total | Rs 1,022,100\nDAYS WORKED | 5828",
+   1022100,
+   301454
+  ],
+  [
+   "bank account | 3941\nBasic Salary: 585,000.00\ntax exempt allowance: 230,800\nSPECIAL ALLOWANCE: PKR 76,500\nHOUSE RENT ALLOWANCE: 177,000\nCost of Living Allowance: 25,500\ntotal monthly earnings: 1,094,800.00\nSecurity Deposit: PKR 2,300\nTax Ded.: 108,519.00\nDEDUCTIONS: 110,819\nNet Payment: Rs 983,981\nDAYS WORKED | 24104",
+   1094800,
+   108519
+  ]
+ ],
+ "very poor": [
+  [
+   "Loan Batance | 14159\nBasic Sal: Rs. 316,000/\nEARNINGS TOTAL: 316,000\nLOAN RECOVERY: Rs 2,900\nGroup Insurance: PKR 1,800\nsecurity deposit: Rs 100\nAdvance Salary: PKR 1,500\nit deduction: PKR 40,535\nTotal Deductions 46,835\nNet Wages: 269,165.00\nBank Account | 23776",
+   316000,
+   40535
+  ],
+  [
+   "Basic Pay | PKR 101,000\nMobile Allow. | 29,400\nGross Wages | 130400\nWith. Tax | Rs30,573\nSECURITY DEPOSIT | 3,300\nnet wages | 96527",
+   130400,
+   30573
+  ],
+  [
+   "Sales Tax | 22754\nBASIC SALARY: PKR 299,000\nMedical Allowance: 113,800\nGross Salary (A): 412,800\nTAXABLE MONTHLY SALARY: 365749\nInvcome Tax (Sec 149): 57026\ntotal deductions: 57,926.00\nNET PAYMENT: 354874",
+   365749,
+   57926
+  ],
+  [
+   "Loan Balance | 18001\nBasic Pay | 689,000 | Welfare Fund | Rs 4,400\nCONVEYANCE ALLOWAMBE56,000/- | TAX DED. | 254344\nLeave Encashment | 104,600 | LATE DEDUCTION | PKR3,900\nTax Exempt Allowance PKR 193,400 | PF Contribution | PKR 4,800\nGrots Package | Rs. 1,043,000/- | Professional Tax | 1200\nLess Deductions | 268,644.00\nNet Wages | 774356\nRebate on Tax | 11612\nDays Worked | 7621",
+   1043000,
+   254344
+  ],
+  [
+   "leave balance | 39639\nBASIC PAY | Rs. 184,000/- | advance salary | PKR 600\nOvertime | 34,900.00 | monthly income tax | Rs73,684\nHouse Rent Allow. | 62,900 | total deductions | 74284\nTaxable Wages | 276,030.00 | Net Wages | PKR 207,516\nGrade | 7632",
+   276030,
+   73684
+  ],
+  [
+   "Bank Account | 9685\nBasic Pay | PKR317,000\nEXEMPT MEDICAL | 21,700\nHouse Rent | 131,700.00\nRs 470,400\nHEALTH INSURANCE | PKR5,300\ntax withheld | 69,586.00\nPF CONTRIBUTION | PKR5,400\nWELFARE FUND | Rs. 2,300/-\nGroup Insurance | 1,500\ntotal deductions | 84,086\nBANK TRANSFER | 386,314\nTax Credit | 19670",
+   470400,
+   69586
+  ],
+  [
+   "employee no | 11580\nBasic Pay PKR 615,000\nMedical Allowance Rs. 232,900/\nUtilties 238400\nTotal Gross Pay PKR 1,086,300\nINC TAX DEDUCTED 102,682\nnet payment Rs 983,618\nTAX YEAR | 28076\nBank Account | 11194",
+   1086300,
+   102682
+  ],
+  [
+   "rebate on tax | 31471\nbasic pay PKR 428,000\nEarnings Total PKR 428,000\nIncome Tax (Sec 149) Rs 9,726\nWORKING DAYS | 37733",
+   428000,
+   9726
+  ],
+  [
+   "PF BALANCE | 27841\nBasic Salary | PKR276,000\nTax Exempt Allowance Rs 87,700\nGross Wages | 363700\nTAXABLE MONTHLY SAIERRP78,035/-\nWith. Tax | 3772\nDays Worked | 32976",
+   278035,
+   3772
+  ],
+  [
+   "BANK ACCOUNT | 38143\nBasic Pay: Rs. 119,000/-\nTOTAL SALARY & ALLOWANCES: 119000\nLoan Recovery: Rs 5,500\nIT DEDUCTION: 705.00\nLATE DEDUCTION: Rs 800\nEOBI: 500.00\nless deductions: 7,505.00\nNet Wages: 111,496",
+   119000,
+   705
+  ],
+  [
+   "Sales Tax | 19608\nBASIC SALARY | 123,000\nConveyance Allowance PKR 36,700\nleave encashment | 13400\nOvertime | Rs. 8 800/-\nbonus | 24,900\nGross Package | 206,800\nLoan Recovery | 1,200\nWelfare Fund | 2,400\nFBR Income Tax | 12964\nAbsent Ded. | 4,100.00\nTotal Ded.s | 20,654\nBANK TRANSFER | 186,146",
+   206800,
+   12954
+  ],
+  [
+   "Bank Account | 17302\nBasic Sal. | 630,000\nspecial allowance | Rs. 244,500/\nEXEMPT MEDICAL | 91,100.00\nTOTAL MONTHLY EARNMGEND6,600\nTAXABLE WAGES | Rs. 828,467/-\nTax Ded. | Rs. 115,543/\nloan recovery | 5,600\ngroup insurance | 200\nNet Wages | 844,257",
+   828467,
+   115543
+  ],
+  [
+   "Basic Pay | 684,000\nFuel Allowance | 248800\nUtilities | 235,700\n42,400.00\ntotal gross pay | PKR 1,210,900\nTaxable Wages | 883,859\nFR ax | Rs. 226,230\nSal. Advance Recovery | 200\nProvident Fund | PKR 4,700\nNe es | Rs 979,770",
+   883859,
+   226230
+  ],
+  [
+   "Tax Credit | 23109\nBasic Pay | Rs 186,000 | Union Fund | PKR3,300\nMedical Allowance | PKR 48,000 | Lunch Ded. | 400\nTAX EXEMPT ALLOWANBE36,000 | late deduction | Rs. 3,000/-\nGross Wages | Rs 269,000 | FBRINCOME TAX | Rs. 41,960/\nTaxable Wages | 262,458 | TOTAL DEDUCTIONS | Rs 48,660\nNet Wages | Rs 220,350",
+   262458,
+   41950
+  ],
+  [
+   "Inc e  Snet | t 9704\nbasic pay | Rs 469,000\nMeddl Ance | PKR 49,300\nTax Exempt Allowance | 80\nMOBILE ALLOWANCE | 140000\nhouse rent | Rs. 148,500F-\nTOTAL SALARY G ALLOWMBES00\nTax Withheld\nwelfare fund | Rs 4,500\nTOTAL DEDUCTIONS | 4,500\nNet Payment | PKR 889,800\ncost centre | 35271\nDAYS WORKED | 5381",
+   894300,
+   0
+  ],
+  [
+   "PF BALANCE | 17923\nbasic pay | PKR 683,000\nHouse Rent | 124,900\neamstal | 006200\nnec  cted | 40,818\nTotal Ded.s | Rs 40,818\nbank transfer | 767,082.00",
+   807900,
+   40818
+  ],
+  [
+   "DAYS WORKED | 1417\nBasic Pay | PKR 444,000\nADHOC RELIEF | 207,100\nHouse Rent Allow. | 91,900\nFuel Allowance | 93,800\nMedical Allow. | 73400\nEANSTNIOTAL | 910200\nWith. Tax | Rs. 118,224/\nPF Contribution | Rs. 1,700/-\nAbsent Ded. | Rs 5,800\nTotal Ded.s | Rs. 125,724/-\nbank transfer | PKR784,476\nSales Tax | 38880",
+   910200,
+   118224
+  ],
+  [
+   "Tax Year | 22606\nBasic Salary | 000999\nleave encashment | Rs. 56,100/\nFuel Allowance | Rs. 220,000\nGross Salary (A) | Rs. 832,100\nProvident Fund | 100\nLUNCH DEDUCTION | 1,400\nINCOME TAX (SEC 149) Rs. 145,209/\nUNN FIND | 3,400\nsecurity deposit | Rs 400\ntotal deductions | 150,509\nnet disbursed | 681591\nRebate on Tax | 25464\nBank Account | 24188",
+   832100,
+   145209
+  ],
+  [
+   "Working Days | 6136\nBasic Pay | Rs. 235,000/\nHOUSE RENT ALLOWANGBE,000.00\nTotal Gross Pay | Rs. 276,000/\nLATE DEDUCTION | 4,300\nMonthty Income Tax | Rs. 72,271/.\nADVANCE SALARY | 5000\nNET WAGES | Rs 194,429\nGrade | 12634\nLEAVE BALANCE | 7783",
+   276000,
+   72271
+  ],
+  [
+   "Tax Credit | 16360\nBasic Pay: 552,000.00\nExempt Medical: Rts 96,800\nHOUSE RENT: 136,700\nArreart: 106300\nMobile Allowance: 44,500\nOvertime: PKR 187,200\ngross package: 1123500\nTaxable Wages: 887,013\nHEALTH INSURANCE: 4,200.00\nLunch Deduction: 3000\nFBR Income Tax: 178645\nTotal Ded.: 185845",
+   887013,
+   178645
+  ],
+  [
+   "TAX YEAR | 14856\nBasic Pay | Rs 119.000 | Union Fund | 400.00\nEXEMPT MEDICAL | 28,100 | FBRIncome Tax | 60,813\nUtilities | PKR 49,700 | Professional Tax | 2,000\nMEDICAL ALLOWANCE Rs. 13,400/- | Advance Salary | PKR2,600\nARREARS | 28,300 | Loan Recovery | 3,000.00\nTOTAL MONTHLY EARNRBRE00.00 | Net Disbursed | 169687\nBank Account | 12728\nLeave Balance | 2320",
+   238500,
+   60813
+  ],
+  [
+   "Bank Account | 36492\nbasic pay | Rs 689,000 | PROFUND | PKR 900\nPerformance Pay | PKR 116,300 | Union Fund | 5,300.00\nAdhoc Relief | 293800 | loan recovery | Rs. 700/-\nTOTAL MONTHLY EARNRMG$,099,100/- | lunch deduction | 3,000\ntax ded. | 267,630\nLess Deductions | 277530\nEmployee No | 15296",
+   1099100,
+   267630
+  ],
+  [
+   "SALES TAX | 39113\nbasic salary 560,000\nhouse rent PKR 83,200\nOvertime 264900\nSpecial Allowance 32,900.00\nMobile Allow. Rs. 41,600/-\nTOTAL MONTHLY EARNINGS 9B2,600\nTAXABLE WAGES 824,648.00\nAbsent Deduction Rs. 5,800/-\nMonthly Income Tax 71,939\nTotal Ded. 77,739\nLoan Balance | 28093\ndays worked | 9643",
+   824648,
+   71939
+  ],
+  [
+   "9rade | 5085\nBASIC SALARY | Rs. 169,000/\nutilities | PKR 28,300\nConveyance Allowance 54,800\nLEAVE ENCASHMENT Rs. 68,500/-\nTotat Monthly Earnings 320,600\nPROVIDENT FUND | 2,000\nGroup Insurance | Rs. 500\nFBR INCOME TAX | 61,367\neobi | 1,600\nLess Deductions | Rs 65,467\nBank Transfer | 255133\nIncome Tax Slab Limit | 3534\nSales Tax | 37934",
+   320600,
+   61367
+  ],
+  [
+   "Basic Pay | 598,000.00 | WITH. TAX | 264,046\nLeave Encashment | 277800 | pf contribution | 1,100\nfuel allowance | 75,700 | union fund | Rs 1,100\nCost of Living Allowance83000 | Lunch Deduction | 3,800\nExempt Medical | 100000 | ADVANCE SALARY | 1,000.00\nGross Salary (A) | 1,084,500 | NET PAYMENT | Rs793,454",
+   1084500,
+   284046
+  ],
+  [
+   "Basic Salary | 352,000\nutilities | 20,800\nHouse Rent | 29,900\nLeave Encashment | Rs. 96,800/\nEarnings Total | 498,500\nIT Ded. | 48,414\ndeductions | Rs 48,414\nNet Wages | 450,086",
+   498500,
+   48414
+  ],
+  [
+   "PF Balance | 15005\nBasic Pay: 666,000\nAdhoc Relief: 210,500\nUTILITIES: PKR 269,900\nHouse Rent Allowance: Rs. 306,900/-\nOvertime: 208700\nTotal Gross Pay: PKR 1,662,000\nmonthly income tax: 488,004.00\nlate deduction: 4,900.00",
+   1662000,
+   488004
+  ],
+  [
+   "Sales Tax | 22900\nBasic Pay | Ris. 594,000/-\nTax Exempt Allowance41,000.00\nUtilities | 40,800.00\nOVERTIME | PKR 26,100\nTotal Gross Pay | 70'10\nwith. tax | 90210\nadvance salary | 1,900\nHEAL TH INSURANCE | 5,100\nUnion Fund | 4,300\nGroup Insurance | PKR 1,200\nDeductions | 102710\nNet Disbursed | 599,190",
+   701900,
+   90210
+  ],
+  [
+   "loan balance | 19708\nBasic Sat. | 419,000.00 | MWH AX | 301,454\nhouse rent allowance | PKR 155,300 | Total Ded.s | Rs 301,454\nHouse Rent | 92200 | Net Wages | 720,646\nMedical Allowance | PKR 98,200\nCOST OF LIVNG ALLOWNDED\nbonus | 168,100.00\nEarnings Total | Rs 1,022,100\nDAYS WORKED | 5828",
+   1022100,
+   301454
+  ],
+  [
+   "bank account | 3941\nBasic Salary: 586,000.00\ntax exempt allowance: 230,800\nSPECIAL ALLOWANCE: PKR76,500\nHOUSE RENT ALLOWANCE: 177,000\nCost of Living Allowance: 25,500\ntotal monthly eamings: 1,094,800.00\nSecurity Deposit: PKR 2,300\nTax Ded.: 108,519.00\nDEDUCTIONS: 110,819\nNet Payment: Rs 983,981\nDAYS WED | 24104",
+   1094800,
+   108519
+  ]
+ ]
+}

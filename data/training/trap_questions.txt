@@ -1,0 +1,212 @@
+# What the chat of the tax trap finder learns from (training/traps.py). Written for this app. The test questions are in evaluation/trap_questions.txt.
+# [what is asked], then e = English, r = Roman Urdu, u = Urdu script. <salary+ 2 lakh> is an amount: what it is, and + if it is added, - if it is taken off.
+[inside]
+e Am I in a trap?
+e am i in a tax trap right now
+e is my salary in a trap
+e do I lose money because of my income level
+e is my income in the danger zone
+e does this trap affect me
+e am I losing money here
+e check if I am caught in a trap
+e is my position okay
+e do I have a problem
+e am I paying too much because of a cliff
+e is everything fine with my salary and rent
+r kya mai jaal mein hun
+r kya meri salary trap mein hai
+r mai trap mein hun ya nahi
+r kya mera nuqsan ho raha hai
+r mujhe koi masla to nahi
+r kya mai phans gaya hun
+r meri tankhwah theek jagah par hai ya jaal mein
+r check karo mai jaal mein to nahi
+r kya ye jaal mujh par lagta hai
+r mera paisa zaya to nahi ho raha
+r kya mai khatre mein hun
+r meri amdani mehfooz hai kya
+u کیا میں جال میں ہوں
+u کیا میری تنخواہ جال میں ہے
+u کیا میرا نقصان ہو رہا ہے
+u مجھے کوئی مسئلہ تو نہیں
+u کیا یہ جال مجھ پر لاگو ہوتا ہے
+u کیا میں خطرے میں ہوں
+u چیک کریں کہ میں جال میں تو نہیں
+u کیا میرے پیسے ضائع ہو رہے ہیں
+[why]
+e why does this happen
+e why is my tax so high
+e why do I lose so much for one rupee
+e explain the 75% rule
+e what is the surcharge
+e what is this trap
+e how does the trap work
+e why did the tax jump
+e which rule is behind this
+e what does the law say about this trap
+e why is there a cliff at one crore
+e explain why the rates change when I have rent
+e why does the school fee allowance stop
+r aisa kyun hota hai
+r mera tax itna zyada kyun hai
+r ek rupay par itna nuqsan kyun
+r 75% wala rule samjhao
+r surcharge kya hai
+r ye jaal kya hai
+r ye jaal kaise kaam karta hai
+r tax ek dam kyun barh gaya
+r iske peeche kaun sa qanoon hai
+r rent ki wajah se rates kyun badal jate hain
+r is trap ki wajah batao
+r school fees ki riayat kyun khatam ho jati hai
+u ایسا کیوں ہوتا ہے
+u میرا ٹیکس اتنا زیادہ کیوں ہے
+u ایک روپے پر اتنا نقصان کیوں
+u 75 فیصد والا اصول سمجھائیں
+u یہ جال کیا ہے
+u ٹیکس اچانک کیوں بڑھ گیا
+u اس کے پیچھے کون سا قانون ہے
+u کرائے کی وجہ سے شرح کیوں بدل جاتی ہے
+u سرچارج سمجھائیں
+[out]
+e how do I get out
+e how do I escape this trap
+e what can I do about it
+e is there a legal way out
+e how to avoid the trap
+e how can I save this money
+e give me a solution
+e what are my options
+e help me fix it
+e how much zakat gets me out
+e can a bonus next year help
+e what should I do now
+r is se kaise niklun
+r jaal se nikalne ka tareeqa
+r mai kya karun
+r is ka hal batao
+r isse kaise bachun
+r koi qanooni raasta hai
+r ye nuqsan kaise bachaun
+r mera masla hal karo
+r kitni zakat dun ke bahar nikal aun
+r trap se kaise bacha ja sakta hai
+r ab kya karna chahiye
+r paise bachane ka tareeqa batao
+u اس سے کیسے نکلوں
+u جال سے نکلنے کا طریقہ
+u میں کیا کروں
+u اس کا حل بتائیں
+u کوئی قانونی راستہ ہے
+u یہ نقصان کیسے بچایا جائے
+u اس جال سے کیسے بچوں
+u اب کیا کرنا چاہیے
+[room]
+e how much more can I earn safely
+e how much raise is safe
+e where is the next trap
+e when does the next trap start
+e how much rent can I add
+e what is my safe limit
+e at what salary will I lose money
+e how close am I to a trap
+e how much extra income is okay
+e up to what amount is my rent safe
+e when should I start to worry
+r mai aur kitna kama sakta hun
+r kitna raise safe hai
+r agla jaal kahan hai
+r rent kitna barh sakta hai
+r kitni salary tak mehfooz hun
+r jaal kab shuru hoga
+r kitne kiraye tak nuqsan nahi hoga
+r meri hadd kya hai
+r kitni aur income theek hai
+r kis salary par nuqsan shuru hota hai
+r trap se kitna door hun
+u میں اور کتنا کما سکتا ہوں
+u اگلا جال کہاں ہے
+u کتنا کرایہ محفوظ ہے
+u کتنی تنخواہ تک محفوظ ہوں
+u جال کب شروع ہوگا
+u میری حد کیا ہے
+u کتنا اضافہ ٹھیک ہے
+u کتنی آمدنی پر نقصان شروع ہوتا ہے
+[lowest]
+e what is the lowest tax I can pay
+e how low can my tax go
+e minimum legal tax
+e how can I pay the least tax
+e how much can a pension fund save me
+e how much tax do donations save
+e show me the smallest possible tax
+e how much can I reduce my tax with all the credits
+r sab se kam tax kitna ho sakta hai
+r mera tax kitna kam ho sakta hai
+r kam se kam qanooni tax batao
+r pension fund se kitna bachega
+r donation se kitna tax kam hoga
+r tax kaise kam karun poori limit tak
+r sab credits laga kar tax kitna banega
+r minimum tax kya hai mera
+u سب سے کم ٹیکس کتنا ہو سکتا ہے
+u میرا ٹیکس کتنا کم ہو سکتا ہے
+u پنشن فنڈ سے کتنا بچے گا
+u عطیات سے کتنا ٹیکس بچتا ہے
+u کم از کم قانونی ٹیکس بتائیں
+u تمام رعایتیں لگا کر ٹیکس کتنا ہوگا
+[what_if]
+e what if I get a raise of <salary+ 50,000>
+e what if my salary goes up by <salary+ 1 lakh>
+e my salary is <salary 250,000> a month
+e what if I earn <salary 4 lakh> a month
+e if my salary drops by <salary- 30,000>
+e what if I get <other+ 2 lakh> more rent
+e if my rent becomes <other 10 lakh> a year
+e my business earns <other 800,000>
+e I also get <other 6 lakh> in rent
+e what if I freelance and make <other 5 lakh>
+e salary <salary 200000> and rent <other 700000>
+e what if I give <zakat 50,000> zakat
+e with <zakat 1 lakh> of zakat paid
+e a bonus of <bonus 3 lakh>
+e what if I get <bonus 200,000> as a bonus in June
+e if I put <pension 2 lakh> in a pension fund
+e if I donate <donations 100,000> to a hospital
+e if I pay <tuition 4 lakh> in school fees
+e what if my rent falls by <other- 50,000>
+e I will get <salary+ 20,000> extra per month
+r agar salary <salary+ 50 hazar> barh jaye to
+r agar meri salary <salary 3 lakh> ho jaye
+r meri tankhwah <salary 2 lakh> mahana hai
+r salary <salary- 20 hazar> kam ho jaye to
+r <salary+ 30000> ka raise mile to kya hoga
+r agar rent <other+ 2 lakh> aur barhe
+r agar kiraya <other 10 lakh> ho jaye
+r rent se <other 6 lakh> aate hain
+r karobar se <other 5 lakh> salana kamata hun
+r freelancing se <other 4 lakh> aa jayen to
+r salary <salary 250000> aur rent <other 9 lakh>
+r agar <zakat 50 hazar> zakat dun
+r zakat <zakat 2 lakh> de di to
+r <bonus 3 lakh> bonus mile to
+r june mein bonus <bonus 5 lakh> aa jaye
+r pension fund mein <pension 2 lakh> dal dun to
+r hospital ko <donations 1 lakh> donation dun to
+r bachon ki school fees <tuition 3 lakh> hai
+r kiraya <other- 1 lakh> kam ho jaye to
+r har mahine <salary+ 15 hazar> aur milen to
+u اگر تنخواہ <salary+ 50 ہزار> بڑھ جائے
+u اگر میری تنخواہ <salary 3 لاکھ> ہو جائے
+u میری تنخواہ <salary 2 لاکھ> ماہانہ ہے
+u تنخواہ <salary- 20 ہزار> کم ہو جائے تو
+u اگر کرایہ <other+ 2 لاکھ> اور بڑھے
+u اگر کرایہ <other 10 لاکھ> ہو جائے
+u کاروبار سے <other 5 لاکھ> کماتا ہوں
+u تنخواہ <salary 250000> اور کرایہ <other 9 لاکھ>
+u اگر <zakat 50 ہزار> زکوٰۃ دوں
+u <bonus 3 لاکھ> بونس ملے تو
+u پنشن فنڈ میں <pension 2 لاکھ> ڈالوں تو
+u ہسپتال کو <donations 1 لاکھ> عطیہ دوں
+u اسکول کی فیس <tuition 3 لاکھ> ہے
+u کرایہ <other- 1 لاکھ> کم ہو جائے

@@ -1,0 +1,3 @@
+# Replaces "localhost" in the main settings, which would shut out everyone but the host itself
+[server]
+address = "0.0.0.0"

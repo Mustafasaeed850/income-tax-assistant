@@ -58,7 +58,8 @@ def gold_text(row):
 
 def has_figures(answer, row):
     numbers = {float(n.replace(",", "")) for n in re.findall(r"\d[\d,]*(?:\.\d+)?", answer)}
-    return all(t["total_tax"] in numbers for t in row.get("expected_tax", []))
+    # "You owe no tax" is right without the figure 0, so a tax of zero is left to the judge.
+    return all(t["total_tax"] in numbers for t in row.get("expected_tax", []) if t["total_tax"])
 
 
 def run_one(system, row):

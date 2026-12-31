@@ -6,7 +6,11 @@ import pytest
 
 from src import agent, messages, retrieval
 from src.file_intake import PayDetails
-from src.agent import Check, Grade, Rewrite, Route, SalaryDetails
+from src.agent import Check, Grade, Proof, Proofs, Rewrite, Route, SalaryDetails
+
+
+def first_words(prompt):
+    return " ".join(prompt.split("\n[1] ", 1)[1].split()[:8])
 
 
 class ScriptedLLM:
@@ -15,6 +19,8 @@ class ScriptedLLM:
         self.replies = {k: list(v) for k, v in replies.items()}
 
     def with_structured_output(self, schema):
+        if schema is Proofs and "Proofs" not in self.replies:                    # every sentence is proved, unless the test says otherwise
+            return SimpleNamespace(invoke=lambda prompt: Proofs(proofs=[Proof(sentence=n, supported=True, passage=1, quote=first_words(prompt)) for n in range(1, 20)]))
         return SimpleNamespace(invoke=lambda prompt: self.replies[schema.__name__].pop(0))
 
     def invoke(self, prompt):
@@ -151,6 +157,34 @@ def test_both_gives_the_calculation_and_the_rule(run):
     assert r["queries"] == ["When is the return due?"]        # the salary part must not steer the search
 
 
+PASSAGE = retrieval.search_bm25("penalty for late return of income")[0]
+REAL = " ".join(PASSAGE["text"].split()[10:20])
+
+
+def proof(sentence, quote=REAL, passage=1, supported=True):
+    return Proof(sentence=sentence, supported=supported, passage=passage, quote=quote)
+
+
+def test_each_sentence_gets_its_proof_and_an_unproved_one_is_marked(run):
+    r = run(Route=to("rules"), Grade=[Grade(relevant=[1], sufficient=True)], text=["You pay a penalty [1]. It is always Rs. 90,000 [1]."], Check=OK,
+            Proofs=[Proofs(proofs=[proof(1), proof(2, "a quote that the model made up itself")])])
+    assert "You pay a penalty [1]. It is always Rs. 90,000 [1]. ⚠" in r["answer"] and messages.UNPROVEN["english"] in r["answer"]
+    assert len(r["proofs"]) == 1 and r["proofs"][0]["quote"] in PASSAGE["text"] and r["sources"][0]["key_line"] == r["proofs"][0]["quote"]
+
+
+def test_an_answer_without_any_proof_is_never_shown(run):
+    nothing = Proofs(proofs=[proof(1, supported=False), proof(7), proof(1, passage=99)])
+    r = run(Route=to("rules"), Grade=[Grade(relevant=[1], sufficient=True)] * 3, text=["You pay nothing at all [1]."] * 3, Check=OK * 3,
+            Proofs=[nothing] * 3, Rewrite=[Rewrite(query="second search"), Rewrite(query="third search")])
+    assert r["answer"] == messages.NOT_FOUND["english"] and r["sources"] == []
+
+
+def test_an_answer_is_split_without_losing_anything():
+    text = "Yes. You must file [1]. It costs Rs. 1,000 a day [2][3].\n\nYou can claim these:\n- Donations to charity [1]\n- A pension fund payment [2]"
+    parts = agent.split_sentences(text)
+    assert "".join(parts) == text and len(parts) == 4 and parts[0].startswith("Yes. You must file [1].") and parts[2].startswith("You can claim these:")
+
+
 def test_chat_and_out_of_scope(run):
     assert run(Route=to("chat"), text=["Hello!"])["answer"] == "Hello!"
     assert run("موسم؟", Route=to("out_of_scope", "urdu"))["answer"] == messages.OUT_OF_SCOPE["urdu"]
@@ -228,3 +262,9 @@ def test_the_list_of_who_must_file_is_findable_by_its_title():
     """"Must I file if I own a car?" was answered from the exemptions in section 115, because section 114 was never found."""
     title = next(t for t in agent.SECTION_TITLES.replace("\n", " ").split(";") if t.strip().startswith("114 "))
     assert "above 1000 CC" in "".join(c["text"] for c in retrieval.with_neighbours(retrieval.search_bm25(title, k=4)))
+
+
+@pytest.mark.parametrize("route", ["rules", "out_of_scope"])
+def test_a_named_section_is_found_by_its_number(run, route):
+    r = run("Explain section 153", Route=to(route, question="Explain section 153"), Grade=[Grade(relevant=[1], sufficient=True)], text=["It is about goods [1]."], Check=OK)
+    assert r["outcome"] == "answered" and all(s["section"].startswith("Section 153.") for s in r["sources"])

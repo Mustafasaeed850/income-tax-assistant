@@ -2,11 +2,16 @@
 pymupdf
 langchain-text-splitters>=0.3
 rank_bm25
+networkx
 langgraph>=0.2
 langchain-openai>=0.2
 langchain-chroma>=0.2
 chromadb>=0.5
 pytest
+
+# Learning from mistakes, and search by meaning
+pymongo
+tokenizers
 
 # Reading the user's files (OCR runs on this computer)
 python-docx

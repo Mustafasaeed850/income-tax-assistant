@@ -1,0 +1,47 @@
+{
+ "clear": {
+  "slips": 30,
+  "rules": {
+   "salary": 18,
+   "tax": 19
+  },
+  "network": {
+   "salary": 26,
+   "tax": 23
+  },
+  "both": {
+   "salary": 26,
+   "tax": 23
+  }
+ },
+ "poor": {
+  "slips": 30,
+  "rules": {
+   "salary": 18,
+   "tax": 19
+  },
+  "network": {
+   "salary": 26,
+   "tax": 23
+  },
+  "both": {
+   "salary": 26,
+   "tax": 23
+  }
+ },
+ "very poor": {
+  "slips": 30,
+  "rules": {
+   "salary": 14,
+   "tax": 12
+  },
+  "network": {
+   "salary": 22,
+   "tax": 15
+  },
+  "both": {
+   "salary": 22,
+   "tax": 15
+  }
+ }
+}

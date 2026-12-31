@@ -24,6 +24,7 @@ import pymupdf
 from PIL import Image, ImageOps
 from pydantic import BaseModel, Field
 
+from src import slip_model, slip_rules
 from src.messages import FILE_ERRORS
 from src.tax_calculator import SLABS, before_tax_salary, parse_amount
 
@@ -51,11 +52,13 @@ class PayDetails:
     tax_deducted: int | None = None
     tax_period: str | None = None
     tax_year: int | None = None
+    month: int | None = None                 # 1 to 12, the last month the salary is for
     estimated: bool = False                  # salary worked back from take-home pay
     salary_label: str = ""                   # the words next to the figure in the file, so the user can find it
     tax_label: str = ""
     sent: str = ""                           # the text that went to the LLM; empty for a bank statement
     credits: list = field(default_factory=list)      # bank statement only: (date, description, amount)
+    rows: list = field(default_factory=list)         # (label, amount) of every row, to learn from if a figure was read wrongly
 
 
 # ---------- Reading ----------
@@ -66,30 +69,35 @@ def ocr_engine():
     return RapidOCR()
 
 
-def read_image(data, turned=False):
-    """OCR, with the words put back into rows. A tilted or sideways photo is straightened first."""
+def read_image(data):
+    return "\n".join(" | ".join(text for _, _, text in row) for row in image_rows(data))
+
+
+def image_rows(data, turned=False):
+    """OCR, with the words put back into rows of (left, right, text). A tilted or sideways photo is straightened first."""
     r = ocr_engine()(data)
     if not r.txts:
-        return ""
+        return []
     upright = [math.dist(b[0], b[1]) > math.dist(b[0], b[3]) for b, text in zip(r.boxes, r.txts) if len(text) > 3]
     if not turned and sum(upright) < len(upright) / 2:
         image = ImageOps.exif_transpose(Image.open(io.BytesIO(data))).convert("RGB").rotate(90, expand=True)
         turned_data = io.BytesIO()
         image.save(turned_data, "PNG")
-        return read_image(turned_data.getvalue(), turned=True)
+        return image_rows(turned_data.getvalue(), turned=True)
     tilt = statistics.median(math.atan2(b[1][1] - b[0][1], b[1][0] - b[0][0]) for b in r.boxes)
     words = []
     for box, text in zip(r.boxes, r.txts):
         x, y = sum(p[0] for p in box) / 4, sum(p[1] for p in box) / 4
         height = math.dist(box[0], box[3])
-        words.append((y * math.cos(tilt) - x * math.sin(tilt), x * math.cos(tilt) + y * math.sin(tilt), height, text))
+        across = [p[0] * math.cos(tilt) + p[1] * math.sin(tilt) for p in box]
+        words.append((y * math.cos(tilt) - x * math.sin(tilt), x * math.cos(tilt) + y * math.sin(tilt), height, text, min(across), max(across)))
     rows = []
     for word in sorted(words):
         if rows and word[0] - rows[-1][-1][0] < word[2] / 2:
             rows[-1].append(word)
         else:
             rows.append([word])
-    return "\n".join(" | ".join(w[3] for w in sorted(row, key=lambda w: w[1])) for row in rows)
+    return [[(w[4], w[5], w[3]) for w in sorted(row, key=lambda w: w[1])] for row in rows]
 
 
 def read_pdf(data):
@@ -99,10 +107,13 @@ def read_pdf(data):
         pages = []
         for page in pdf:
             words = page.get_text("words")
-            # a scanning app may print a line of its own under the picture of the page
-            scanned = len(words) < 30 and any(abs(pymupdf.Rect(i["bbox"])) > abs(page.rect) / 2 for i in page.get_image_info())
-            pages.append(_rows_of(words) if words and not scanned else read_image(page.get_pixmap(dpi=200).tobytes("png")))
+            pages.append(_rows_of(words) if words and not is_scanned(page, words) else read_image(page.get_pixmap(dpi=200).tobytes("png")))
     return "\n".join(pages)
+
+
+def is_scanned(page, words):
+    """A scanning app may print a line of its own under the picture of the page."""
+    return len(words) < 30 and any(abs(pymupdf.Rect(i["bbox"])) > abs(page.rect) / 2 for i in page.get_image_info())
 
 
 def _rows_of(words):
@@ -213,11 +224,16 @@ def mask_private_numbers(text, typed=False):
     return text
 
 
-def what_to_send(text):
-    """The part of a document the LLM needs: lines about pay, without names, employers, addresses or personal numbers."""
+def _hide(text):
     text = mask_private_numbers(text)
     for pattern, label in _NAMES:
         text = pattern.sub(label, text)
+    return text
+
+
+def what_to_send(text):
+    """The part of a document the LLM needs: lines about pay, without names, employers, addresses or personal numbers."""
+    text = _hide(text)
     return "\n".join(line for line in text.splitlines()
                      if line.strip() and _ABOUT_PAY.search(line) and not line.startswith("Attachment ") and not _TO_THE_LLM.search(line))
 
@@ -278,10 +294,23 @@ def find_pay_details(name, text):
     period = d.salary_period or usual
     result = PayDetails(name, d.kind, salary, period if salary is not None else None,
                         tax, (d.tax_period or period) if tax is not None else None, tax_year_of(*map(int, month.groups())) if month else None,
-                        salary_label=d.salary_label or "", tax_label=d.tax_label or "", sent=text)
+                        salary_label=d.salary_label or "", tax_label=d.tax_label or "", sent=text, month=int(month[2]) if month else None)
     if salary and d.take_home:
         if tax is not None and result.tax_period == result.salary_period:
             result.salary, result.estimated = salary + tax, True
+        else:
+            _estimate_before_tax(result)
+    return result
+
+
+def find_by_rules(name, text):
+    """The same without the LLM, for local mode: a network trained for this and rules. Nothing leaves this computer."""
+    f = slip_rules.find(text, slip_model.read)
+    result = PayDetails(name, f["kind"], f["salary"], f["salary_period"], f["tax"], f["tax_period"], tax_year_of(*f["month"]) if f["month"] else None,
+                        f["month"][1] if f["month"] else None, salary_label=f["salary_label"], tax_label=f["tax_label"])
+    if result.salary and f["take_home"]:
+        if result.tax_deducted is not None and result.tax_period == result.salary_period:
+            result.salary, result.estimated = result.salary + result.tax_deducted, True
         else:
             _estimate_before_tax(result)
     return result
@@ -337,14 +366,17 @@ def read_bank_statement(name, data, columns=None):
     return details
 
 
-def read_pay_file(name, data):
-    """The one function the app needs: file name and bytes in, PayDetails out. Raises ValueError with a message for the user."""
+def read_pay_file(name, data, private=False):
+    """The one function the app needs: file name and bytes in, PayDetails out. Raises ValueError with a message for the user.
+    private: never use the LLM."""
     if Path(name).suffix.lower() == ".csv":
         return read_bank_statement(name, data)
     text = read_text(name, data)
     if not text.strip():
         raise FileError("empty")
-    return find_pay_details(name, text)
+    found = find_by_rules(name, text) if private else find_pay_details(name, text)
+    found.rows = [(_hide(label), amount) for label, amount, _ in slip_model.rows(text)]
+    return found
 
 
 # ---------- Command line ----------

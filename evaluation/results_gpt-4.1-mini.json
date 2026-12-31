@@ -1303,7 +1303,7 @@
   "question": "I make Rs 45,000 a month. Do I owe any income tax in tax year 2027?",
   "gold": "total tax for tax year 2027 is Rs 0",
   "answer": "آپ کی ماہانہ آمدنی Rs 45,000 ہے، تو سالانہ آمدنی ہوگی Rs 45,000 × 12 = Rs 540,000۔\n\nٹیکس سال 2027 کے لیے، آمدنی Rs 600,000 تک ٹیکس سے مستثنیٰ ہے [2]۔ چونکہ آپ کی سالانہ آمدنی Rs 540,000 ہے جو Rs 600,000 سے کم ہے، اس لیے آپ کو ٹیکس ادا کرنے کی ضرورت نہیں ہے۔ \n\nلہٰذا، آپ کو ٹیکس سال 2027 میں کوئی انکم ٹیکس ادا نہیں کرنا ہوگا [2]۔",
-  "verdict": "incorrect",
+  "verdict": "correct",
   "reason": "The answer correctly calculates annual income, states the exemption limit, and concludes no tax is owed for 2027.",
   "gold_section_used": null,
   "outcome": null,

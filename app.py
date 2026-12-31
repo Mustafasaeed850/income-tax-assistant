@@ -1,17 +1,22 @@
 """The chat app. Run:  streamlit run app.py"""
+import html
 import logging
 import os
 from dataclasses import replace
+from datetime import date, datetime
 
 import openai
 import streamlit as st
 
-from src.agent import URDU_SCRIPT, ask
-from src.file_intake import SUPPORTED, FileError, file_error, read_pay_file
+from src import law_graph, learning, local_mode, map_chat, memory, tools, trap_chat, traps, updates
+from src.agent import URDU_SCRIPT, ask, current_tax_year
+from src.file_intake import SUPPORTED, FileError, PayDetails, file_error, read_pay_file, read_text
 from src.messages import CALC, PER
 from src.style import css, slip
 from src.tax_calculator import SLABS, parse_amount, to_annual
+from src.tools_text import TOOLS_TEXT
 from src.ui_text import CARD, LANGUAGES, TEXT
+from src.voice import transcribe
 
 FILE_TYPES = [s[1:] for s in SUPPORTED]
 PERIODS = ["monthly", "yearly"]
@@ -80,12 +85,68 @@ def show(message, number):
         if message.get("outcome") == "answered":
             fbr_links(message, number)
         if message.get("sources"):
-            with st.expander(CARD[message["language"]]["sources"].format(n=len(message["sources"]))), st.container(key=f"ltr-sources-{number}"):
+            with st.expander(CARD[message["language"]]["sources"].format(n=len(message["sources"])), expanded=bool(message.get("passages_shown"))), st.container(key=f"ltr-sources-{number}"):
                 for source in message["sources"]:
                     page = f"#page={source['page']}" if source["page"] else ""
                     cited = f"[{source['number']}] " if "number" in source else ""
                     st.markdown(f"**{cited}{source['section']}**  \n[{source['title']}]({source['url']}{page})")
-                    st.text(source["text"].split("\n", 1)[-1])
+                    text = source["text"].split("\n", 1)[-1]
+                    before, line, after = text.partition(source["key_line"]) if source.get("key_line") else (text, "", "")
+                    st.html(f'<p class="passage">{html.escape(before)}<mark>{html.escape(line)}</mark>{html.escape(after)}</p>')
+        if message.get("trace"):
+            behind(message, number)
+
+
+def behind(message, number):
+    """The steps the agent took, and how the sections it used refer to each other."""
+    words = TOOLS_TEXT[message["language"]]
+    sections = list(dict.fromkeys(law_graph.key(s["section"]) for s in message["sources"] if s.get("doc_id") == "ordinance"))
+    with st.expander(words["behind"]):
+        st.markdown(f"**{words['steps']}**")
+        with st.container(key=f"ltr-steps-{number}"):
+            st.text("\n".join(f"{n}. {step}" for n, step in enumerate(message["trace"], 1)))
+        if message.get("proofs"):
+            st.markdown(f"**{words['proofs']}**")
+            for proof in message["proofs"]:
+                st.html(f'<div class="proof">{html.escape(proof["sentence"].replace("**", ""))}<q dir="ltr">{html.escape(" ".join(proof["quote"].split()))} [{proof["passage"]}]</q></div>')
+        if any(law_graph.linked_sections(s) for s in sections):
+            st.markdown(f"**{words['links']}**")
+            st.graphviz_chart(law_graph.drawing(sections[:3], limit=4))
+
+
+def correct(question):
+    """The local model understood a question wrongly: the user says what it was about, and the model learns it."""
+    with st.expander(w["wrong_topic"]):
+        topic = st.selectbox(w["right_topic"], learning.TOPICS, None, format_func=w["topics"].get, key=f"topic-{len(state.messages)}")
+        st.caption(w["teach_note"])
+        if st.button(w["teach"], disabled=not topic):
+            with st.spinner(""):
+                learned = learning.learn(question, topic)
+            st.toast(w["learned" if learned else "not_learned"], icon=":material/school:")
+            if learned:
+                del state.messages[-2:]
+                submit(question)
+                st.rerun()
+
+
+def report(question):
+    """The answer was wrong: the user says why, and the question is answered again with that note."""
+    with st.expander(w["wrong_answer"]), st.form(f"report-{len(state.messages)}", border=False):
+        note = st.text_input(w["what_wrong"], placeholder=w["what_wrong_example"], max_chars=300)
+        st.caption(w["answer_note"])
+        if st.form_submit_button(w["try_with_note"]) and note.strip():
+            learning.learn_answer(question, note, state.messages[-1]["language"])
+            del state.messages[-2:]
+            submit(question)
+            st.rerun()
+
+
+def learn_from(pay):
+    """The confirmed figures are right. If the slip network reads this file differently, it learns from it."""
+    if pay.rows and pay.salary_period == (pay.tax_period or pay.salary_period) and learning.is_misread(pay.rows, pay.salary, pay.tax_deducted) and memory.ready():
+        with st.spinner(w["slip_learning"]):
+            good = learning.learn_slip(pay.rows, pay.salary, pay.tax_deducted)
+        st.toast(w["slip_learned" if good else "slip_not_learned"], icon=":material/school:")
 
 
 def follow_ups(message):
@@ -98,10 +159,13 @@ def follow_ups(message):
         names = ["deadline", "credits"]
         if message["comparison"] and message["comparison"][0] == "more":
             names.insert(0, "refund")
-        elif len(message["calculation"]) == 1 and message["calculation"][0].tax_year == 2027:
+        elif len(message["calculation"]) == 1 and message["calculation"][0].tax_year - 1 in SLABS:
             names.insert(0, "other_year")
+    labels = {**t["follow_ups"]}
+    if "other_year" in names:
+        labels["other_year"] = labels["other_year"].format(year=message["calculation"][0].tax_year - 1)
     asked = {m["content"] for m in state.messages}
-    return [t["follow_ups"][name] for name in names if t["follow_ups"][name] not in asked][:3]
+    return [labels[name] for name in names if labels[name] not in asked][:3]
 
 
 def buttons(labels, key, as_list=False):
@@ -118,7 +182,7 @@ def read(file, question=None):
     state.file_error = None
     try:
         with st.spinner(t["reading"]):
-            found = read_pay_file(file.name, file.getvalue())
+            found = read_pay_file(file.name, file.getvalue(), private)
     except FileError as error:
         state.file_error = file_error(error.code, state.language)
     except openai.OpenAIError as error:
@@ -205,6 +269,7 @@ def check_values(pay):
         has_tax = amounts["tax"] is not None
         state.facts = replace(pay, salary=amounts["salary"], salary_period=salary_period, tax_deducted=amounts["tax"], tax_year=year,
                               tax_period=tax_period if has_tax else None, estimated=pay.estimated and amounts["salary"] == pay.salary)
+        learn_from(state.facts)
         state.found, state.file_from = None, len(state.messages)
         submit(state.file_question or t["file_question" if has_tax else "file_question_no_tax"])
     st.rerun()
@@ -244,6 +309,15 @@ def offer_another_try():
         st.rerun()
 
 
+def as_messages(question, result):
+    answer, calculation = result["answer"], result.get("calculation")
+    return [{"role": "user", "content": question},
+            {"role": "assistant", "content": answer, "text": result.get("rules_answer", "" if calculation else answer),
+             "calculation": calculation, "comparison": result.get("comparison"), "choices": result.get("choices", []),
+             "language": result["language"], "outcome": result["outcome"], "sources": result["sources"],
+             "trace": result.get("trace"), "proofs": result.get("proofs"), "topic": result.get("topic"), "passages_shown": result.get("passages_shown")}]
+
+
 def answer_pending():
     """Answer the waiting question. If that fails or is stopped, the question stays on the screen with a Try again button."""
     show({"role": "user", "content": state.pending}, "pending")
@@ -257,31 +331,80 @@ def answer_pending():
             st.empty()                          # clears what the page showed below, which would stay until the answer is ready
         try:
             history = state.messages[state.file_from:]          # nothing from before a file was added or removed
-            result = ask(state.pending, history, state.facts, lambda step: status.update(label=t["steps"].get(step)))
+            result = (local_mode.ask if private else ask)(state.pending, history, state.facts, lambda step: status.update(label=t["steps"].get(step)))
         except Exception as error:
             logging.exception("The question could not be answered")
             state.failed = problem(error)
         else:
-            answer, calculation = result["answer"], result.get("calculation")
-            state.messages += [
-                {"role": "user", "content": state.pending},
-                {"role": "assistant", "content": answer, "text": result.get("rules_answer", "" if calculation else answer),
-                 "calculation": calculation, "comparison": result.get("comparison"), "choices": result.get("choices", []),
-                 "language": result["language"], "outcome": result["outcome"], "sources": result["sources"]}]
+            state.messages += as_messages(state.pending, result)
             state.pending = state.failed = None
         st.rerun()
     offer_another_try()
 
 
+def ask_the_map():
+    """Questions under the map of the law, answered by the models on this computer. The newest answer is first, next to the map."""
+    st.subheader(w["map_ask"], anchor=False)
+    section, said = state["map-section"], state.setdefault("map-messages", [])
+    with st.container():                        # inside a container the box stays under the map
+        typed = st.chat_input(w["map_hint"], key="map-question", max_chars=300, accept_file="multiple", file_type=[kind for kind in FILE_TYPES if kind != "csv"])
+    st.caption(w["map_private"])
+    choices = follow_ups(said[-1]) if said and said[-1]["choices"] else [e.format(section=section) for e in w["map_examples"]]
+    question, files = buttons(choices, f"map-next-{len(said)}") or (typed.text if typed else ""), typed.files if typed else []
+    if question.strip() or files:
+        try:
+            with st.spinner(w["fill_reading"]):
+                result = (map_chat.ask_picture("\n".join(read_text(f.name, f.getvalue()) for f in files), question, section, said, state.language) if files
+                          else map_chat.ask(question, section, said))
+        except Exception as error:
+            logging.exception("The question about the map could not be answered")
+            st.error(file_error(error.code if isinstance(error, FileError) else "damaged", state.language) if files else t["errors"][problem(error)], icon=":material/error:")
+            return
+        said += as_messages("\n".join([*(f.name for f in files), question]).strip(), result)
+        state["map-answered"] = result["sections"]
+        st.rerun()
+    for start in range(len(said) - 2, -1, -2):
+        for number in (start, start + 1):
+            show(said[number], f"map-{number}")
+
+
+def ask_about_traps():
+    """Questions under the tax trap finder, about the figures in its form. A model on this computer understands them (src/trap_model.py)."""
+    words, said = w["trap"], state.setdefault("trap-messages", [])
+    st.subheader(words["ask"], anchor=False)
+    with st.container():
+        typed = st.chat_input(words["hint"], key="trap-question", max_chars=300)
+    st.caption(words["private"])
+    question = buttons(words["examples"], f"trap-next-{len(said)}") or typed or ""
+    if question.strip():
+        found, bonus = state.get("trap", (None, 0))
+        facts = found.facts if found else traps.Facts(tools.this_year(), 0)
+        try:
+            with st.spinner(w["fill_reading"]):
+                said += as_messages(question, trap_chat.ask(question, facts, bonus, said))
+        except Exception as error:
+            logging.exception("The question about the traps could not be answered")
+            st.error(t["errors"][problem(error)], icon=":material/error:")
+            return
+        st.rerun()
+    for start in range(len(said) - 2, -1, -2):
+        for number in (start, start + 1):
+            show(said[number], f"trap-{number}")
+
+
 # ---------- The page ----------
 
-def header(start):
+def header():
     with st.container(key="band"):
         with st.container(horizontal=True, vertical_alignment="center"):
             st.html(f'<div class="brand">{t["title"]}</div>')
-            if not start and st.button(t["new_chat"], icon=":material/add_comment:"):
+            if state.tool:
+                if st.button(w["home"], icon=":material/home:"):
+                    state.tool = None
+                    st.rerun()
+            elif not start and st.button(t["new_chat"], icon=":material/add_comment:"):
                 state.messages, state.pending, state.failed, state.file_from = [], None, None, 0
-                state.found = state.file_error = None
+                state.found = state.file_error = state.heard = None
                 st.rerun()
             st.segmented_control(t["language"], LANGUAGES, format_func=LANGUAGES.get, key="language", required=True, label_visibility="collapsed")
         if start:
@@ -292,14 +415,51 @@ def header(start):
 
 def question_box():
     """At the bottom of the window during a chat, inside the first card on the start page."""
-    typed = st.chat_input(t["placeholder"], accept_file=True, file_type=FILE_TYPES, submit_mode="stop", disabled=not has_key)
+    typed = st.chat_input(t["placeholder"], accept_file=True, file_type=FILE_TYPES, accept_audio=not private, submit_mode="stop")
     if typed:
         state.file_error = None
         if typed.files:
             read(typed.files[0], typed.text)
+        if not private and typed.audio:
+            listen(typed.audio)
         submit(typed.text)
         if start:
             st.rerun()
+
+
+def listen(audio):
+    """The user checks the words before they are answered."""
+    try:
+        with st.spinner(w["listening"]):
+            state.heard = transcribe(audio.getvalue(), language=state.language)
+    except openai.OpenAIError as error:
+        state.file_error = t["errors"][problem(error)]
+    else:
+        state.file_error = None if state.heard else w["not_heard"]
+    st.rerun()
+
+
+def check_heard():
+    with st.form("heard-form"):
+        text = st.text_area(w["heard"], state.heard)
+        with st.container(horizontal=True):
+            ask_this, cancel = st.form_submit_button(w["ask_this"], type="primary"), st.form_submit_button(t["cancel"])
+    if cancel or (ask_this and text.strip()):
+        state.heard = None
+        if ask_this:
+            submit(text.strip())
+        st.rerun()
+
+
+def show_law():
+    """How current the law in use is, and a warning if FBR has something newer."""
+    status, up_to = updates.status(), f"{law_date:%d.%m.%Y}"
+    checked = f"{datetime.fromisoformat(status['checked']):%d.%m.%Y}" if "checked" in status else t["not_checked"]
+    if problem := status.get("problem"):
+        st.warning(t["newer_law"].format(up_to=f"{date.fromisoformat(problem['up_to']):%d.%m.%Y}", url=problem["url"]), icon=":material/warning:")
+    elif current_tax_year() not in SLABS:
+        st.warning(t["year_started"].format(year=current_tax_year(), up_to=up_to), icon=":material/warning:")
+    st.caption(t["law"].format(up_to=up_to, checked=checked) if has_key else w["law_fixed"].format(up_to=up_to))
 
 
 def start_page():
@@ -310,6 +470,7 @@ def start_page():
         clicked = buttons(([t["file_question"]] if state.facts else []) + t["examples"], "start", as_list=True)
         st.caption(t["ask_hint"])
         question_box()
+        st.caption(w["private_online" if online else "private_only"] if private else ":material/mic: " + w["voice_help"])
     if state.facts:                             # a new chat keeps the same file
         with right:
             file_in_use(state.facts)
@@ -318,8 +479,15 @@ def start_page():
             st.subheader(t["file_heading"], anchor=False)
             st.markdown(t["file_hint"])
             file = st.file_uploader(t["file_label"], FILE_TYPES, key=f"file-{state.uploads}", label_visibility="collapsed")
-            st.caption(":material/lock: " + t["privacy"])
-    st.caption(t["about"])
+            st.caption(":material/lock: " + (w["private_file"] if private else t["privacy"]))
+            if st.button(w["type_slip"], icon=":material/edit:"):
+                start_checking(PayDetails(w["my_figures"], "other"))
+                st.rerun()
+    if tool := tools.menu():
+        state.tool = state.opened = tool
+        st.rerun()
+    st.caption(t["about"].format(years=", ".join(map(str, SLABS))))
+    show_law()
     if file:
         read(file)
     return clicked
@@ -327,24 +495,34 @@ def start_page():
 
 state = st.session_state
 for name, value in {"messages": [], "facts": None, "found": None, "file_question": None, "file_error": None, "form_errors": {}, "forms": 0,
-                    "uploads": 0, "file_from": 0, "pending": None, "failed": None, "language": "english"}.items():
+                    "uploads": 0, "file_from": 0, "pending": None, "failed": None, "language": "english",
+                    "tool": None, "heard": None}.items():
     state.setdefault(name, value)
-t = TEXT[state.language]
+t, w = TEXT[state.language], TOOLS_TEXT[state.language]
 st.set_page_config(page_title=t["title"], page_icon="🧾")
-start = not (state.messages or state.pending or state.found)
-st.html(css("start" if start else "chat", state.language == "urdu"))
-has_key = bool(os.environ.get("OPENAI_API_KEY"))
+start = not (state.messages or state.pending or state.found or state.tool or state.heard)
+st.html(css("start" if start or state.tool else "chat", state.language == "urdu"))
+online = bool(os.environ.get("TAX_APP_ONLINE"))         # set by online/streamlit_app.py: open to everyone, so it never uses the online model and saves nothing
+has_key = bool(os.environ.get("OPENAI_API_KEY")) and not online
+private = not has_key                                   # without a key the models on this computer answer (src/local_mode.py)
+law_date = updates.use_newest()
+if has_key:
+    updates.check_daily()                       # a new law needs new embeddings, so only with a key
 
-header(start)
+header()
+if state.tool:
+    with st.container(key="page"):
+        tools.show(state.tool, private)
+        if state.tool == "map":
+            ask_the_map()
+        if state.tool == "traps":
+            ask_about_traps()
+    if state.pop("opened", None):             # the card may have been far down the start page
+        st.html("<script>document.querySelector('[data-testid=stMain]')?.scrollTo(0, 0)</script>", unsafe_allow_javascript=True)
+    st.stop()
 if not start:
     question_box()
 with st.container(key="page"):
-    if not has_key:
-        st.warning(t["no_key"], icon=":material/key:")
-        if start:
-            question_box()
-        st.stop()
-
     question = None
     if start:
         question = start_page()
@@ -356,13 +534,23 @@ with st.container(key="page"):
         answer_pending()
     elif state.found:
         check_values(state.found)
+    elif state.heard:
+        check_heard()
     elif state.messages:
         last = state.messages[-1]
         if last["outcome"] == "not_found":
             st.markdown(t["reword"])
         if not last["choices"]:
             st.caption(t["next"])
+        if state.facts and last["comparison"] and last["comparison"][0] in ("more", "less") and st.button(w["letter_button"], icon=":material/edit_document:"):
+            state.tool = state.opened = "letter"
+            st.rerun()
         question = buttons(follow_ups(last), f"next-{len(state.messages)}")
+        if memory.ready():
+            if last.get("topic"):
+                correct(state.messages[-2]["content"])
+            elif not private and last["outcome"] in ("answered", "not_found") and (last["text"] or not last["calculation"]):
+                report(state.messages[-2]["content"])
     if state.file_error:
         st.error(state.file_error, icon=":material/error:")
     if state.facts and not state.found and not start:

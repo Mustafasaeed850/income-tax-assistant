@@ -1,0 +1,370 @@
+# Questions written for training the local-mode model (src/private_mode.py). None of them is in evaluation/.
+# [topic], then one question per line: e = English, r = Roman Urdu, u = Urdu script
+[calculation]
+e how much tax on 120000 per month
+e calculate the tax on my salary of 90,000
+e what will be deducted from a pay of 3 lakh monthly
+e I get 45 lakh yearly, work out my income tax
+e tax on 200k salary
+e my package is 2.4 million a year, how much goes to tax
+e compute annual tax for a salaried person earning 175000
+e what is my take home if I earn 260,000 per month
+e compare tax on 1 lakh in 2026 and 2027
+e did my company cut the right tax from my salary
+e is the tax on my slip correct
+e how much should they deduct on 85000 a month
+e salary 500000 monthly tax please
+e I earn 22 lakh with a bonus, what tax do I owe
+r 80 hazar tankhwah par kitna tax banta hai
+r mahana 150000 par tax batao
+r salana 30 lakh income par tax kitna hoga
+r dhai lakh salary ka tax nikal do
+r kya meri company ne sahi tax kaata hai
+r 1 lakh 20 hazar mahana par kitni katoti hogi
+r meri pay 95000 hai is par tax lagega ya nahi kitna
+r tax calculate kar dein salary 4 lakh
+u ایک لاکھ تنخواہ پر کتنا ٹیکس بنتا ہے
+u میری سالانہ آمدنی 25 لاکھ ہے ٹیکس کتنا ہوگا
+u 90 ہزار ماہانہ پر ٹیکس نکال دیں
+u میری ماہانہ تنخواہ 3 لاکھ ہے کتنا ٹیکس دینا ہوگا
+u کیا کمپنی نے درست ٹیکس کاٹا ہے
+u 60000 روپے تنخواہ پر ٹیکس حساب کریں
+[return_date]
+e last date to submit the tax return
+e by which date should I file my income tax return
+e what is the deadline for returns this year
+e until when can salaried people file
+e due date of the annual return
+e is the closing date for filing in September
+r return jama karane ki aakhri tareekh kya hai
+r kis tareekh tak return bharna hota hai
+r tax return ki last date batayein
+u ٹیکس ریٹرن جمع کرانے کی آخری تاریخ کیا ہے
+u گوشوارہ کس تاریخ تک داخل کرنا ہوتا ہے
+u ریٹرن بھرنے کی ڈیڈ لائن کب ہے
+[return_who]
+e do I need to file a return if my income is small
+e who is required to furnish an income tax return
+e must salaried persons file returns even when tax is deducted
+e I have a car and low income, is filing compulsory
+e my employer already deducts tax so why should I file
+e is it mandatory to file with an income under 6 lakh
+e I own a house, do I have to submit a return
+r kya mujhe return file karna zaroori hai
+r kin logon ko return jama karna hota hai
+r company tax kaat leti hai phir bhi return bharna parega
+r mere paas gari hai kya return dena lazmi hai
+u کیا مجھے گوشوارہ جمع کرانا لازمی ہے
+u کن لوگوں کے لیے ریٹرن بھرنا ضروری ہے
+u کمپنی ٹیکس کاٹ لیتی ہے تو کیا پھر بھی ریٹرن دینا ہوگا
+[late_penalty]
+e fine for not submitting the return on time
+e what happens if I file after the due date
+e penalty if someone does not file at all
+e how much is the late filing fine per day
+e I missed the deadline what will it cost me
+e surcharge to get on the active list after late filing
+r return der se jama karane par kitna fine hai
+r agar deadline guzar jaye to kya jurmana lagega
+r return na bharne ki saza kya hai
+r time par file nahi kiya ab kitna jurmana
+u اگر گوشوارہ جمع نہ کراؤں تو کیا سزا ہوگی
+u آخری تاریخ گزر گئی اب کتنا جرمانہ دینا ہوگا
+[refund]
+e my employer deducted too much, how can I get the money back
+e how to claim an income tax refund
+e time limit to apply for a refund
+e how long does FBR take to pay a refund
+e extra tax was withheld, can it be returned
+e refund application was rejected or not answered
+r zyada tax kat gaya wapas kaise milega
+r refund ke liye apply kaise karun
+r FBR refund kitne din mein deta hai
+r extra kata hua tax wapis lena hai
+u ریفنڈ کے لیے درخواست کیسے دیں
+u ایف بی آر سے رقم واپس لینے کا طریقہ
+[revise]
+e I made a mistake in my return, how do I fix it
+e can I change a return after submitting it
+e how to revise a filed return
+e forgot to mention income in the submitted return
+r return mein ghalti ho gayi theek kaise karun
+r jama shuda return tabdeel ho sakta hai
+r return revise karne ka tareeka
+u جمع شدہ ریٹرن میں تبدیلی کیسے کریں
+u گوشوارے میں غلط معلومات لکھ دیں اب کیا کروں
+u ریٹرن پر نظر ثانی کیسے ہوتی ہے
+[extension]
+e how to request an extension of the filing date
+e I was abroad and could not file in time, can the date be extended
+r return ke liye mazeed waqt kaise milega
+r date extend karwani hai kya karun
+r bemari ki wajah se time chahiye return ke liye
+u گوشوارہ جمع کرانے کے لیے مزید وقت کیسے لیں
+u تاریخ میں توسیع کی درخواست
+[donation]
+e does giving to charity reduce my tax
+e tax credit for donations to a hospital
+e I donated to an NGO, what benefit do I get
+e limit on donation credit for individuals
+r charity dene se tax kam hota hai
+r donation par kitni tax chhoot milti hai
+r hospital ko chanda diya hai tax mein faida hoga
+u خیرات یا عطیہ دینے سے ٹیکس کم ہوتا ہے
+u فلاحی ادارے کو چندہ دینے پر ٹیکس کریڈٹ
+[pension_fund]
+e investing in a voluntary pension scheme tax benefit
+e credit for contributions to a pension fund
+e how much can I put in VPS to save tax
+r pension fund mein paise dalne se tax bachta hai
+r VPS mein invest karne ka tax faida
+u پنشن فنڈ میں رقم جمع کرانے پر ٹیکس رعایت
+u رضاکارانہ پنشن اسکیم سے ٹیکس بچت
+[zakat]
+e is zakat deductible from income
+e can I subtract zakat paid when working out tax
+e zakat deducted by the bank and income tax
+r zakat dene se tax mein kami hoti hai
+r zakat income se minus hoti hai kya
+u زکوٰۃ ادا کرنے پر ٹیکس میں چھوٹ
+u کیا زکوٰۃ آمدنی سے منہا ہوتی ہے
+[tuition]
+e tax relief on children's school fee
+e can parents deduct education expenses
+e allowance for university fees I pay for my kids
+r bachon ki school fees par tax mein chhoot
+r taleem ke kharche tax se minus ho sakte hain
+u بچوں کی اسکول فیس پر ٹیکس میں رعایت
+u تعلیمی اخراجات کی کٹوتی
+[salary_income]
+e is my bonus taxable
+e which allowances are counted as salary
+e is overtime taxed
+e conveyance allowance taxable or not
+e does house rent allowance count as income
+e are commissions from my employer part of salary
+r kaun se allowance salary mein shamil hain
+r overtime ki raqam par tax hai
+r house rent allowance par tax lagta hai kya
+u کیا بونس پر ٹیکس لگتا ہے
+u کون سے الاؤنس تنخواہ میں شمار ہوتے ہیں
+u ہاؤس رینٹ الاؤنس پر ٹیکس
+[perks]
+e company car provided by employer tax
+e is accommodation given by the employer taxable
+e employer gave me a loan without interest
+e my office pays my phone and gas bills, taxable benefit
+e value of perquisites for a company maintained car
+r company ki gari milne par tax
+r office ne ghar diya hai is par tax lagega
+r employer se bina sood qarza liya hai tax hoga
+u کمپنی کی دی ہوئی گاڑی پر ٹیکس
+u کمپنی کی طرف سے رہائش ملنے پر ٹیکس
+u ملازم کو بلا سود قرض پر ٹیکس
+[salary_deduction]
+e how does my employer calculate the monthly deduction
+e is the company responsible for withholding tax from pay
+e can my employer adjust tax credits in the monthly deduction
+e law about deducting tax from salary every month
+r company har mahine tax kis tarah kaatti hai
+r kya employer par tax kaatna lazmi hai
+r salary se tax katne ka qanoon
+u کمپنی ہر مہینے ٹیکس کیسے کاٹتی ہے
+u آجر کا تنخواہ سے ٹیکس کاٹنے کا قانون
+[bank_profit]
+e tax on savings account profit
+e rate of tax on bank deposits interest
+e profit from national savings certificates tax rate
+e how much does the bank deduct from my profit if I am a non-filer
+r bank ke munafe par kitna tax hai
+r saving account ke profit par tax rate
+r non filer ke bank profit par kitna katega
+u بینک کے منافع پر کتنے فیصد ٹیکس ہے
+u سیونگ اکاؤنٹ کے منافع پر ٹیکس کی شرح
+[cash]
+e tax on withdrawing cash from the bank
+e ATM withdrawal tax for non filers
+e limit of cash withdrawal without tax
+r bank se cash nikalne par tax
+r ATM se paise nikalwane par kitna tax katta hai
+u بینک سے نقد رقم نکالنے پر ٹیکس
+u اے ٹی ایم سے پیسے نکالنے پر کٹوتی
+[vehicle]
+e advance tax when buying a new car
+e car registration tax filer and non filer
+e transfer of vehicle withholding tax
+r nayi gari khareedne par tax
+r gari ki registration par filer ka tax kitna hai
+r car transfer karwane ka tax
+u نئی گاڑی خریدنے پر ٹیکس
+u گاڑی کی رجسٹریشن یا منتقلی پر ٹیکس
+[property_sale]
+e tax when I sell my plot
+e advance tax on selling a house
+e seller tax on transfer of property
+r plot bechne par kitna tax
+r ghar bechun to tax kitna dena hoga
+u پلاٹ بیچنے پر کتنا ٹیکس ہے
+u مکان فروخت کرنے پر ٹیکس
+[property_purchase]
+e tax on buying a flat
+e withholding tax for the purchaser of property
+e purchase of plot by a non filer
+r ghar khareedne par tax
+r plot lene par filer kitna tax dega
+u گھر خریدنے پر کتنا ٹیکس دینا ہوگا
+u پلاٹ کی خریداری پر ٹیکس
+[cards_abroad]
+e tax on paying foreign websites with a credit card
+e debit card international transaction tax
+e tax on online subscriptions paid in dollars
+r credit card se bahar payment par tax
+r foreign website par card use karne ka tax
+u بیرون ملک کارڈ سے ادائیگی پر ٹیکس
+u کریڈٹ کارڈ سے غیر ملکی خریداری پر ٹیکس
+[filer_status]
+e benefits of being a filer
+e what does active taxpayer mean
+e how can I check if I am on the active taxpayers list
+e difference between filer and non-filer
+e my name is not on the ATL
+r filer banne ke kya faide hain
+r active taxpayer list mein naam kaise check karein
+r filer aur non filer mein farq
+u فائلر ہونے کے فائدے
+u ایکٹو ٹیکس پیئر لسٹ میں نام کیسے دیکھیں
+u فائلر اور نان فائلر میں کیا فرق ہے
+[register]
+e how to register with FBR for the first time
+e steps to get an NTN
+e create an account on Iris
+e I want to become a tax filer, where do I start
+e documents needed for registration
+r NTN kaise banwayein
+r FBR mein pehli dafa register kaise hon
+r filer banne ka tareeka batayein
+u ایف بی آر میں رجسٹریشن کا طریقہ
+u این ٹی این نمبر کیسے بنتا ہے
+u میں فائلر بننا چاہتا ہوں
+[how_to_file]
+e how do I fill in my income tax return on Iris
+e guide to complete the return form online
+e forgot my Iris password
+e steps for e-filing
+r Iris par return kaise bharein
+r online return file karne ka tareeka
+r Iris ka password bhool gaya hoon
+u آئرس پر ریٹرن کیسے بھریں
+u آن لائن گوشوارہ جمع کرانے کا طریقہ
+u آئرس کا پاس ورڈ بھول گیا
+[pay_tax]
+e how can I pay the tax I owe
+e where do I deposit income tax, which bank
+e how to make a PSID for payment
+r tax jama kahan aur kaise karwana hai
+r PSID kaise banate hain
+u ٹیکس کی رقم کہاں اور کیسے جمع کرائیں
+u ٹیکس ادا کرنے کا طریقہ
+[records]
+e how long must I keep my tax documents
+e which papers should I save for tax purposes
+e do I need to keep salary slips and for how many years
+r tax ke kaghzat kitne saal sambhal kar rakhun
+r kaun se documents record mein rakhne chahiye
+u ٹیکس کا ریکارڈ کتنے سال رکھنا ہوتا ہے
+u کون سی دستاویزات سنبھال کر رکھنی چاہئیں
+[wealth]
+e do I have to file a wealth statement
+e what goes in the statement of assets and liabilities
+e penalty for not filing wealth statement
+r wealth statement kya hoti hai
+r asason ki tafseel dena zaroori hai kya
+u ویلتھ اسٹیٹمنٹ جمع کرانا ضروری ہے
+u اثاثوں کی تفصیل نہ دینے پر جرمانہ
+[foreign_assets]
+e declare my property in Dubai
+e I hold money in a bank overseas, reporting rules
+e foreign income and assets statement
+r bahar ke bank account ki information deni hoti hai
+r Dubai mein property hai FBR ko batana hoga
+u بیرون ملک اثاثے ظاہر کرنا
+u غیر ملکی بینک اکاؤنٹ کی اطلاع
+[exemptions]
+e is medical allowance exempt from tax
+e tax on gratuity at retirement
+e is provident fund withdrawal taxable
+e leave encashment on retirement exempt
+e compensation for losing my job
+r medical allowance par tax maaf hai
+r gratuity par tax lagta hai kya
+r provident fund ki raqam par tax
+r retirement par milne wali raqam par tax
+u میڈیکل الاؤنس پر ٹیکس کی چھوٹ
+u گریجویٹی یا پراویڈنٹ فنڈ پر ٹیکس
+u ریٹائرمنٹ پر ملنے والی رقم پر ٹیکس
+[pension_received]
+e my father gets a pension, is it taxed
+e tax rate for pensioners
+r pension par tax lagta hai
+r retired logon ki pension ka tax
+u پنشن لینے والوں پر ٹیکس
+u کیا پنشن پر ٹیکس کٹتا ہے
+[residence]
+e am I a resident for tax if I live abroad
+e overseas Pakistani working in Saudi, resident or non-resident
+r bahar rehne wale ka tax resident status
+r kitne din Pakistan mein rehne se resident hote hain
+u کتنے دن پاکستان میں رہنے پر رہائشی شمار ہوں گے
+u بیرون ملک رہنے والے پاکستانی کی ٹیکس حیثیت
+[hiding]
+e what if I do not show all my income
+e punishment for false information to FBR
+e unexplained money in my account
+r income chhupane ki saza
+r FBR ko ghalat maloomat dene par jurmana
+u آمدنی چھپانے کی سزا
+u ایف بی آر کو غلط معلومات دینے پر کیا ہوتا ہے
+[surcharge]
+e surcharge on high salary above one crore
+e extra tax on income over 10 million
+r ek crore se zyada salary par surcharge
+u ایک کروڑ سے زیادہ آمدنی پر سرچارج
+[chat]
+e hello
+e hi there, who are you
+e thanks a lot
+e what can you help me with
+e good morning
+r assalam o alaikum
+r shukriya bhai
+r aap kya kar sakte hain
+r kaise ho
+u السلام علیکم
+u شکریہ
+u آپ کیا مدد کر سکتے ہیں
+[out_of_scope]
+e sales tax rate on mobile phones
+e how to register a company
+e which shares should I buy
+e tax on my shop's profit
+e my freelance income from Fiverr
+e rental income from my building
+e write me a poem
+e who won the cricket match
+e customs duty on importing a car
+e best bank for a car loan
+e recipe for biryani
+e corporate tax rate for a private limited company
+r meri dukan ki kamai par tax
+r kiraye ki aamdani par kitna tax
+r freelancing ki income ka tax
+r aaj ka mausam kaisa hai
+r sales tax return kaise bharein
+r konsa mobile achha hai
+r karobar ka tax kitna hota hai
+u میری دکان کی آمدنی پر ٹیکس
+u آج موسم کیسا ہے
+u کرائے کی آمدنی پر کتنا ٹیکس
+u سیلز ٹیکس کیا ہے
+u کون سے شیئرز خریدوں
+u مجھے ایک کہانی سناؤ

@@ -1,0 +1,54 @@
+# meaning: the ways it is written in English, Roman Urdu and Urdu (starts of words)
+sell: sell, sold, sale of, selling, bech, farokht, فروخت, بیچ
+buy: buy, purchas, bought, khareed, kharid, خرید
+house: house, home, flat, plot, property, land, ghar, makaan, makan, zameen, jaidad, گھر, مکان, پلاٹ, جائیداد, زمین, فلیٹ
+car: car, vehicle, motor, gari, gaari, gaadi, گاڑی, گاڑیوں
+bank: bank, بینک, بنک
+profit: profit, interest, munaf, sood, منافع, سود
+cash: cash, withdraw, atm, naqd, nikalw, نقد, نکال, نکلوا, اے ٹی ایم
+card: card, credit card, debit, کارڈ
+abroad: abroad, foreign, overseas, dubai, saudi, bahar, bairoon, بیرون, باہر, غیر ملکی, دبئی
+return: return, goshwar, ریٹرن, گوشوار
+file: file, filing, submit, furnish, jama, bhar, جمع, بھر, داخل
+date: date, deadline, by when, until when, last day, tareekh, tarikh, kab tak, تاریخ, ڈیڈ لائن, کب تک
+late: late, after the due, missed, overdue, der se, guzar, دیر, گزر, تاخیر
+penalty: penalt, fine, punish, jurman, saza, جرمان, سزا
+refund: refund, money back, claim back, wapas, wapis, ریفنڈ, واپس
+extra: extra, too much, excess, more than, zyada, zaid, زیادہ, اضافی, زائد
+mistake: mistake, wrong, error, correct, fix, revis, ghalt, ghalat, theek, غلط, درست, نظر ثانی, تبدیل
+moretime: more time, extension, extend, mazeed, mohlat, توسیع, مزید, مہلت
+sick: sick, ill, abroad, bemar, بیمار
+charity: charit, donat, ngo, khairat, chanda, atiya, خیرات, عطی, چندہ, فلاحی
+pensionfund: pension fund, pension scheme, voluntary pension, vps, پنشن فنڈ, پنشن اسکیم
+pension: pension, پنشن
+zakat: zakat, zakah, زکو, زکات
+school: school, tuition, education, universit, fees, taleem, bachon, اسکول, تعلیم, فیس, بچوں
+salary: salar, pay, wage, tankhwa, tankhwah, tankhah, تنخواہ
+bonus: bonus, overtime, commission, بونس, اوور ٹائم, کمیشن
+allowance: allowance, rent, conveyance, الاؤنس
+medical: medical, health, ilaj, میڈیکل, علاج
+employer: employer, company, office, boss, daftar, malik, کمپنی, آجر, دفتر, ادارہ
+loan: loan, qarz, قرض
+benefit: accommodation, perquisite, provided by, phone bill, utilit, electricity, gas bill, rihaish, bijli, رہائش, بجلی
+deduct: deduct, withh, cut, kaat, kat, katt, katot, کاٹ, کٹ, کٹوتی
+monthly: month, mahan, mahin, ماہان, مہین
+creditrelief: credit, relief, reduce, lower, save tax, chhoot, chhut, kam ho, bachat, faida, چھوٹ, رعایت, کریڈٹ, بچت
+exempt: exempt, tax free, tax-free, maaf, معاف, مستثن, چھوٹ
+retire: retire, gratuity, provident, leave encash, severance, job los, ریٹائر, گریجویٹی, پراویڈنٹ
+filer: filer, active tax, atl, فائلر, ایکٹو ٹیکس
+become: become, register, registration, ntn, first time, ban sak, banwa, banne, رجسٹر, این ٹی این, بننا, بنتا
+nonfiler: non-filer, non filer, nonfiler, نان فائلر
+iris: iris, online, e-filing, efil, password, login, آئرس, آن لائن, پاس ورڈ
+paytax: psid, deposit, challan, kahan jama, where do i pay, ادا کرنے, چالان
+record: record, document, keep, paper, receipt, kaghaz, kagaz, sambhal, rakhn, ریکارڈ, دستاویز, کاغذ, سنبھال, رسید
+wealth: wealth, asset, liabilit, asas, ویلتھ, اثاث
+resident: resident, days in, stay in, din reh, رہائشی, کتنے دن
+hide: hide, hid, conceal, not show, false, unexplained, chhup, chupa, چھپا
+surcharge: surcharge, sarcharge, سرچارج
+crore: crore, karor, 10 million, ten million, کروڑ
+who: who, must i, do i have to, do i need, required, mandatory, compulsory, zaroori, lazmi, ضروری, لازمی
+business: business, shop, freelanc, rental, sales tax, customs, karobar, dukan, kiray, کاروبار, دکان, کرائے, سیلز
+howmuch: how much, calculate, compute, work out, kitna, kitni, nikal do, hisaab, کتنا, کتنی, حساب, نکال دیں
+howto: how do i, how to, how can i, steps, kaise, tareeka, tariqa, کیسے, طریقہ
+job: is there, hello, hi, thank, salam, shukriya, السلام, شکریہ
+when: when must, when do, when should, when is, by when, kab, کب

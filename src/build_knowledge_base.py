@@ -68,9 +68,9 @@ def section_label(number, rest):
     return f"Section {number}. {title}".strip()
 
 
-def ordinance_sections():
+def ordinance_sections(pdf=RAW / "ordinance_2026-06-30.pdf"):
     """Yield (section label, pages, text) for each section, or division of a schedule. pages: [(where the page starts in the text, page number)]."""
-    doc = pymupdf.open(RAW / "ordinance_2026-06-30.pdf")
+    doc = pymupdf.open(pdf)
     label, pages, lines, schedule = None, None, [], ""
     for page_no, page in enumerate(doc, 1):
         for block in page.get_text("dict")["blocks"]:
@@ -95,7 +95,7 @@ def ordinance_sections():
                 new_label = None
                 if bold and not schedule and (m := SECTION.match(text)):
                     new_label = section_label(m[1], m[2])
-                elif "[4AB] Subject to" in text:             # printed without a heading of its own
+                elif re.search(r"4AB[\])] Subject to", text):             # printed without a heading of its own
                     new_label = "Section 4AB. Surcharge"
                 elif bold and schedule and (m := DIVISION.match(text)):
                     new_label = f"{schedule}, Division {m[1].split()[1].upper()}"
@@ -163,7 +163,8 @@ def rate_card_sections():
     yield label, pages, "\n".join(lines)
 
 
-def build():
+def build(pdf=RAW / "ordinance_2026-06-30.pdf", ordinance=ORDINANCE, out=OUT / "chunks.jsonl", extra=(), rate_card=True):
+    """extra: more sections of the Ordinance. src/updates.py passes all of these for a newer Ordinance."""
     chunks, counts = [], {}
 
     def add(doc_id, title, url, section, text, pages=((0, None),), note=""):
@@ -179,16 +180,18 @@ def build():
 
     # The Ordinance starts with a table of contents; keep text from Section 1 onwards.
     started = False
-    for section, pages, text in ordinance_sections():
+    for section, pages, text in ordinance_sections(pdf):
         started = started or (section.startswith("Section 1.") and len(text) > 200)
         if started:
             section = f"{section}: {PART_TITLES[section]}" if section in PART_TITLES else section
-            add(**ORDINANCE, section=section, pages=pages, text=text)
+            add(**ordinance, section=section, pages=pages, text=text)
+    for section, pages, text in extra:
+        add(**ordinance, section=section, pages=pages, text=text)
     for title, url, section, text in markdown_sections(OUT / "ordinance_penalties.md"):
         add("ordinance", title, url, section, text, pages=[(0, 408)])
     for title, url, section, text in markdown_sections(OUT / "circulars.md"):
         add("circular-" + re.search(r"No\. (\d)", title)[1], title, url, section, text)
-    for section, pages, text in rate_card_sections():
+    for section, pages, text in rate_card_sections() if rate_card else ():
         plain = next((name for start, name in PLAIN_NAMES.items() if section.startswith(start)), None)
         add(**RATE_CARD, section=f"{section} ({plain})" if plain else section, pages=pages,
             text=text, note=RATE_COLUMNS + "\n")
@@ -196,7 +199,7 @@ def build():
         heading, text = web_page(name)
         add("fbr-web", "FBR website guidance", url, heading, text)
 
-    with open(OUT / "chunks.jsonl", "w", encoding="utf-8") as f:
+    with open(out, "w", encoding="utf-8") as f:
         f.writelines(json.dumps(c, ensure_ascii=False) + "\n" for c in chunks)
     return chunks, counts
 

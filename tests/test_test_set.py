@@ -4,6 +4,7 @@ from collections import Counter
 
 import pytest
 
+from evaluation.run_evaluation import has_figures
 from src.retrieval import load_chunks
 from src.tax_calculator import calculate_tax
 
@@ -33,3 +34,9 @@ def test_hand_worked_tax_matches_the_calculator(row):
 def test_gold_sections_exist(row):
     for wanted in row["expected_sections"]:
         assert any(s.startswith(wanted) for s in SECTIONS), wanted
+
+
+def test_no_tax_in_words_is_not_marked_wrong():
+    row = {"expected_tax": [{"tax_year": 2027, "total_tax": 0}]}
+    assert has_figures("You do not owe any income tax.", row)
+    assert not has_figures("You do not owe any income tax.", {"expected_tax": [{"tax_year": 2027, "total_tax": 6000}]})

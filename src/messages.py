@@ -171,3 +171,66 @@ def calculation_text(results, language, sources):
     parts.append(t["note"])
     parts.append(f"{t['source']}: " + "; ".join(f"{s['title']}, {s['section']}" for s in sources))
     return "\n\n".join(parts)
+
+# Local mode (src/local_mode.py), which writes no text of its own
+LOCAL_RULES = {
+    "english": "These are the parts of the law on this topic, word for word:",
+    "roman_urdu": "Is mauzoo par qanoon ke yeh hisse hain, lafz ba lafz (English mein):",
+    "urdu": "اس موضوع پر قانون کے یہ حصے ہیں، لفظ بہ لفظ (انگریزی میں):",
+}
+SECTION_SIMPLE = {
+    "english": "**{title}**, in simple words:\n\n{points}\n\nThese are the main points, not the whole section. The law's own words are below.",
+    "roman_urdu": "**{title}**, aasan alfaz mein:\n\n{points}\n\nYeh aham nukte hain, poora section nahi. Qanoon ke apne alfaz neeche hain (English mein).",
+    "urdu": "**{title}**، آسان الفاظ میں:\n\n{points}\n\nیہ اہم نکتے ہیں، پورا سیکشن نہیں۔ قانون کے اپنے الفاظ نیچے ہیں (انگریزی میں)۔",
+}
+SECTION_WORDS = {
+    "english": "**{title}**, word for word ({shown} of {total} parts). The models on this computer have no simple explanation of this section.",
+    "roman_urdu": "**{title}**, lafz ba lafz, English mein ({total} mein se {shown} hisse). Is computer ke models ke paas is section ki aasan wazahat nahi hai.",
+    "urdu": "**{title}**، لفظ بہ لفظ، انگریزی میں ({total} میں سے {shown} حصے)۔ اس کمپیوٹر کے ماڈلز کے پاس اس سیکشن کی آسان وضاحت نہیں ہے۔",
+}
+# Beside the map of the law (src/map_chat.py)
+MAP_LINKS = {
+    "english": "**{section}** refers to:\n{to}\n\nIt is mentioned in:\n{by}",
+    "roman_urdu": "**{section}** mein in ka zikr hai:\n{to}\n\nAur **{section}** ka zikr in mein hai:\n{by}",
+    "urdu": "**{section}** میں ان کا ذکر ہے:\n{to}\n\nاور **{section}** کا ذکر ان میں ہے:\n{by}",
+}
+MAP_BETWEEN = {
+    "english": "**{a}** and **{b}** are linked. This is where one refers to the other, word for word:",
+    "roman_urdu": "**{a}** aur **{b}** jure hue hain. Yahan ek mein doosre ka zikr hai, lafz ba lafz (English mein):",
+    "urdu": "**{a}** اور **{b}** جڑے ہوئے ہیں۔ یہاں ایک میں دوسرے کا ذکر ہے، لفظ بہ لفظ (انگریزی میں):",
+}
+MAP_PICTURE = {
+    "english": "Your picture names these sections:\n{sections}\n\nAsk about any of them. The start of each is below, word for word.",
+    "roman_urdu": "Aap ki picture mein in sections ka zikr hai:\n{sections}\n\nIn mein se kisi ke bare mein bhi poochein. Har ek ka shuru ka hissa neeche hai, lafz ba lafz (English mein).",
+    "urdu": "آپ کی تصویر میں ان دفعات کا ذکر ہے:\n{sections}\n\nان میں سے کسی کے بارے میں بھی پوچھیں۔ ہر ایک کا شروع کا حصہ نیچے ہے، لفظ بہ لفظ (انگریزی میں)۔",
+}
+MAP_NO_SECTIONS = {
+    "english": "I found no section of the Income Tax Ordinance in this picture. Type your question, or try a sharper picture. To check a salary slip, use the start page.",
+    "roman_urdu": "Is picture mein mujhe Income Tax Ordinance ka koi section nahi mila. Apna sawal likhein, ya zyada saaf picture dein. Salary slip check karne ke liye start page istemal karein.",
+    "urdu": "اس تصویر میں مجھے انکم ٹیکس آرڈیننس کی کوئی دفعہ نہیں ملی۔ اپنا سوال لکھیں، یا زیادہ صاف تصویر دیں۔ تنخواہ کی سلپ چیک کرنے کے لیے شروع کا صفحہ استعمال کریں۔",
+}
+MAP_NOT_LINKED = {
+    "english": "**{a}** and **{b}** don't refer to each other in the Ordinance.",
+    "roman_urdu": "Ordinance mein **{a}** aur **{b}** ek doosre ka zikr nahi karte.",
+    "urdu": "آرڈیننس میں **{a}** اور **{b}** ایک دوسرے کا ذکر نہیں کرتے۔",
+}
+NO_SECTION = {
+    "english": "The Income Tax Ordinance I have has no section {number}.",
+    "roman_urdu": "Mere paas maujood Income Tax Ordinance mein section {number} nahi hai.",
+    "urdu": "میرے پاس موجود انکم ٹیکس آرڈیننس میں سیکشن {number} نہیں ہے۔",
+}
+UNPROVEN = {
+    "english": "⚠ I found no words in the documents that prove this sentence. Check it before you rely on it.",
+    "roman_urdu": "⚠ Is jumle ka saboot mujhe documents ke alfaz mein nahi mila. Is par amal se pehle check karein.",
+    "urdu": "⚠ اس جملے کا ثبوت مجھے دستاویزات کے الفاظ میں نہیں ملا۔ اس پر عمل سے پہلے چیک کریں۔",
+}
+LOCAL_CHAT = {
+    "english": "Hello! Give me a salary, or ask about a tax rule.",
+    "roman_urdu": "Assalam o alaikum! Apni salary batayein, ya tax ka koi qanoon poochein.",
+    "urdu": "السلام علیکم! اپنی تنخواہ بتائیں، یا ٹیکس کا کوئی قانون پوچھیں۔",
+}
+LOCAL_ONE_AMOUNT = {
+    "english": "I see more than one amount. I can work with one, so write just your salary, for example: 150,000 a month.",
+    "roman_urdu": "Ek se zyada raqam nazar aa rahi hai. Hisaab ek raqam se hota hai, is liye sirf salary likhein, jaise: 150,000 mahana.",
+    "urdu": "ایک سے زیادہ رقمیں نظر آ رہی ہیں۔ حساب ایک رقم سے ہوتا ہے، اس لیے صرف تنخواہ لکھیں، جیسے: 150,000 ماہانہ۔",
+}

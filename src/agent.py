@@ -12,7 +12,7 @@ from langchain_openai import ChatOpenAI
 from langgraph.graph import END, START, StateGraph
 from pydantic import BaseModel, Field
 
-from src import messages, retrieval
+from src import law_graph, memory, messages, retrieval, sections
 from src.file_intake import mask_private_numbers
 from src.tax_calculator import SLABS, calculate_tax, parse_amount, to_annual
 
@@ -24,7 +24,7 @@ HISTORY_MESSAGES = 6     # earlier messages shown to the router
 
 @lru_cache
 def get_llm():
-    return ChatOpenAI(model=CHAT_MODEL, temperature=0, store=False)      # OpenAI keeps no copy beyond its abuse logs
+    return ChatOpenAI(model=CHAT_MODEL, temperature=0, store=False)      # the provider keeps no copy beyond its abuse logs
 
 
 def current_tax_year(today=None):
@@ -62,6 +62,17 @@ class Grade(BaseModel):
 class Check(BaseModel):
     problem: str = Field(description="what is wrong or missing, in one short sentence, or 'none'")
     verdict: Literal["ok", "incomplete", "wrong"]
+
+
+class Proof(BaseModel):
+    sentence: int
+    supported: bool = Field(description="true only if one passage states this")
+    passage: int | None = Field(description="number of that passage, else null")
+    quote: str = Field(description="5 to 40 words copied from that passage exactly as printed, which state it; empty if not supported")
+
+
+class Proofs(BaseModel):
+    proofs: list[Proof] = Field(description="one for each numbered sentence")
 
 
 class Rewrite(BaseModel):
@@ -153,6 +164,8 @@ ANSWER_PROMPT = """Answer a salaried person's question about Pakistani income ta
 - If the question compares cases (such as filer and non-filer), give the figure for each.
 - The current tax year is {tax_year} (1 July {previous_year} to 30 June {tax_year}). The Income Tax Ordinance passages are the law in
   force for this tax year. Mention a tax year only if the rule differs between years.
+- If the question asks you to explain a section, say in simple words what it means for a salaried person, point by point. If it is not
+  about salaried people, say whom it is about.
 - Never work out a tax amount yourself.
 - If the passages do not contain the answer, reply with exactly NOT_FOUND.
 - Write the answer in {language}.
@@ -169,6 +182,11 @@ Your previous answer was:
 
 A reviewer said: {problem}
 Write the answer again with this put right, using only the passages."""
+
+NOTE_PROMPT = """
+
+A user said this about an earlier answer to the same question: {notes}
+It may be right or wrong. Look for it in the passages and say what they say about it. Never state it without a passage that supports it."""
 
 CHECK_PROMPT = """Check an answer about Pakistani income tax before it is shown to the user.
 
@@ -191,8 +209,19 @@ incomplete = everything stated is right, but it leaves out an exception, limit, 
 salaried person asking this question would need.
 ok = neither. Do not mark an answer down for being short, or for leaving out rules about companies or other taxpayers."""
 
+PROVE_PROMPT = """Find the proof for each sentence of an answer about Pakistani income tax.
+
+Passages:
+{context}
+
+Sentences of the answer:
+{sentences}
+
+For each sentence, copy the words of one passage that state it. The sentence may be in Urdu or Roman Urdu; the quote stays in English,
+exactly as printed, without leaving words out. A sentence that says more than the passage does is not supported."""
+
 CHAT_PROMPT = """You are an assistant on income tax for salaried people in Pakistan. You can calculate tax on a salary for tax
-years 2026 and 2027 and answer questions from official FBR documents, in English, Urdu or Roman Urdu.
+years {years} and answer questions from official FBR documents, in English, Urdu or Roman Urdu.
 Reply in {language}, in one or two friendly sentences. State no tax facts or figures.
 
 Message: {question}"""
@@ -203,6 +232,7 @@ LANGUAGE_NAMES = {"english": "English", "urdu": "Urdu, in Urdu script", "roman_u
 class State(TypedDict, total=False):
     question: str
     facts: object            # file_intake.PayDetails the user confirmed, or None
+    notes: list              # what users said about wrong answers to the same question (src/memory.py)
     history: list            # [{"role": "user" | "assistant", "content": str}, ...]
     route: str
     language: str
@@ -220,6 +250,7 @@ class State(TypedDict, total=False):
     verdict: str             # what the check decided about the draft: ok, incomplete or wrong
     problem: str             # and why
     revised: bool            # an incomplete draft is redone once
+    proofs: list             # {"sentence", "passage", "quote"} for each sentence of the answer
     answer: str
     comparison: tuple        # (verdict, text) from messages.comparison_text, when a file was compared
     choices: list            # possible replies when the agent asks for a detail
@@ -249,9 +280,15 @@ def route(state):
     elif language == "urdu":
         language = "roman_urdu"
     rules_question = (r.rules_part if r.route == "both" else None) or r.question_in_english
+    if r.route in ("out_of_scope", "chat") and (place := named_section(state["question"], r.question_in_english)) and sections.chunks(place[0]):
+        r.route = "rules"                                   # "Explain section 153": any section of the Ordinance can be explained
     return {"route": r.route, "language": language, "question_in_english": r.question_in_english,
             "rules_question": rules_question, "legal_queries": r.legal_queries[:3], "queries": [rules_question], "relevant": [], "verdict": "",
             "trace": _trace(state, f"route: {r.route}, {language}, {r.question_in_english!r}")}
+
+
+def named_section(*texts):
+    return next((place for text in texts if (place := sections.named(text))), None)
 
 
 def calculate(state):
@@ -286,7 +323,7 @@ def calculate(state):
 
     results = [calculate_tax(to_annual(salary, period) + bonus, y) for y in years]
     sources = [c for y in years for c in retrieval.load_chunks()
-               if c["doc_id"].startswith("circular") and f"tax year {y} slabs" in c["section"]]
+               if f"tax year {y} slabs" in c["section"]]
     text, comparison = messages.calculation_text(results, language, sources), None
     if pay and (from_file or not pay.salary) and not bonus and pay_year in years:      # a bonus is not in the slip's own figures
         comparison = messages.comparison_text(pay, results[years.index(pay_year)], language)
@@ -298,8 +335,14 @@ def calculate(state):
 def retrieve(state):
     queries = [state["queries"][-1]]
     if len(state["queries"]) == 1:
-        queries += state["legal_queries"]
+        queries += state["legal_queries"] + state.get("notes", [])
     passages = retrieval.search(*queries)
+    if len(state["queries"]) > 1:                    # the first search was not enough: also read what its passages refer to
+        found = law_graph.follow(state["relevant"], state["rules_question"])
+        passages = list({p["chunk_id"]: p for p in passages + found}.values())
+    elif place := named_section(state.get("question", ""), state["rules_question"]):       # "Explain section 149": found by its number, not by similar words
+        found = sections.passages(*place, state["rules_question"])
+        passages = list({p["chunk_id"]: p for p in found + passages}.values())
     return {"passages": passages, "trace": _trace(state, f"search: {queries} -> {[p['chunk_id'] for p in passages]}")}
 
 
@@ -328,6 +371,7 @@ def answer(state):
         text = get_llm().invoke(ANSWER_PROMPT.format(
             tax_year=year, previous_year=year - 1, language=LANGUAGE_NAMES[state["language"]],
             context=numbered(state["relevant"]), question=state["rules_question"])
+            + (NOTE_PROMPT.format(notes="; ".join(state["notes"])) if state.get("notes") else "")
             + (REVISE_PROMPT.format(draft=state["draft"], problem=state["problem"]) if "NOT_FOUND" not in state.get("draft", "NOT_FOUND") else "")
         ).content.strip()
     return {"draft": text, "previous_draft": state.get("draft", ""), "revised": state["verdict"] == "incomplete"}
@@ -346,6 +390,52 @@ def check(state):
     return {"verdict": c.verdict, "problem": c.problem, "trace": trace}
 
 
+def split_sentences(text):
+    """The sentences of an answer. One of fewer than four words, such as "Yes.", stays with the next, and so does the line above a list."""
+    parts, sentences = re.split(r"(?<=[.!?۔])(?<!Rs\.)(?<!No\.)((?:\s?\[\d+\])*\s+)(?=\S)|(\n+)", text), []
+    waiting = ""
+    for part in parts:
+        if not part:
+            continue
+        pending, waiting = waiting.strip(), waiting + part
+        if part.strip() and not re.fullmatch(r"(?:\s?\[\d+\])+\s*", part) and (len(re.findall(r"\w+", waiting)) < 4 or part.strip(" *").endswith(":")):
+            continue
+        if not part.strip() or re.fullmatch(r"(?:\s?\[\d+\])+\s*", part):        # the space or the citation belongs to the sentence before
+            if sentences and not pending:
+                sentences[-1] += waiting
+                waiting = ""
+            continue
+        sentences.append(waiting)
+        waiting = ""
+    return sentences + [waiting] if waiting.strip() else sentences
+
+
+def find_quote(quote, passage):
+    """The quote as it stands in the passage, or None. The LLM may not invent a quote, so code looks for it."""
+    words = re.findall(r"\w+", quote)
+    m = re.search(r"[\W_]+".join(map(re.escape, words)), passage["text"], re.I) if len(words) >= 4 else None
+    return m[0] if m else None
+
+
+def prove(state):
+    """Every sentence should have a quote that is really in the documents. One without it is marked; if none has it, there is no answer."""
+    sentences, passages = split_sentences(state["draft"]), state["relevant"]
+    said = get_llm().with_structured_output(Proofs).invoke(PROVE_PROMPT.format(
+        context=numbered(passages), sentences="\n".join(f"{n}. {s.strip()}" for n, s in enumerate(sentences, 1))))
+    proofs = {}
+    for p in said.proofs:
+        if p.supported and p.passage and 1 <= p.passage <= len(passages) and 1 <= p.sentence <= len(sentences):
+            if quote := find_quote(p.quote, passages[p.passage - 1]):
+                proofs[p.sentence] = {"sentence": re.sub(r"\s*\[\d+\]", "", sentences[p.sentence - 1]).strip(), "passage": p.passage, "quote": quote}
+    trace = _trace(state, f"prove: {len(proofs)} of {len(sentences)} sentences have a quote in the documents")
+    if not proofs:
+        return {"verdict": "wrong", "problem": f"no passage states this: {sentences[0].strip()}", "proofs": [], "trace": trace}
+    draft = "".join(s if n in proofs else re.sub(r"(\s*)$", r" ⚠\1", s, count=1) for n, s in enumerate(sentences, 1))
+    if len(proofs) < len(sentences):
+        draft += "\n\n" + messages.UNPROVEN[state["language"]]
+    return {"draft": draft, "proofs": [proofs[n] for n in sorted(proofs)], "trace": trace}
+
+
 def finish(state):
     """Add the sources, and put the calculation first if there is one."""
     passages, calculation, sources = state["relevant"], state.get("calculation_answer"), []
@@ -354,7 +444,8 @@ def finish(state):
         text = re.sub(r"\[(\d+)\([^\]]*\)\]", r"[\1]", state["draft"])        # "[2(1)]" -> "[2]"
         text = re.sub(r"(\s*)\[(\d+)\]", lambda m: m[0] if 1 <= int(m[2]) <= len(passages) else "", text)   # drop invented citations
         cited = [i for i in range(1, len(passages) + 1) if f"[{i}]" in text] or range(1, len(passages) + 1)
-        sources = [{**passages[i - 1], "number": i} for i in cited]
+        quotes = {p["passage"]: p["quote"] for p in reversed(state.get("proofs") or [])}
+        sources = [{**passages[i - 1], "number": i, "key_line": quotes.get(i)} for i in cited]
         rules_answer = text
         text += "\n\n" + "\n".join(f"[{i}] {passages[i - 1]['title']}, {passages[i - 1]['section']}" for i in cited)
     else:
@@ -366,7 +457,7 @@ def finish(state):
 
 
 def chat(state):
-    text = get_llm().invoke(CHAT_PROMPT.format(language=LANGUAGE_NAMES[state["language"]], question=state["question"])).content
+    text = get_llm().invoke(CHAT_PROMPT.format(years=", ".join(map(str, SLABS)), language=LANGUAGE_NAMES[state["language"]], question=state["question"])).content
     return {"answer": text, "outcome": "chat", "sources": []}
 
 
@@ -394,6 +485,12 @@ def after_grade(state):
 def after_check(state):
     if state["verdict"] == "incomplete" and not state["revised"]:
         return "answer"                     # the passages are fine, so only the draft is redone
+    if state["verdict"] == "wrong":
+        return "rewrite" if len(state["queries"]) <= MAX_RETRIES else "finish"
+    return "prove"
+
+
+def after_prove(state):
     return "rewrite" if state["verdict"] == "wrong" and len(state["queries"]) <= MAX_RETRIES else "finish"
 
 
@@ -404,7 +501,7 @@ def after_rewrite(state):
 
 def build_graph():
     g = StateGraph(State)
-    for step in (route, calculate, retrieve, grade, rewrite, answer, check, finish, chat, decline):
+    for step in (route, calculate, retrieve, grade, rewrite, answer, check, prove, finish, chat, decline):
         g.add_node(step.__name__, step)
     g.add_edge(START, "route")
     g.add_conditional_edges("route", after_route, ["calculate", "retrieve", "chat", "decline"])
@@ -413,7 +510,8 @@ def build_graph():
     g.add_conditional_edges("grade", after_grade, ["answer", "rewrite"])
     g.add_conditional_edges("rewrite", after_rewrite, ["retrieve", "answer"])
     g.add_edge("answer", "check")
-    g.add_conditional_edges("check", after_check, ["finish", "answer", "rewrite"])
+    g.add_conditional_edges("check", after_check, ["prove", "answer", "rewrite", "finish"])
+    g.add_conditional_edges("prove", after_prove, ["finish", "rewrite"])
     for last in ("finish", "chat", "decline"):
         g.add_edge(last, END)
     return g.compile()
@@ -428,7 +526,7 @@ def ask(question, history=(), facts=None, on_step=lambda name: None):
     def private(text):                                      # a file name can contain a person's name
         return mask_private_numbers(text.replace(facts.file, "the file") if facts else text, typed=True)
 
-    start = {"question": private(question), "history": [{**m, "content": private(m["content"])} for m in history], "facts": facts}
+    start = {"question": private(question), "history": [{**m, "content": private(m["content"])} for m in history], "facts": facts, "notes": memory.notes(question)}
     for mode, data in graph.stream(start, stream_mode=["tasks", "values"]):
         if mode == "values":
             result = data

@@ -1,0 +1,73 @@
+# Test questions for the chat of the tax trap finder. Written before the training questions, and never trained on.
+# [what is asked], then e = English, r = Roman Urdu, u = Urdu script. <salary+ 2 lakh> is an amount: what it is, and + if it is added, - if it is taken off.
+[inside]
+e Have I fallen into one of these traps?
+e does the 1 rupee problem apply to my income
+e is something wrong with my numbers or am i safe
+r mai kisi trap mein to nahi phansa hua
+r meri income safe hai ya nahi
+r kya mujhe bhi ye nuqsan ho raha hai
+u کیا میں کسی جال میں پھنسا ہوا ہوں
+u میری آمدنی محفوظ ہے یا نہیں
+[why]
+e what's the reason one extra rupee costs that much
+e tell me about the seventy five percent thing
+e which law causes this jump
+r ye 75 percent wala kya chakkar hai
+r 1 rupay se itna farq kaise par sakta hai
+r surcharge kis cheez ko kehte hain
+u ایک روپے سے اتنا فرق کیوں پڑتا ہے
+u سرچارج کیا ہوتا ہے
+[out]
+e how can i get out of it legally
+e any way to fix this without breaking the law
+e what should I do to avoid losing this money
+r is se bachne ka koi tareeqa batao
+r ab mai kya karun ke ye paise bach jayen
+r jaal se bahar kaise aaun
+u اس سے نکلنے کا قانونی طریقہ بتائیں
+u میں یہ نقصان کیسے بچاؤں
+[room]
+e how big a raise can I take before it hurts
+e whats the max rent i can earn safely
+e how far am I from the next trap
+r mai kitna kiraya le sakta hun baghair nuqsan ke
+r kitni increment tak koi masla nahi
+r agla jaal kitni door hai
+u میں کتنا کرایہ لے سکتا ہوں کہ نقصان نہ ہو
+u تنخواہ کتنی بڑھے تو خطرہ ہے
+[lowest]
+e what is the least tax i can legally pay
+e bring my tax down as far as the law allows
+r kam se kam kitna tax ho sakta hai mera
+r pension fund aur donation se tax kitna neeche aa sakta hai
+u قانون کے مطابق میرا کم سے کم ٹیکس کتنا ہو سکتا ہے
+u عطیہ اور پنشن سے ٹیکس کتنا کم ہوگا
+[what_if]
+e suppose my boss gives me <salary+ 40,000> more every month
+e what happens if the rent goes to <other 1.2 million> a year
+e and if I pay <zakat 60000> in zakat?
+e my pay is <salary 3 lakh> and my shop earns <other 9 lakh> a year
+e if I get a bonus of <bonus 500,000>
+e what if they cut my salary by <salary- 20000>
+r boss <salary+ 25 hazar> barha de to kya hoga
+r makaan ka kiraya <other 11 lakh> saal ka ho jaye phir
+r agar mai <zakat 1 lakh> zakat de dun
+r meri salary <salary 250000> hai aur dukan se <other 8 lakh> salana aate hain
+r eid par <bonus 2 lakh> bonus mila to
+r tankhwah <salary- 10 hazar> kam ho gayi to tax kitna
+r pension fund mein <pension 3 lakh> dalun to kya faida
+u اگر تنخواہ <salary+ 30 ہزار> بڑھ جائے تو کیا ہوگا
+u اگر کرایہ سالانہ <other 12 لاکھ> ہو جائے
+u میں <zakat 80 ہزار> زکوٰۃ دوں تو کتنا فرق پڑے گا
+u میری تنخواہ <salary 2 لاکھ> ہے اور کاروبار سے <other 7 لاکھ> آتے ہیں
+u اگر <donations 50 ہزار> عطیہ کروں
+[law]
+e when is the last date to file my return
+e what is section 149
+e do I pay tax on my gratuity
+r return late file karne ka jurmana kitna hai
+r filer kaise bante hain
+r bank ke munafe par kitna tax hai
+u گوشوارہ جمع کرانے کی آخری تاریخ کیا ہے
+u فائلر بننے کا طریقہ کیا ہے

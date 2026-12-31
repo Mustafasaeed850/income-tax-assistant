@@ -2,9 +2,10 @@
 
 Ask how much income tax you owe on your salary, or upload a salary slip and see whether your employer deducted the right amount. It works in English, Urdu and Roman Urdu, and every answer links to the official FBR document.
 
+It can also explain a section of the law, check a whole year of slips, write to your employer about a wrong deduction, plan a budget from photos of your bills, show what other tax slabs would cost, explain an FBR notice, find a rule from your own words and learn from its mistakes. It also finds traps in the law, where one more rupee of income costs lakhs of rupees in tax. Small models trained for this project let it work without an online AI service.
+
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
 ![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?style=flat&logo=langgraph&logoColor=white)
-![OpenAI API](https://img.shields.io/badge/OpenAI%20API-412991?style=flat)
 ![Chroma](https://img.shields.io/badge/Chroma-FC521F?style=flat)
 ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat&logo=streamlit&logoColor=white)
 ![pytest](https://img.shields.io/badge/pytest-0A9EDC?style=flat&logo=pytest&logoColor=white)
@@ -30,7 +31,7 @@ python -m venv .venv
 The agent needs `OPENAI_API_KEY` in your environment. This asks for the key and keeps it out of your command history; open a new terminal afterwards:
 
 ```powershell
-[Environment]::SetEnvironmentVariable('OPENAI_API_KEY', (Read-Host 'Paste your OpenAI key'), 'User')
+[Environment]::SetEnvironmentVariable('OPENAI_API_KEY', (Read-Host 'Paste your API key'), 'User')
 ```
 
 Create the embeddings once, then start the app. It opens in your browser:
@@ -76,8 +77,123 @@ graph LR
 - The first search uses the user's words, plus one search in the wording of the law for each section the answer needs, because people say "sell my flat" and the Ordinance says "transfer of immovable property". The two best passages of every search are kept.
 - The passages before and after a relevant one in the same section are added, because one rule is often split over two.
 - Every draft is checked against its passages, and the objection is given to the next draft. An answer that is still wrong after the last search is replaced by "I can't answer that".
+- Then a second agent step looks for the proof of each sentence: a quote from the documents. Code checks that the quote is really printed there, so it can't be made up. A sentence without proof is marked ⚠, and an answer without any proof is not shown. "Behind this answer" lists the quotes. This step is tested with a scripted LLM; its effect on real answers has not been measured yet, and it adds one LLM call to each answer about the rules.
 - Tax figures and their wording come from code (`src/messages.py`), not from the LLM.
 - If the salary or its period is missing or unclear, the agent asks instead of guessing. If no tax year is named, it uses the current one and says so.
+
+## Explaining a section
+
+Ask "Explain section 149", "Section 149 samjhao" or "سیکشن 149 سمجھائیں".
+
+- **With an API key**, the passages of that section go to the agent first, and it explains them with citations. This is tested with a scripted LLM, not yet with the real one.
+- **Without an API key**, 17 sections that matter to salaried people (12, 60, 60D, 61, 63, 111, 114, 116, 119, 120, 122, 137, 149, 170, 177, 181A and 182) have a short explanation written in advance in all three languages. Each point rests on words of the law: if a newer Ordinance no longer has those words, the point is left out. For any other section it shows the law's own text.
+
+## Tools
+
+All sums are done by code, without an LLM.
+
+- **Tax trap finder.** Finds places in the law where one more rupee of income costs far more than a rupee, tells you whether you are in one, and shows legal ways out. See [below](#the-tax-trap-finder).
+- **Fill in a form without typing.** The forms for a budget, tax savings, two salaries, the letter and the return take photos or files, a recording, or one sentence such as "Salary 2 lakh, rent 60,000, petrol 15 hazar". Photos are read on this computer. A bill or receipt counts with its total. If it is not clear what an amount is for, the app asks, and you check every figure before it calculates. It read four made-up papers (such as `evaluation/sample_bill.png`) correctly, both clear and blurred. Handwriting, Urdu print and real bills have not been tested. A recording needs an API key.
+- **Letter to my employer.** When a slip shows a wrong deduction, it drafts a letter to HR with the figures and section 149.
+- **What if the slabs change?** Change the rates, and see the tax for your salary and for every salary up to Rs 10 lakh a month. This is a what-if and does not change the calculator.
+- **Check a whole year.** Each month's deduction against section 149: the tax on the year's estimated income, less what was already deducted, spread over the months left. Slips fill in their own month. It then prepares the figures for the return; you file it yourself.
+- **Plan my budget.** Tax, expenses and a savings goal together. School fees, Zakat, donations and pension payments also change the tax, and so the take-home pay. If the salary does not cover the budget, it works out the salary before tax that would.
+- **Lower my tax.** What Zakat (section 60), school fees (60D), donations (61) and an approved pension fund (63) save, with their limits and what paying up to the limit would still save. It shows the tax only and gives no investment advice.
+- **Compare two salaries.** Take-home pay of two offers, or before and after a raise.
+- **Check a payroll.** A table of employees in a PDF, Word, text or CSV file, in photos of its pages, or pasted from Excel: who had too much or too little deducted, and whether an old year's rates or no deduction explains it. A row that does not fit the columns is listed, not guessed. In photos a lone "-" for no tax is often missed, so that row is listed too.
+- **Reply to an FBR notice.** Reads a file of a notice, or a photo of each page, on this computer: its section, the last day to reply, the tax year and the amount. It explains nine kinds of notice (sections 111, 114, 116, 120, 122, 137, 138, 176 and 177) with the words of the law, and drafts a reply with [brackets] for what only you know. Tested on made-up notices, such as `evaluation/sample_notice.png`, not on real ones.
+- **Find a rule in your own words.** Type a question in Urdu, Roman Urdu or English and get the passages of the law that match its meaning, on this computer.
+- **What the app has learned.** Every correction you gave, whether it is in use, and a button to forget it.
+- **What changed in the law.** Compares the two newest Ordinances word by word. Between February and June 2026, 66 parts changed, 14 are new and 4 were removed.
+- **Map of the law.** 446 parts of the Ordinance and the 792 references between them. If a first search is not enough, the agent also reads what the passages it found refer to. In a small test this did not find clearly more of the right sections, so it is not used in the first search. Under the map you can ask about the sections, or add a picture that names some, such as a notice: "Explain this section", "149 ka 61 se kya taluq hai?". The small models on this computer answer with the law's own words, also when there is an API key, and the map moves to the sections in the answer. They write no new text, so they cannot reason about a personal case.
+
+## The tax trap finder
+
+The rules are code: both rate tables, the 75% rule that chooses between them, the surcharge, and the allowances and credits for Zakat, school fees, donations and pension payments. The finder is not told where the traps are. It works out the tax for thousands of incomes, looks for jumps, and narrows each one down to the exact rupee. It found these:
+
+| Trap | Example | What one more rupee costs |
+| --- | --- | --- |
+| **The 75% rule** (First Schedule, Part I, Division I). The lower salary rates need a salary above 75% of taxable income. | Tax year 2027, salary Rs 30 lakh a year, rent growing to Rs 10 lakh | Rs 453,999 |
+| **The surcharge** (section 4AB). 9% of the whole tax once taxable income passes Rs 1 crore. Ended for salaried people in tax year 2027. | Tax year 2026, salary growing past Rs 1 crore | Rs 241,289 |
+| **School fees** (section 60D). The allowance ends at a taxable income of Rs 15 lakh. | Tax year 2027, fees of Rs 6 lakh, 2 children | Rs 3,299 |
+
+For each person it shows how much room is left before the next trap, a chart of the drop, the words of the law, and the smallest change that gets them out: more Zakat, a higher salary, or part of a bonus paid after 30 June. It also shows the lowest tax the pension and donation credits allow.
+
+**Its chat** answers questions such as "agar rent 2 lakh aur barhe?". A model trained for it reads the question on this computer: what is asked, the language, and what each amount is. The calculator then works out the figures, so the model never makes up a number. The training questions are in `data/training/trap_questions.txt`; on 64 test questions written before them:
+
+| Measure | Right |
+| --- | --- |
+| What is asked | 60/64 (59 at the first try) |
+| Language | 64/64 |
+| Amounts named correctly | 21/21 (20 at the first try) |
+
+The training and the test questions have the same author, so expect less on other people's questions; in five-fold cross-validation on the training questions 81% were understood. Train it with `.venv\Scripts\python -m training.traps`, and add `test` to score it.
+
+**Limits.** It knows only the rules listed above, and other income that is taxed together with the salary. Bank profit, dividends, capital gains and exports taxed separately are left out. Drops below about Rs 600 can be missed. It is a calculation, not tax advice.
+
+## Without an API key
+
+Three small models on this computer do the work, and nothing goes to an online AI service.
+
+A model trained for this project (softmax regression on letter groups, words and a small three-language glossary, written in NumPy) sorts a question into 34 topics. A salary, with or without a bonus, goes to the calculator. A question about the rules gets the passages of the law on its topic, word for word, with the sentence that fits best highlighted, because the model writes no text of its own.
+
+It was trained on 334 questions written for this in `data/training`. On the 100 questions in `evaluation/`, which are not in the training data:
+
+| Measure | Topic model |
+| --- | --- |
+| Kind of question recognised | 92/100 |
+| Language recognised | 100/100 |
+| Right part of the law shown | 60/62 (keyword search alone: 27/62) |
+
+These scores were looked at while the model was being built, so they are somewhat optimistic. In five-fold cross-validation on the training questions alone, 84% got the right topic.
+
+Train and score it with `.venv\Scripts\python -m src.local_mode`.
+
+**It reads slips too.** A second model, a small neural network (one hidden layer, NumPy), finds the salary and the tax on a slip. Real slips are private, so it was trained on 6,000 made-up ones, with the mistakes that OCR makes in a poor photo added on purpose. Rules cover what it does not find, such as a sentence in an email. The test uses 90 new photos, blurred and tilted, with labels that are not in the training data:
+
+| 90 slip photos | Rules alone | With the network |
+| --- | --- | --- |
+| Salary right | 50/90 | 74/90 |
+| Tax right | 50/90 | 61/90 |
+
+The test slips are made up as well, so expect other results on real ones. That is why you confirm every figure. Train it with `.venv\Scripts\python -m src.slip_model` (10 seconds) and test it with `.venv\Scripts\python -m evaluation.run_slip_test`.
+
+**It searches by meaning.** The law is in English, but questions come in Urdu and Roman Urdu. For this, [multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small) (MIT) was fine-tuned to match a question with the passage that answers it. "Find a rule in your own words" uses it, and so does a question whose topic is unclear. The numbers show how often the right section was among the first three passages, on the 62 rule questions in `evaluation/`, which were not used for training:
+
+| Search | All | English | Roman Urdu | Urdu |
+| --- | --- | --- | --- | --- |
+| Keywords (BM25) | 27/62 | 19/32 | 8/15 | 0/15 |
+| The model as downloaded | 29/62 | 21/32 | 5/15 | 3/15 |
+| **After fine-tuning** | **50/62** | 27/32 | 11/15 | 12/15 |
+| With the English words of the glossary added to the question | 55/62 | 28/32 | 14/15 | 13/15 |
+
+- **Data:** 216 of the 334 training questions with the sections of their topic (53 more were held out to decide when to stop), 1,039 section titles, 150 sentences that explain a section, and 2,700 question-passage pairs from [Belebele](https://huggingface.co/datasets/facebook/belebele) (Meta, CC BY-SA 4.0), where the same questions exist in English, Urdu and Roman Urdu. Belebele is made for testing models; here it is only used for training.
+- **Training:** contrastive, on a laptop processor, in two rounds. The first round used up to 200 steps. The second used the passages that the model itself confused with the right ones, and raised the held-out score from 31 to 37 of 53 in 50 steps; more steps did not help.
+- **In the app:** the vocabulary is cut from 250,000 to 49,458 word pieces and the numbers are stored in 8 bits, so the file is 37 MB instead of 471 MB. It runs on NumPy, without PyTorch, in about 0.05 seconds a question.
+- **Limits:** the topics and the glossary were written by someone who had seen the test questions, so the scores are somewhat optimistic. The agent still searches with online embeddings, because the two have not been compared there.
+
+Train it again with the steps in `training/finetune.py` (it needs PyTorch, and results can differ a little), and test it with `.venv\Scripts\python -m evaluation.run_search_test`.
+
+## Learning from mistakes
+
+Corrections are kept in [MongoDB](https://www.mongodb.com/try/download/community) (database `income_tax_assistant`, collection `mistakes`). The app uses `mongodb://localhost:27017`, or the address in `MONGODB_URI`. Without MongoDB it works the same but learns nothing new.
+
+| Mistake | What you do | What it learns |
+| --- | --- | --- |
+| A question is misunderstood (without a key) | Pick the right topic | The topic model is trained again with your question |
+| A slip is read wrongly | Correct the figures | The slip network is trained a little more with that layout |
+| A form does not know a word ("7,500 for Ali") | Say which field it belongs to | The word is known from then on |
+| An answer is wrong or incomplete (with a key) | Write what is wrong | The question is answered again with your note as a hint. The note also comes back when the same question is asked in other words |
+
+A new model is used only if it scores at least as well as the old one on the 100 questions or the 90 slip photos. A note never overrides the law: the answer still needs a passage that proves it. "What the app has learned" lists every correction and can forget it, which also trains the model again without it.
+
+## Voice
+
+Press the microphone in the question box. An online speech model writes down what you said, and you correct it before it is answered.
+
+## Put it online for free
+
+`online/streamlit_app.py` starts the app without an online AI service: it ignores any API key, so visitors can't spend your credit, and it saves nothing. [Streamlit Community Cloud](https://share.streamlit.io) hosts it for free: sign in with GitHub, choose this repository, set the main file to `online/streamlit_app.py`, and choose Python 3.13 under Advanced settings. Vercel and Netlify can't run it, because Streamlit needs a server that keeps running.
 
 ## How files are read
 
@@ -91,20 +207,47 @@ A bank statement shows take-home pay, so the salary before tax is an estimate th
 
 OCR uses RapidOCR instead of the Tesseract named in the proposal: it installs with `pip`, so there is no separate program to set up.
 
+## How the law stays current
+
+Once a day, while the app is open, it looks at [FBR's Ordinance page](https://www.fbr.gov.pk/categ/income-tax-ordinance/326). If there is a newer Income Tax Ordinance, it:
+
+1. **Downloads** it, from `fbr.gov.pk` only.
+2. **Reads** the salary slabs and the surcharge with code, not with the LLM.
+3. **Checks** them. The new Finance Act must be included, every slab must follow the one before it, and each fixed amount must equal the tax on the slabs below it.
+4. **Uses** it: the new tax year appears in the calculator, and the search is rebuilt (about a minute, and less than one US cent of embeddings).
+
+If a check fails, the app keeps the old law and shows a warning with a link to the new one. Each update is a folder in `data/updates`; delete the folder to undo it.
+
+Still done by hand: the circulars, the penalty table of section 182, the FBR web pages and the withholding rate card. The 2027 rate card is left out of the search once a later tax year is added.
+
 ## Your data
 
-- **Nothing is stored.** There is no database. Chats, files and salaries stay in memory and are gone when the browser tab closes, so there is no stored data to encrypt.
-- **What goes to OpenAI**, over HTTPS: your questions, earlier messages in the chat (including salary amounts) and the pay lines of a file. Bank statements are not sent. Private numbers typed in the chat are hidden too. OpenAI does not train on API data by default and keeps abuse logs for up to 30 days ([source](https://developers.openai.com/api/docs/guides/your-data)).
+- **Only your corrections are stored**, in MongoDB on this computer. Chats, files and salaries stay in memory and are gone when the browser tab closes.
+- **What a correction contains:** your question without its amounts, your note, a word, or the row labels of a slip with the amounts scaled so that the largest is 100,000. CNIC, account and phone numbers are removed. Your salary is not in it, but a name you type in a note or a form can be. The database is not encrypted and has no password; MongoDB accepts connections from this computer only, which is its default.
+- **What goes to the online AI service**, over HTTPS: your questions, earlier messages in the chat (including salary amounts) and the pay lines of a file. Bank statements are not sent. Private numbers typed in the chat are hidden too. The provider does not train on API data by default and keeps abuse logs for up to 30 days ([source](https://developers.openai.com/api/docs/guides/your-data)).
 - **Who can open the app:** only this computer (`address = "localhost"` in `.streamlit/config.toml`).
+- **FBR's website:** once a day the app opens FBR's Ordinance page to look for a newer law. Nothing about you is sent.
 - **Fonts** load from Google Fonts, so Google sees the computer's IP address.
-- **Known gap:** names are found by pattern, so a name inside a pay line can be missed. Look at "What was sent to OpenAI".
-- **Before putting it online:** add accounts and HTTPS. If you ever store anything, encrypt it, keep the encryption key elsewhere and set a deletion date.
+- **Known gap:** names are found by pattern, so a name inside a pay line can be missed. Look at "What was sent to an online AI service".
+- **Voice** recordings go to the online AI service.
+- **Online version:** what visitors type is handled in the memory of the host. It is not saved or sent to the online AI service.
+- **Before putting the full version online:** add accounts and HTTPS, and a password and encryption for the database.
 
 ## What is here
 
 - `app.py`: the Streamlit app. Ask a question, or upload a file, check the values and get the comparison. Every result links to the FBR page it came from.
+- `src/tools.py`: the screens of the tools. `src/planner.py`: their sums. `src/law_changes.py` and `src/law_graph.py`: the comparison and the map of the law. `src/tools_text.py`: their words in the three languages.
+- `src/traps.py`: finds the traps in the law. `src/trap_model.py` and `src/trap_chat.py`: its chat. `training/traps.py`: how the chat's model was trained.
+- `src/payroll_file.py`: reading a payroll. `src/map_chat.py`: the questions under the map.
+- `src/notice.py`: reading an FBR notice and drafting the reply. `src/slip_model.py` and `src/slip_rules.py`: reading a slip without the LLM.
+- `src/local_mode.py`: the topic model and answers without an online model. `data/training`: its questions and glossary.
+- `src/memory.py`: the corrections in MongoDB. `src/learning.py`: how the models learn from them.
+- `src/search_model.py`: search by meaning, with the fine-tuned model in `data/search_model`. `training/`: how it was fine-tuned.
+- `src/sections.py`: the explanations of sections. `src/fill.py`: reads a sentence, bill or list into a form.
+- `src/voice.py`, `online/`: spoken questions, and the online version.
 - `src/ui_text.py`: every word of the interface in English, Urdu and Roman Urdu. `src/style.py`: colours and layout.
 - `src/tax_calculator.py`: salary tax for tax years 2026 and 2027, with a slab-by-slab breakdown. No LLM.
+- `src/updates.py`: finds, checks and adds a newer Ordinance.
 - `src/build_knowledge_base.py`: turns the FBR documents in `data/raw` into cited chunks in `data/processed/chunks.jsonl`.
 - `src/agent.py`: the LangGraph agent. `src/baselines.py`: the two systems it is compared with (LLM alone, plain RAG).
 - `evaluation/build_test_set.py`: the 60 test questions with gold answers, written to `evaluation/test_set.json`.
@@ -126,13 +269,13 @@ OCR uses RapidOCR instead of the Tesseract named in the proposal: it installs wi
 
 | Measure | llm_alone | plain_rag | agent |
 | --- | --- | --- | --- |
-| Calculations correct | 0/25 | 18/25 | 25/25 |
+| Calculations correct | 1/25 | 19/25 | 25/25 |
 | Rules answers correct | 8/22 | 19/22 | 22/22 |
 | Two-part questions correct | 0/2 | 2/2 | 2/2 |
 | Asks for a missing detail | 3/5 | 3/5 | 5/5 |
 | Declines out-of-scope questions | 1/6 | 4/6 | 6/6 |
-| **All questions correct** | **12/60** | **46/60** | **60/60** |
-| Correct in English | 6/39 | 34/39 | 39/39 |
+| **All questions correct** | **13/60** | **47/60** | **60/60** |
+| Correct in English | 7/39 | 35/39 | 39/39 |
 | Correct in Roman Urdu | 3/12 | 9/12 | 12/12 |
 | Correct in Urdu | 3/9 | 3/9 | 9/9 |
 | Answer uses the gold FBR section | – | 23/24 | 24/24 |
@@ -141,6 +284,7 @@ OCR uses RapidOCR instead of the Tesseract named in the proposal: it installs wi
 
 How to read this:
 
+- **One score was corrected on 31 December 2026.** The code marked "you owe no tax" as wrong because the figure 0 was missing (question C09). That gave the LLM alone and plain RAG one point too few each.
 - **The agent's score is optimistic.** Its prompts were improved while looking at these questions.
 - **On new questions it scores lower.** `fresh_set` (26 questions in users' own words) found faults in search: 18 right before the fixes, 22 and 23 after. Those runs used `gpt-4.1-mini`. `final_set` (14 questions) was asked only after all changes: **13 right** with `gpt-4.1`, 11 with `gpt-4.1-mini`, 8 for plain RAG with either. That is the fairest number, but the sample is small and the model was chosen after seeing it.
 - **Why `gpt-4.1`:** `gpt-4.1-mini` read the wrong row of the bank-profit rate table. On the same 60 questions `gpt-4.1` costs about 5 times as much ($0.75 against $0.15 per 100) and is no slower. The earlier run is in `evaluation/results_gpt-4.1-mini.json` (59/60).
@@ -156,9 +300,9 @@ Run it again with `.venv\Scripts\python -m evaluation.run_evaluation`, or add `a
 
 ## Limits
 
-The 10 test files are clean, made-up samples in English. Automatic tests also cover sideways photos, scans with a printed footer, forwarded emails and several bank layouts. Real slips vary more, so check the values shown. One file is used at a time.
+The 10 test files are clean, made-up samples in English. Automatic tests also cover sideways photos, scans with a printed footer, forwarded emails and several bank layouts. Real slips vary more, so check the values shown. In the chat, one file is used at a time.
 
-The calculator uses the salary table, which applies when salary is more than 75% of taxable income. It treats the amount entered as taxable income and does not apply tax credits. This is general information, not professional tax advice.
+The calculator uses the salary table, which applies when salary is more than 75% of taxable income. It treats the amount entered as taxable income and does not apply tax credits; the budget, tax savings and return tools do. This is general information, not professional tax advice.
 
 ## License
 

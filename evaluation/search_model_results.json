@@ -1,0 +1,46 @@
+{
+ "before": {
+  "all": {
+   "questions": 62,
+   "in the first 3": 29,
+   "in the first 8": 39
+  },
+  "english": {
+   "questions": 32,
+   "in the first 3": 21,
+   "in the first 8": 26
+  },
+  "roman_urdu": {
+   "questions": 15,
+   "in the first 3": 5,
+   "in the first 8": 8
+  },
+  "urdu": {
+   "questions": 15,
+   "in the first 3": 3,
+   "in the first 8": 5
+  }
+ },
+ "after": {
+  "all": {
+   "questions": 62,
+   "in the first 3": 50,
+   "in the first 8": 56
+  },
+  "english": {
+   "questions": 32,
+   "in the first 3": 27,
+   "in the first 8": 30
+  },
+  "roman_urdu": {
+   "questions": 15,
+   "in the first 3": 11,
+   "in the first 8": 13
+  },
+  "urdu": {
+   "questions": 15,
+   "in the first 3": 12,
+   "in the first 8": 13
+  }
+ }
+}
