@@ -10,7 +10,11 @@ It can also explain a section of the law, check a whole year of slips, write to 
 ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat&logo=streamlit&logoColor=white)
 ![pytest](https://img.shields.io/badge/pytest-0A9EDC?style=flat&logo=pytest&logoColor=white)
 
+**[Problem](#the-problem) · [Pictures](#what-it-looks-like) · [How it differs](#how-it-differs) · [Set up](#set-up) · [Try it](#try-it) · [Agent](#how-the-agent-works) · [Features](#tools) · [Models and data](#models-and-data-at-a-glance) · [Results](#results) · [Your data](#your-data) · [Limits](#limits)**
+
 ![The app: ask a question or check a salary slip](report/images/start.jpg)
+
+**Watch it:** [44-second introduction](presentation/introduction_44s.mp4) · [44-second tour of the features](presentation/features_44s.mp4) · [Slides](presentation/slides.pdf)
 
 **Results**
 
@@ -19,6 +23,39 @@ It can also explain a section of the law, check a whole year of slips, write to 
 - **60 questions used while building it:** 60 right. That number is optimistic, see [Results](#results).
 
 Final project of the atomcamp AI Bootcamp (NLP / LLM track), December 2026. The full report is in [`report/Final_Project_Report.pdf`](report/Final_Project_Report.pdf).
+
+## The problem
+
+In Pakistan the employer takes income tax out of a salary before it is paid. The rules are in an Ordinance of 839 pages in legal English.
+
+| What a salaried person asks | What the app does |
+| --- | --- |
+| Was the right tax taken from my pay? | Reads the slip, works out the tax due and shows the difference in rupees. If it is wrong, it drafts a letter to HR |
+| What does the law say, in my language? | Answers in English, Urdu or Roman Urdu, with the section and a link to FBR's page |
+| Is this allowance taxed? | Names every line of the slip and says whether it is taxed, partly taxed or tax-free |
+| How can I pay less, legally? | Lists the legal ways with the saving in rupees, the limit and the section |
+| Can earning more leave me with less? | Finds the exact rupee where it does, and the legal ways out |
+| How do I file my return? | Fills the figures in from your papers and goes through ten steps |
+| Has FBR changed something? | Looks at FBR's website once a day, and shows and checks new notices |
+
+## What it looks like
+
+All names, slips and figures in the pictures are made up. The FBR notice is a real, public one.
+
+| Tax trap finder | Lower my tax |
+| --- | --- |
+| ![A person in a tax trap: with less rent they would have Rs 423,999 more in hand](report/images/tax_trap.jpg) | ![A table of legal ways with the tax saved, the limit and the section of the law](report/images/lower_tax.jpg) |
+| **Is my allowance taxed?** | **New from FBR** |
+| ![Every line of a salary slip marked as taxed, partly taxed or taken off](report/images/slip_lines.jpg) | ![An FBR circular that extends the date to file, with the new date framed and six checks passed](report/images/fbr_news.jpg) |
+
+## How it differs
+
+| | What it is good at | What this app adds |
+| --- | --- | --- |
+| **Salary tax calculators** | A quick figure for a salary you type in | Reads the slip itself, compares it with the tax due, and shows the law |
+| **General chatbots** | Any question on any subject | Uses the current Ordinance, lets code do the sums, and looks for a quote from the law behind each sentence |
+| **FBR's own assistant** | Explaining the law when asked | Works on your own case: your slip, your allowances, your savings, your return |
+| **A plain RAG system** | One search, one answer | Searches again when the first search is weak, and checks its answer before showing it: 13 of 14 new questions right, against 8 |
 
 ## Set up
 
@@ -52,6 +89,22 @@ Ask about your own file (`.eml`, `.docx`, `.pdf`, `.csv`, `.png`, `.jpg`). It sh
 ```powershell
 .venv\Scripts\python -m src.file_intake evaluation\files\image_2_photo.jpg "Did my employer deduct the right tax?"
 ```
+
+**No key?** Skip the key and the embeddings. The app then uses its own small models and sends nothing to an online AI service, see [below](#without-an-api-key).
+
+## Try it
+
+These use made-up figures and the sample files in this repository.
+
+| Where | What to enter | What you should see (tax year 2027) |
+| --- | --- | --- |
+| Chat | "My salary is 2.5 lakh a month. How much tax will I pay?" | Rs 23,000 a month |
+| Chat | "Explain section 149" or "Section 149 samjhao" | What the section means, with FBR's page |
+| Chat, attach a file | `evaluation/files/image_2_photo.jpg` | The employer took Rs 3,083 a month too much |
+| Is my allowance taxed? | "Basic 1 lakh, house rent 45,000, medical 15,000, income tax 7,100, EOBI 400" | Rs 10,000 of the medical allowance is tax-free, Rs 5,000 is taxed |
+| Tax trap finder | "Salary 250,000 a month, rent income 1,050,000 a year" | You are in a trap: with Rs 999,999 of rent you would have Rs 423,999 more in hand |
+| Plan my budget | "Salary 2.5 lakh, rent 60,000, food 45 hazar, petrol 15,000, bijli 12,000, savings 30,000" | Rs 95,000 left over a month |
+| Reply to an FBR notice | `evaluation/sample_notice.png` | Its section, the last day to reply and a draft reply |
 
 ## How the agent works
 
@@ -139,6 +192,42 @@ For each person it shows how much room is left before the next trap, a chart of 
 The training and the test questions have the same author, so expect less on other people's questions; in five-fold cross-validation on the training questions 83% were understood. Train it with `.venv\Scripts\python -m training.traps`, and add `test` to score it.
 
 **Limits.** It knows only the rules listed above, and other income that is taxed together with the salary. Bank profit, dividends, capital gains and exports taxed separately are left out. Drops below about Rs 600 can be missed. It is a calculation, not tax advice.
+
+## Models and data at a glance
+
+| Model | Its job | What it learned from | Test |
+| --- | --- | --- | --- |
+| **Topic model**, softmax regression | Sorts a question into 34 topics | 397 questions in three languages | Right part of the law for 60 of 62 |
+| **Slip network**, 48 hidden units | Finds the salary and the tax on a slip | 6,000 made-up slips with reading mistakes added | Salary 74 of 90, tax 61 of 90 |
+| **Search model**, fine-tuned multilingual-e5-small | Finds the English law for a question in Urdu or Roman Urdu | 1,756 questions about the Ordinance, 276 user questions, 44 FAQs, 150 explanations and 1,039 titles | 53 of 62, before 29 |
+| **Trap chat model**, four softmax layers | Understands "agar rent 2 lakh kam ho?" | 331 questions with the amounts marked | 61 of 64 |
+
+These four were trained on a laptop without a graphics card. With an API key the agent also uses ready-made models: `gpt-4.1` to understand and write, `text-embedding-3-small` to search, and `gpt-4o-mini-transcribe` for voice. RapidOCR reads photos.
+
+**How the data goes in.** The questions are plain text: a topic, then its questions (`e` English, `r` Roman Urdu, `u` Urdu). For the trap chat each amount is marked with what it is.
+
+```text
+[calculation]                                 the topic to learn
+e how much tax on 120000 per month
+r Salary par kitna tax lagta hai?
+
+[what_if]
+e what if my salary goes up by <salary+ 1 lakh>
+```
+
+Code turns the text into numbers, the model guesses, and the mistake moves its weights a little. This repeats, for the topic model 150 times. The result is a small file of weights, which the app loads. The tables each model learned from are in [`datasets/`](datasets/README.md).
+
+**Built with**
+
+| Part | Tools |
+| --- | --- |
+| Agent | LangGraph, 11 steps with a search again when the first is weak |
+| Search | Chroma, BM25, reciprocal rank fusion, 1,223 passages of FBR documents |
+| Own models | NumPy in the app; PyTorch and Hugging Face for the fine-tuning |
+| Reading files | PyMuPDF, RapidOCR, python-docx |
+| Corrections | MongoDB |
+| App | Streamlit, in English, Urdu and Roman Urdu |
+| Tests | pytest, 904 tests, run on GitHub at every push |
 
 ## Without an API key
 
