@@ -35,7 +35,7 @@ In Pakistan the employer takes income tax out of a salary before it is paid. The
 | Is this allowance taxed? | Names every line of the slip and says whether it is taxed, partly taxed or tax-free |
 | How can I pay less, legally? | Lists the legal ways with the saving in rupees, the limit and the section |
 | Can earning more leave me with less? | Finds the exact rupee where it does, and the legal ways out |
-| How do I file my return? | Fills the figures in from your papers and goes through ten steps |
+| How do I file my return? | Reads one folder with all your papers, says what is missing, makes a PDF with every figure, and goes through ten steps |
 | Has FBR changed something? | Looks at FBR's website once a day, and shows and checks new notices |
 
 ## What it looks like
@@ -104,6 +104,7 @@ These use made-up figures and the sample files in this repository.
 | Is my allowance taxed? | "Basic 1 lakh, house rent 45,000, medical 15,000, income tax 7,100, EOBI 400" | Rs 10,000 of the medical allowance is tax-free, Rs 5,000 is taxed |
 | Tax trap finder | "Salary 250,000 a month, rent income 1,050,000 a year" | You are in a trap: with Rs 999,999 of rent you would have Rs 423,999 more in hand |
 | Plan my budget | "Salary 2.5 lakh, rent 60,000, food 45 hazar, petrol 15,000, bijli 12,000, savings 30,000" | Rs 95,000 left over a month |
+| My tax folder | The folder `evaluation/sample_tax_folder` | A refund of Rs 56,000 for tax year 2026, and a question about the rent |
 | Reply to an FBR notice | `evaluation/sample_notice.png` | Its section, the last day to reply and a draft reply |
 
 ## How the agent works
@@ -156,6 +157,7 @@ All sums are done by code, without an LLM.
 - **Check a whole year.** Each month's deduction against section 149: the tax on the year's estimated income, less what was already deducted, spread over the months left. Slips fill in their own month. It passes its figures on to the return.
 - **Prepare my tax return.** Every slip has its place: salary, rent received, business income and its expenses, other tax paid, Zakat, donations, school fees, pension payments, and household expenses such as petrol, restaurants and bills. Household expenses do not lower the tax on a salary (section 12(4)), but the wealth statement asks for them (section 116).
 - **How can I lower my tax?** Add all your papers to the chat at once and ask. The app reads them on this computer, fills in the return and lists the legal ways with the saving in rupees, each with its section, and also what does not help. A certificate for the whole year counts before a monthly slip, and the papers decide the tax year. A bank CSV can only be read on its own.
+- **My tax folder.** Put all the papers of a year in one folder and choose it. The app sorts them on this computer, counts a salary certificate before monthly slips, leaves out copies and papers of another year, and finds the income tax inside a phone or electricity bill. It lists what is missing, such as slips for some months or the bank balance for the wealth statement, and asks when it is not sure what an amount is. After you have checked the table it writes a PDF: every figure of the return with its section and the paper it came from, the wealth statement, legal ways to pay less, and the steps on Iris. You log in and submit yourself. Try it with `evaluation/sample_tax_folder`; real papers have not been tested.
 - **File my return, step by step.** Ten steps from collecting the papers to the Active Taxpayers List, from FBR's own guide and the Ordinance, with your own figures at the steps that need them. You log in to Iris and submit yourself; the app is not connected to Iris.
 - **Allowances and benefits.** 43 parts of a pay package, such as medical allowance, provident fund, gratuity, house rent and a company car: taxed, partly taxed or tax-free, with the words of the law. Questions about them in the chat get the same answer. A photo, PDF or Word file of a salary slip, a voice recording or one sentence works too: every line is named as an allowance or a deduction, with its law, and a line the app does not recognise is said to be unknown.
 - **Plan my budget.** Tax, expenses and a savings goal together. School fees, Zakat, donations and pension payments also change the tax, and so the take-home pay. If the salary does not cover the budget, it works out the salary before tax that would.
@@ -227,7 +229,7 @@ Code turns the text into numbers, the model guesses, and the mistake moves its w
 | Reading files | PyMuPDF, RapidOCR, python-docx |
 | Corrections | MongoDB |
 | App | Streamlit, in English, Urdu and Roman Urdu |
-| Tests | pytest, 904 tests, run on GitHub at every push |
+| Tests | pytest, 922 tests, run on GitHub at every push |
 
 ## Without an API key
 
@@ -361,6 +363,7 @@ Still done by hand: the circulars, the penalty table of section 182, the FBR web
 - `evaluation/build_test_set.py`: the 60 test questions with gold answers, written to `evaluation/test_set.json`.
 - `evaluation/run_evaluation.py`: runs all three systems on the test set and scores them. Every answer is saved in `evaluation/results.json`.
 - `evaluation/fresh_set.json` and `final_set.json`: 40 questions written later (see Results); answers in `new_question_results.json`.
+- `src/tax_folder.py`: sorts a folder of papers and writes the PDF for the return. `evaluation/make_tax_folder.py` makes the sample folder.
 - `src/file_intake.py`: reads the user's own files. `evaluation/make_files.py` writes the 10 made-up test files, and `evaluation/run_file_test.py` checks them.
 - `src/retrieval.py`: hybrid search (BM25 + `text-embedding-3-small`, merged by reciprocal rank fusion).
 - `tests/`: hand-worked tax cases, checks that the documents hold current rules, and every path through the agent with a scripted LLM.

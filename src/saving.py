@@ -134,5 +134,5 @@ def answer(language, tax_year, a, children=0):
             cited = f" [{numbers[passage['chunk_id']]}]"
         lines.append(f"- {_sentence(t, way, f)}{cited}")
     total = traps.tax(f).total
-    text = "\n".join([words["start" if total else "no_tax"].format(tax=total, year=tax_year, income=f.salary + f.other), "", *([words["over"].format(year=tax_year), ""] if total and tax_year < current_tax_year() else []), *lines, "", words["note"]])
+    text = "\n".join([words["start" if total else "no_tax"].format(tax=total, year=tax_year, income=traps.tax(f).taxable), "", *([words["over"].format(year=tax_year), ""] if total and tax_year < current_tax_year() else []), *lines, "", words["note"]])
     return result | {"answer": text, "rules_answer": text, "outcome": "answered"}

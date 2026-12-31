@@ -5,6 +5,7 @@ A question is never taken for a command: it is answered, and the tool is only of
 import re
 
 ABOUT = {                      # the first one that fits counts
+    "folder": r"\bfolders?\b|فولڈر",
     "news": r"\bcirculars?\b|\bs\.?r\.?os?\b|\bnotifications?\b|\bfbr\b.{0,15}\b(?:news|updates?|announce\w*|elaan\w*)\b|\b(?:new|nay[aei]|nai)\b.{0,12}\bnotices\b|سرکلر|نوٹیفکیشن|نوٹیفیکیشن",
     "notice": r"\bnotices?\b|\bnotis\b|نوٹس",
     "payroll": r"\bpay\s?roll\b|پے\s?رول",

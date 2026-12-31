@@ -10,15 +10,15 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-from src import filing, fill, law_changes, law_graph, learning, local_mode, memory, news, notice, pay_items, pay_law, payroll_file, plain_words, planner, saving, search_model, slip_items, slip_model, tax_return, trap_chat, traps, voice
+from src import filing, fill, law_changes, law_graph, learning, local_mode, memory, news, notice, pay_items, pay_law, payroll_file, plain_words, planner, saving, search_model, slip_items, slip_model, tax_folder, tax_return, trap_chat, traps, voice
 from src.agent import current_tax_year, explain_simply
 from src.file_intake import SUPPORTED, FileError, file_error, read_pay_file, read_text, tax_year_of
 from src.style import COLOURS
 from src.tax_calculator import SLABS, calculate_tax, parse_amount
 from src.tools_text import MONTHS, TOOLS_TEXT
 
-ICONS = {"file": "checklist", "pay": "payments", "letter": "edit_document", "simulator": "tune", "notice": "mail", "news": "campaign", "year": "calendar_month", "return": "assignment_turned_in", "budget": "account_balance_wallet", "savings": "savings", "offers": "compare_arrows", "payroll": "groups", "traps": "crisis_alert", "changes": "difference", "map": "account_tree", "meaning": "manage_search", "learned": "school"}
-GROUPS = {"check": ("file", "return", "year", "payroll", "letter"), "plan": ("traps", "budget", "savings", "offers", "simulator"), "law": ("news", "pay", "notice", "changes", "map"), "smart": ("meaning", "learned")}
+ICONS = {"folder": "folder_open", "file": "checklist", "pay": "payments", "letter": "edit_document", "simulator": "tune", "notice": "mail", "news": "campaign", "year": "calendar_month", "return": "assignment_turned_in", "budget": "account_balance_wallet", "savings": "savings", "offers": "compare_arrows", "payroll": "groups", "traps": "crisis_alert", "changes": "difference", "map": "account_tree", "meaning": "manage_search", "learned": "school"}
+GROUPS = {"check": ("folder", "file", "return", "year", "payroll", "letter"), "plan": ("traps", "budget", "savings", "offers", "simulator"), "law": ("news", "pay", "notice", "changes", "map"), "smart": ("meaning", "learned")}
 EXAMPLE = "Employee,Gross Salary,Income Tax\nE-101,150000,6000\nE-102,300000,38833\nE-103,95000,0\n"
 SHOWN_EDITS = 5
 
@@ -72,7 +72,7 @@ def close(name):
     state = st.session_state
     state.tools.pop(name, None)
     state.page = None if state.page == name else state.page
-    for key in (f"result-{name}", f"filled-{name}", f"prefill-{name}", *{"traps": ("trap", "trap-messages"), "map": ("map-messages", "map-marked"), "return": ("papers",), "file": ("file-step",)}.get(name, ())):
+    for key in (f"result-{name}", f"filled-{name}", f"prefill-{name}", *{"traps": ("trap", "trap-messages"), "map": ("map-messages", "map-marked"), "return": ("papers",), "file": ("file-step",), "folder": ("folder", "papers")}.get(name, ())):
         state.pop(key, None)
 
 
@@ -221,6 +221,7 @@ def menu():
             start(name, page=True)
     with st.container(key="tools-check"):
         st.subheader(t["groups"]["check"], anchor=False)
+        card(st, "folder")
         card(st, "file")
         for column, name in zip([*st.columns(2), *st.columns(2)], ("return", "year", "payroll", "letter")):
             card(column, name)
@@ -982,6 +983,81 @@ def prepare_return(t, private):
     st.caption(t["return_note"])
 
 
+def my_folder(t, private):
+    """All the papers of a year at once -> what each one is, what is missing, and a PDF to fill in the return from. No LLM, nothing is saved."""
+    state, words = st.session_state, t["folder"]
+    st.markdown(words["hint"])
+    with st.form("folder-form", clear_on_submit=True, border=False):
+        files = st.file_uploader(words["choose"], [s[1:] for s in SUPPORTED], accept_multiple_files="directory", key="folder-files")
+        st.caption(words["private"])
+        go = st.form_submit_button(words["go"], type="primary", icon=":material/folder_open:")
+    if go and files:
+        most, bar = tax_folder.MOST, st.progress(0.0)
+        few = files[:most]
+        names = [f.name.split("/", 1)[-1] for f in few]                          # without the name of the folder itself
+        papers = tax_folder.read_all(list(zip(names, (f.getvalue() for f in few))), lambda n: bar.progress(n / len(few), words["reading"].format(n=n + 1, all=len(few), file=names[n])))
+        state.folder = {"papers": papers, "files": len(files), "round": state.get("folder", {}).get("round", 0) + 1}
+        state["folder-year"] = tax_folder.best_year(papers) or this_year()
+        state.pop("result-folder", None)
+        st.rerun()
+    if not (folder := state.get("folder")):
+        return
+    papers = folder["papers"]
+    if folder["files"] > len(papers):
+        st.warning(words["too_many"].format(n=folder["files"], most=len(papers)), icon=":material/warning:")
+    year = tax_year("folder-year")
+    s = tax_folder.sort(papers, year)
+    st.success(words["count"].format(used=s.state.count("used"), all=len(papers), year=year), icon=":material/check_circle:")
+    with st.expander(words["each"], expanded=s.state.count("used") < len(papers)):
+        st.dataframe([dict(zip(words["each_columns"], (p.file, words["states"][what]))) for p, what in zip(papers, s.state)], hide_index=True, width="stretch")
+
+    st.subheader(words["check"], anchor=False)
+    st.markdown(words["check_hint"])
+    fields = {name: label for name, label in _return_fields(t).items() if name != "children"} | {"skip": words["skip"]}
+    names = {label: name for name, label in fields.items()}
+    table = pd.DataFrame([(files, fields.get(what), amount) for files, what, amount in s.rows], columns=words["columns"]).astype({words["columns"][2]: "Int64"})
+    edited = st.data_editor(table, hide_index=True, num_rows="dynamic", width="stretch", placeholder="", key=f"folder-{folder['round']}-{year}-{language()}", column_config={
+        words["columns"][1]: st.column_config.SelectboxColumn(options=list(names), width="medium"),
+        words["columns"][2]: st.column_config.NumberColumn(min_value=0, max_value=10 ** 9, step=1, format="localized")})
+    rows = [(None if pd.isna(file) else file, None if pd.isna(what) else names[what], 0 if pd.isna(amount) else int(amount)) for file, what, amount in edited.itertuples(index=False)]
+    if unsure := sum(what is None and amount > 0 for _, what, amount in rows):
+        st.warning(words["unsure"].format(n=unsure), icon=":material/help:")
+    if s.guessed:
+        st.warning(words["guessed"], icon=":material/warning:")
+    if 0 < len(s.months) < 12:
+        st.info(words["few"].format(n=len(s.months)), icon=":material/info:")
+    rows = [row for row in rows if row[1] not in (None, "skip") and row[2]]
+    a = tax_folder.totals(rows)
+    children = st.number_input(t["children"], 0, 20, key="folder-children") if a.get("tuition") else 0
+
+    st.subheader(words["missing"], anchor=False)
+    for line in tax_folder.checklist_lines(language(), s, a):
+        st.markdown(line)
+    if not calculated("folder", st.button(words["prepare"], type="primary", key="folder-go")):
+        return
+    if not a.get("salary"):
+        st.error(words["no_salary"], icon=":material/error:")
+        return
+    r = tax_return.figures(year, a, children)
+    balance = r.figures["balance"]
+    (st.info if balance > 0 else st.success)(f"{t['refund'] if balance < 0 else t['figures']['balance']}: **{rs(abs(balance))}**", icon=":material/assignment_turned_in:")
+    if not r.salary_table:
+        st.warning(t["return"]["high_rates"], icon=":material/warning:")
+    filing_date()
+    state.papers = (year, a, children)                         # the filing steps and a later question use these figures
+    with st.container(horizontal=True):
+        st.download_button(words["download"], tax_folder.pdf(language(), year, rows, children, s), f"tax-return-{year}.pdf", "application/pdf", on_click="ignore", type="primary", icon=":material/picture_as_pdf:")
+        if st.button(words["steps"], key="folder-steps", icon=":material/checklist:"):
+            start("file")
+    st.caption(words["last"])
+    st.subheader(t["papers"]["heading"], anchor=False)
+    ways = saving.answer(language(), year, a, children)
+    st.markdown(ways["answer"].replace("$", "\\$"))
+    for passage in ways["sources"]:
+        _passage(t, passage, "folder")
+    st.caption(t["return_note"])
+
+
 def file_return(t, private):
     """One step at a time: what to do on FBR's website, and the user's own figures for it. The user logs in and submits."""
     state, words, place = st.session_state, t["file"], pay_items.LANGUAGES.index(language())
@@ -1177,4 +1253,4 @@ def learned(t, private):
                     st.rerun()
 
 
-SCREENS = {"file": file_return, "pay": allowances, "traps": trap_finder, "meaning": meaning, "learned": learned, "letter": letter, "simulator": simulator, "notice": fbr_notice, "news": fbr_news, "budget": budget, "offers": offers, "savings": savings, "year": whole_year, "return": prepare_return, "payroll": payroll, "changes": changes, "map": law_map}
+SCREENS = {"folder": my_folder, "file": file_return, "pay": allowances, "traps": trap_finder, "meaning": meaning, "learned": learned, "letter": letter, "simulator": simulator, "notice": fbr_notice, "news": fbr_news, "budget": budget, "offers": offers, "savings": savings, "year": whole_year, "return": prepare_return, "payroll": payroll, "changes": changes, "map": law_map}

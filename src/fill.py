@@ -156,9 +156,11 @@ def read_paper(text, fields, period="monthly", network=None):
             if "tax" in fields and slip["tax"] is not None:
                 found["tax"] = _convert(slip["tax"], slip["tax_period"] or slip["salary_period"], period)
             return found, []
-    listed, _ = read_sentence("\n".join(line for line in text.split("\n") if not re.search(r"(?i)total|due date", line)), fields, period)
+    lines = [line for line in text.split("\n") if not re.search(r"(?i)total|due date", line)]
+    listed, others = read_sentence("\n".join(lines), fields, period)
     if len(listed) >= 2 and total_of(text, _TOTALS[:-1]) is None:          # "Total payable" is on a bill, so its lines are not separate expenses
-        return listed, []
+        said = period_of("\n".join(line for line in lines if not re.search(r"\d", line)))                   # "My monthly expenses" stands above the whole list
+        return {what: _convert(n, said, period) for what, n in listed.items()}, [(words, _convert(n, said, period)) for words, n in others if is_rent(words)]
     total = total_of(text)
     if total is None:
         return listed, [] if listed else [(text.strip().split("\n")[0][:60], n) for n, _ in _amounts(_clean(text))[-1:]]

@@ -729,3 +729,20 @@ def test_the_trap_finder_and_its_chat(app):
     app.text_input(key="trap-other").set_value("0")
     button(app, "Find the traps").click().run()
     assert not app.exception and not app.error and "not in a trap" in app.success[0].value
+
+
+@pytest.mark.parametrize("speaks", ["english", "roman_urdu", "urdu"])
+def test_the_tax_folder_ends_in_a_pdf_and_the_filing_steps(app, speaks):
+    from src import tax_folder
+    app.session_state["language"] = speaks
+    app.session_state["folder"] = {"papers": [tax_folder.Paper("certificate.pdf", "certificate", {"salary": 3_000_000, "tax": 340_000}, year=2026),
+                                              tax_folder.Paper("rent.pdf", "paper", {}, [("Rent receipt", 600_000)]), tax_folder.Paper("bad.pdf", "unread")], "files": 3, "round": 1}
+    app.session_state["folder-year"] = 2026
+    open_tool(app, "folder")
+    words = TOOLS_TEXT[speaks]["folder"]
+    assert not app.exception and words["count"].format(used=2, all=3, year=2026) in [x.value for x in app.success]
+    assert words["unsure"].format(n=1) in [x.value for x in app.warning]                                        # the rent is not counted before the user says what it is
+    app.button(key="folder-go").click().run()
+    assert not app.exception and "40,000" in str([x.value for x in app.success]) and app.session_state.papers == (2026, {"salary": 3_000_000, "tax": 340_000}, 0)
+    app.button(key="folder-steps").click().run()
+    assert not app.exception and "file" in app.session_state.tools and not app.calls
