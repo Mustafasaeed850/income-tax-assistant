@@ -1,7 +1,7 @@
 """Expected figures are worked out by hand from the slabs in the law."""
 import pytest
 
-from src import payroll_file, planner as p
+from src import payroll_file, planner as p, tax_return
 from src.tax_calculator import calculate_tax
 
 
@@ -116,10 +116,17 @@ def test_formulas_are_stored_as_text():
 
 
 def test_return_figures():
-    year = p.year_check([(200_000, 0, 13_000)] * 12, 2027)                        # 24 lakh: 156,000
-    f = p.return_figures(year, 2027, other_tax=1_000, pension=240_000)
+    f = tax_return.figures(2027, {"salary": 2_400_000, "tax": 156_000, "other_tax": 1_000, "pension": 240_000}).figures       # 24 lakh: 156,000
     assert (f["total_income"], f["tax"], f["pension_credit"], f["tax_after_credits"]) == (2_400_000, 156_000, 15_600, 140_400)
     assert f["balance"] == 140_400 - 156_000 - 1_000                              # a refund
+
+
+def test_rent_and_business_in_the_return():
+    r = tax_return.figures(2027, {"salary": 3_000_000, "tax": 276_000, "rent": 1_500_000, "food": 100_000})
+    assert (r.figures["rent_income"], r.figures["tax"], r.salary_table) == (1_200_000, 1_050_000, False)          # 15 lakh less a fifth; 42 lakh at the higher rates
+    assert r.saved == 3_000_000 + 1_500_000 - 276_000 - 100_000
+    loss = tax_return.figures(2027, {"salary": 2_400_000, "business": 100_000, "business_costs": 900_000})
+    assert loss.figures["business_income"] == 0 and loss.figures["tax"] == 156_000                             # section 56: a loss does not lower the salary's tax
 
 
 def test_a_budget_counts_the_tax_that_the_payments_save():

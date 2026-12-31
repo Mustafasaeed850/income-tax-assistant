@@ -8,7 +8,7 @@ from datetime import date, datetime
 import openai
 import streamlit as st
 
-from src import law_graph, learning, local_mode, map_chat, memory, tools, trap_chat, traps, updates
+from src import commands, law_graph, learning, local_mode, map_chat, memory, saving, tools, trap_chat, traps, updates
 from src.agent import URDU_SCRIPT, ask, current_tax_year
 from src.file_intake import SUPPORTED, FileError, PayDetails, file_error, read_pay_file, read_text
 from src.messages import CALC, PER
@@ -86,13 +86,12 @@ def show(message, number):
             fbr_links(message, number)
         if message.get("sources"):
             with st.expander(CARD[message["language"]]["sources"].format(n=len(message["sources"])), expanded=bool(message.get("passages_shown"))), st.container(key=f"ltr-sources-{number}"):
-                for source in message["sources"]:
+                seen = set()
+                for place, source in enumerate(message["sources"]):
                     page = f"#page={source['page']}" if source["page"] else ""
                     cited = f"[{source['number']}] " if "number" in source else ""
                     st.markdown(f"**{cited}{source['section']}**  \n[{source['title']}]({source['url']}{page})")
-                    text = source["text"].split("\n", 1)[-1]
-                    before, line, after = text.partition(source["key_line"]) if source.get("key_line") else (text, "", "")
-                    st.html(f'<p class="passage">{html.escape(before)}<mark>{html.escape(line)}</mark>{html.escape(after)}</p>')
+                    tools.law_words(source, f"{number}-{place}", seen)
         if message.get("trace"):
             behind(message, number)
 
@@ -177,9 +176,12 @@ def buttons(labels, key, as_list=False):
 
 # ---------- The user's file ----------
 
-def read(file, question=None):
-    """Only the pay details are kept; the file itself is dropped as soon as it is read."""
+def read(files, question=None):
+    """Only the pay details are kept; the files themselves are dropped as soon as they are read."""
     state.file_error = None
+    if len(files) > 1 or commands.about(question or "") == "savings":
+        read_all(files, question or w["lower_question"])
+    file = files[0]
     try:
         with st.spinner(t["reading"]):
             found = read_pay_file(file.name, file.getvalue(), private)
@@ -193,6 +195,24 @@ def read(file, question=None):
         start_checking(found, question)
     state.uploads += 1                          # a new, empty uploader
     st.rerun()
+
+
+def read_all(files, question):
+    """Every kind of paper at once: the figures go into the return, and the answer says how this person can lower the tax."""
+    with st.spinner(t["reading"]):
+        found, result = tools.read_papers(files, question, private)
+    state.messages += as_messages("\n".join([*(f.name for f in files), question]), result)
+    state.uploads += 1
+    tools.start("return", {"read": found})
+
+
+def own_figures():
+    """(tax year, {name: rupees a year}, children) from the return or the salary slip in use, or None."""
+    if state.get("papers"):
+        return state.papers
+    if pay := state.facts:
+        return pay.tax_year, {"salary": to_annual(pay.salary, pay.salary_period), **({"tax": to_annual(pay.tax_deducted, pay.tax_period)} if pay.tax_deducted is not None else {})}, 0
+    return None
 
 
 def start_checking(found, question=None):
@@ -331,7 +351,10 @@ def answer_pending():
             st.empty()                          # clears what the page showed below, which would stay until the answer is ready
         try:
             history = state.messages[state.file_from:]          # nothing from before a file was added or removed
-            result = (local_mode.ask if private else ask)(state.pending, history, state.facts, lambda step: status.update(label=t["steps"].get(step)))
+            if commands.about(state.pending) == "savings" and (mine := own_figures()) and not local_mode.read_salary(state.pending)[0]:
+                result = saving.answer(local_mode.understand(state.pending)[2], *mine)
+            else:
+                result = (local_mode.ask if private else ask)(state.pending, history, state.facts, lambda step: status.update(label=t["steps"].get(step)))
         except Exception as error:
             logging.exception("The question could not be answered")
             state.failed = problem(error)
@@ -398,11 +421,9 @@ def header():
     with st.container(key="band"):
         with st.container(horizontal=True, vertical_alignment="center"):
             st.html(f'<div class="brand">{t["title"]}</div>')
-            if state.tool:
-                if st.button(w["home"], icon=":material/home:"):
-                    state.tool = None
-                    st.rerun()
-            elif not start and st.button(t["new_chat"], icon=":material/add_comment:"):
+            if not start and st.button(t["new_chat"], icon=":material/add_comment:"):
+                for name in list(state.tools):
+                    tools.close(name)
                 state.messages, state.pending, state.failed, state.file_from = [], None, None, 0
                 state.found = state.file_error = state.heard = None
                 st.rerun()
@@ -415,16 +436,38 @@ def header():
 
 def question_box():
     """At the bottom of the window during a chat, inside the first card on the start page."""
-    typed = st.chat_input(t["placeholder"], accept_file=True, file_type=FILE_TYPES, accept_audio=not private, submit_mode="stop")
+    with st.container() if start else st.bottom:
+        if not start:
+            tools.picker()
+        typed = st.chat_input(t["placeholder"], accept_file="multiple", file_type=FILE_TYPES, accept_audio=not private, submit_mode="stop")
     if typed:
         state.file_error = None
         if typed.files:
-            read(typed.files[0], typed.text)
+            read(typed.files, typed.text)
         if not private and typed.audio:
             listen(typed.audio)
+        if name := commands.wanted(typed.text):
+            open_by_message(name, typed.text)
         submit(typed.text)
         if start:
             st.rerun()
+
+
+def open_by_message(name, text):
+    """"Budget banao, salary 2 lakh": the tool opens in the chat, with its form filled in from the same words."""
+    title, language = w["names"][name][0], state.language
+    state.messages += as_messages(text, {"answer": w["opened"].format(name=title), "language": language, "outcome": "chat", "sources": []})
+    tools.start(name, text if name in w["fill_examples"] and any(c.isdigit() for c in text) else None)
+
+
+def show_tool(name):
+    """A tool inside the chat. It stays where it was opened, so its figures can be read again later."""
+    with st.container(border=True, key=f"feature-{name}"):
+        tools.show(name, private)
+        if name == "map":
+            ask_the_map()
+        if name == "traps":
+            ask_about_traps()
 
 
 def listen(audio):
@@ -478,14 +521,12 @@ def start_page():
         with right, st.container(key="file-card"):
             st.subheader(t["file_heading"], anchor=False)
             st.markdown(t["file_hint"])
-            file = st.file_uploader(t["file_label"], FILE_TYPES, key=f"file-{state.uploads}", label_visibility="collapsed")
+            file = st.file_uploader(t["file_label"], FILE_TYPES, accept_multiple_files=True, key=f"file-{state.uploads}", label_visibility="collapsed")
             st.caption(":material/lock: " + (w["private_file"] if private else t["privacy"]))
             if st.button(w["type_slip"], icon=":material/edit:"):
                 start_checking(PayDetails(w["my_figures"], "other"))
                 st.rerun()
-    if tool := tools.menu():
-        state.tool = state.opened = tool
-        st.rerun()
+    tools.menu()
     st.caption(t["about"].format(years=", ".join(map(str, SLABS))))
     show_law()
     if file:
@@ -496,30 +537,20 @@ def start_page():
 state = st.session_state
 for name, value in {"messages": [], "facts": None, "found": None, "file_question": None, "file_error": None, "form_errors": {}, "forms": 0,
                     "uploads": 0, "file_from": 0, "pending": None, "failed": None, "language": "english",
-                    "tool": None, "heard": None}.items():
+                    "tools": {}, "heard": None}.items():
     state.setdefault(name, value)
 t, w = TEXT[state.language], TOOLS_TEXT[state.language]
 st.set_page_config(page_title=t["title"], page_icon="🧾")
-start = not (state.messages or state.pending or state.found or state.tool or state.heard)
-st.html(css("start" if start or state.tool else "chat", state.language == "urdu"))
+start = not (state.messages or state.pending or state.found or state.tools or state.heard)
+st.html(css("start" if start or state.tools else "chat", state.language == "urdu"))
 online = bool(os.environ.get("TAX_APP_ONLINE"))         # set by online/streamlit_app.py: open to everyone, so it never uses the online model and saves nothing
 has_key = bool(os.environ.get("OPENAI_API_KEY")) and not online
-private = not has_key                                   # without a key the models on this computer answer (src/local_mode.py)
+private = state.private = not has_key                   # without a key the models on this computer answer (src/local_mode.py)
 law_date = updates.use_newest()
 if has_key:
     updates.check_daily()                       # a new law needs new embeddings, so only with a key
 
 header()
-if state.tool:
-    with st.container(key="page"):
-        tools.show(state.tool, private)
-        if state.tool == "map":
-            ask_the_map()
-        if state.tool == "traps":
-            ask_about_traps()
-    if state.pop("opened", None):             # the card may have been far down the start page
-        st.html("<script>document.querySelector('[data-testid=stMain]')?.scrollTo(0, 0)</script>", unsafe_allow_javascript=True)
-    st.stop()
 if not start:
     question_box()
 with st.container(key="page"):
@@ -529,22 +560,28 @@ with st.container(key="page"):
     else:
         st.empty()                              # takes the place of the start page's two cards, which would stay until the answer is ready
     for number, message in enumerate(state.messages):
+        for name in [name for name, place in state.tools.items() if place == number]:
+            show_tool(name)
         show(message, number)
+    newest = [name for name, place in state.tools.items() if place >= len(state.messages)]
+    for name in newest:
+        show_tool(name)
     if state.pending:
         answer_pending()
     elif state.found:
         check_values(state.found)
     elif state.heard:
         check_heard()
-    elif state.messages:
+    elif state.messages and not newest:
         last = state.messages[-1]
         if last["outcome"] == "not_found":
             st.markdown(t["reword"])
         if not last["choices"]:
             st.caption(t["next"])
         if state.facts and last["comparison"] and last["comparison"][0] in ("more", "less") and st.button(w["letter_button"], icon=":material/edit_document:"):
-            state.tool = state.opened = "letter"
-            st.rerun()
+            tools.start("letter")
+        if (name := commands.about(state.messages[-2]["content"])) and name not in state.tools and st.button(w["names"][name][0], icon=f":material/{tools.ICONS[name]}:", key=f"offer-{name}"):
+            tools.start(name)
         question = buttons(follow_ups(last), f"next-{len(state.messages)}")
         if memory.ready():
             if last.get("topic"):
@@ -553,8 +590,16 @@ with st.container(key="page"):
                 report(state.messages[-2]["content"])
     if state.file_error:
         st.error(state.file_error, icon=":material/error:")
+        st.caption(w["other_papers"])
+        with st.container(horizontal=True):
+            for name in ("return", "budget"):
+                if name not in state.tools and st.button(w["names"][name][0], icon=f":material/{tools.ICONS[name]}:", key=f"papers-{name}"):
+                    state.file_error = None
+                    tools.start(name)
     if state.facts and not state.found and not start:
         file_in_use(state.facts)
     if question:
         submit(question)
         st.rerun()
+if name := state.pop("opened", None):         # the feature starts at the top of the window
+    st.html(f"<script>setTimeout(() => document.querySelector('.st-key-feature-{name}')?.scrollIntoView({{block: 'start'}}), 300)</script>", unsafe_allow_javascript=True)

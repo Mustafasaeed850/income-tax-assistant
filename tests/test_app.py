@@ -9,7 +9,7 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 from evaluation.make_files import FILES
-from src import agent, learning, messages, tools, updates
+from src import agent, filing, learning, messages, tools, updates
 from src.file_intake import PayDetails
 from src.style import COLOURS
 from src.tax_calculator import calculate_tax
@@ -17,7 +17,7 @@ from src.tools_text import TOOLS_TEXT
 from src.ui_text import CARD, TEXT
 
 APP = str(Path(__file__).parents[1] / "app.py")
-SOURCE = {"title": "Ordinance", "section": "Section 182", "url": "https://example.com/a.pdf", "page": 5, "text": "Ordinance > 182\nThe penalty is...", "number": 1}
+SOURCE = {"chunk_id": "test-1", "doc_id": "ordinance", "title": "Ordinance", "section": "Section 182", "url": "https://example.com/a.pdf", "page": 5, "text": "Ordinance > 182\nThe penalty is...", "number": 1}
 ANSWER = {"answer": "It costs US$ 5 or $6 [1]\n\n[1] Ordinance", "rules_answer": "It costs US$ 5 or $6 [1]", "sources": [SOURCE], "language": "english",
           "outcome": "answered"}
 
@@ -276,8 +276,8 @@ def test_every_tool_opens_in_every_language(app, name, language):
     app.segmented_control[0].set_value(language).run()
     open_tool(app, name)
     assert app.header[0].value == TOOLS_TEXT[language]["names"][name][0]
-    button(app, TOOLS_TEXT[language]["home"]).click().run()
-    assert not app.exception and app.button(key="tool-year")
+    button(app, TOOLS_TEXT[language]["close"]).click().run()
+    assert not app.exception and not app.session_state.tools and app.button(key="tool-year")
 
 
 def test_two_offers(app):
@@ -326,8 +326,133 @@ def test_a_whole_year_and_the_return(app):
     button(app, "Fill the table").click().run()
     button(app, "Check the year").click().run()
     assert not app.exception and "12,000" in app.warning[0].value                       # 12 x 14,000 less 156,000
-    button(app, "Prepare the figures").click().run()
-    assert not app.exception and "Refund to claim" in str([x.value for x in app.table])
+    button(app, TOOLS_TEXT["english"]["to_return"]).click().run()
+    assert not app.exception and app.text_input(key="return-salary").value == "2,400,000" and app.text_input(key="return-tax").value == "168,000"
+    assert "Refund to claim" in str([x.value for x in app.table]) and list(app.session_state.tools) == ["year", "return"]
+
+
+def question_box(at):
+    return next(c for c in at.chat_input if not c.key)
+
+
+def test_one_chat_holds_every_feature_and_the_questions(app):
+    """No new chat is needed: a feature stays where it was opened, with its result, and questions go on below it."""
+    question_box(app).set_value("First").run()
+    open_tool(app, "budget")
+    app.text_input(key="budget-salary").set_value("2 lakh")
+    button(app, "Calculate").click().run()
+    question_box(app).set_value("Second").run()
+    assert not app.exception and [c[0] for c in app.calls] == ["First", "Second"] and [m["content"] for m in app.calls[1][1]] == ["First", ANSWER["answer"]]
+    assert app.metric[0].value == "Rs 187,000" and app.text_input(key="budget-salary").value == "2 lakh"
+    open_tool(app, "savings")
+    assert app.session_state.tools == {"budget": 2, "savings": 4} and len(app.metric) == 3
+    button(app, "New chat").click().run()
+    assert not app.exception and not app.session_state.tools and not app.session_state.messages and not app.metric
+
+
+@pytest.mark.parametrize("language", TEXT)
+def test_all_features_can_be_open_together(app, language):
+    app.segmented_control[0].set_value(language).run()
+    for name in tools.SCREENS:
+        open_tool(app, name)
+    question_box(app).set_value("Hello").run()
+    assert not app.exception and len(app.header) == len(tools.SCREENS)
+
+
+def test_a_message_opens_a_feature_and_fills_it(app):
+    question_box(app).set_value("budget banao, salary 2 lakh, rent 60,000").run()
+    assert not app.exception and not app.calls and app.text_input(key="budget-salary").value == "200,000" and app.text_input(key="budget-home").value == "60,000"
+    question_box(app).set_value("help me file my tax return step by step").run()
+    assert not app.exception and list(app.session_state.tools) == ["budget", "file"] and not app.calls
+
+
+class Paper:
+    def __init__(self, name):
+        self.name = self.file_id = name
+
+    def getvalue(self):
+        return self.name.encode()
+
+
+PAPERS = {"slip1.txt": "Salary slip\nGross salary: 200,000\nIncome tax: 14,000", "slip2.txt": "Salary slip\nGross salary: 220,000\nIncome tax: 16,000",
+          "school.txt": "City School\nTuition fee\nTotal payable: 300,000", "pump.txt": "PSO petrol pump\nPetrol\nTotal: 9,000",
+          "house.txt": "Rent receipt\nTotal: 600,000", "year.txt": "Certificate of Collection or Deduction of Income Tax\nTaxable salary for the year: 2,400,000\nIncome tax deducted: 200,000"}
+
+
+def papers(monkeypatch, *names, said="how can I save tax?"):
+    monkeypatch.setattr(tools, "read_text", lambda name, data: PAPERS[name])
+    monkeypatch.setattr(tools, "language", lambda: "english")
+    return tools.read_papers([Paper(name) for name in names], said, True)
+
+
+def test_every_kind_of_paper_gets_its_place(monkeypatch):
+    read, result = papers(monkeypatch, "slip1.txt", "slip2.txt", "school.txt", "pump.txt", "house.txt", said="how can I save tax? 2 children")
+    assert read["found"] == {"salary": 2_520_000, "tax": 180_000, "tuition": 300_000, "transport": 9_000, "children": 2}
+    assert [n for _, n in read["unplaced"]] == [600_000]                         # rent: paid or received? The user says
+    assert "Approved pension fund" in result["answer"] and "1 amount(s)" in result["answer"] and "Transport" in result["answer"]
+    assert read["year"] is None and "tax year 2027" in result["answer"]
+    read, _ = papers(monkeypatch, "slip1.txt", "year.txt")
+    assert read["found"]["salary"] == 2_400_000 and read["found"]["tax"] == 200_000                 # the whole year counts before one month
+
+
+def test_a_paper_brings_its_own_tax_year_and_the_answer_the_language_of_the_question(monkeypatch):
+    monkeypatch.setitem(PAPERS, "old.txt", PAPERS["year.txt"] + "\nPeriod: 1 July 2025 to 30 June 2026")
+    read, result = papers(monkeypatch, "old.txt", said="mai tax kaise bacha sakta hoon?")
+    assert read["year"] == 2026 and "tax year 2026 ka tax" in result["answer"] and "guzar chuka hai" in result["answer"]
+
+
+def test_papers_in_the_chat_open_the_return_with_an_answer(app, monkeypatch):
+    monkeypatch.setattr(tools, "read_text", lambda name, data: PAPERS[name.replace(".pdf", ".txt")])
+    app.file_uploader[0].upload("slip1.pdf", b"x", "application/pdf").upload("school.pdf", b"y", "application/pdf").run()
+    assert not app.exception and app.text_input(key="return-salary").value == "2,400,000" and app.text_input(key="return-tuition").value == "300,000"
+    assert "156,000" in app.session_state.messages[-1]["content"] and app.session_state.papers[1]["salary"] == 2_400_000
+    question_box(app).set_value("mai tax kaise bacha sakta hoon?").run()
+    assert not app.exception and not app.calls and "31,200" in app.session_state.messages[-1]["content"]                # 20% of 24 lakh in a pension fund
+
+
+def test_the_return_takes_rent_business_and_household_expenses(app):
+    open_tool(app, "return")
+    for name, value in {"salary": "30 lakh", "tax": "276,000", "rent": "15 lakh", "food": "3 lakh"}.items():
+        app.text_input(key=f"return-{name}").set_value(value)
+    button(app, TOOLS_TEXT["english"]["prepare"]).click().run()
+    assert not app.exception and "1,200,000" in str(app.table[0].value) and "1,050,000" in str(app.table[0].value) and app.warning
+    assert "300,000" in str(app.table[1].value)
+
+
+def test_the_steps_to_file_show_the_users_own_figures(app):
+    open_tool(app, "return")
+    app.text_input(key="return-salary").set_value("24 lakh")
+    app.text_input(key="return-tax").set_value("200,000")
+    button(app, TOOLS_TEXT["english"]["prepare"]).click().run()
+    open_tool(app, "file")
+    for step in range(len(filing.STEPS)):
+        if list(filing.STEPS)[step] == "pay":
+            assert "44,000" in str([x.value for x in app.table])                 # 200,000 less 156,000
+        app.button(key="file-done").click().run()
+        assert not app.exception
+    assert TOOLS_TEXT["english"]["file"]["finished"] in [s.value for s in app.success]
+
+
+def test_every_law_part_is_explained_in_two_languages(app, monkeypatch):
+    at = without_key(monkeypatch)
+    question_box(at).set_value("When is the last date to file my return?").run()
+    shown = " ".join(h.value for h in at.get("html"))
+    assert not at.exception and "In simple words" in shown and "Aasan alfaz mein" in shown and "30 September tak return" in shown
+
+
+def test_an_unexplained_part_costs_credit_only_on_a_click(app, monkeypatch):
+    asked = []
+    monkeypatch.setattr(tools, "explain_simply", lambda passage: asked.append(passage["chunk_id"]) or (["Simple"], ["Aasan"], ["آسان"]))
+    question_box(app).set_value("Hello").run()
+    assert not asked
+    button(app, TOOLS_TEXT["english"]["simple_ask"]).click().run()
+    assert not app.exception and asked == ["test-1"] and "Aasan" in texts(app)
+
+
+def test_find_an_allowance(app):
+    open_tool(app, "pay")
+    app.text_input(key="pay-find").set_value("provident fund").run()
+    assert not app.exception and "150,000" in texts(app) and "Rs 10,000 is tax-free" not in texts(app)
 
 
 @pytest.mark.parametrize("language", TEXT)
@@ -360,7 +485,7 @@ def test_the_chat_under_the_map(app, language):
     open_tool(app, "map")
     app.button(key=next(b.key for b in app.button if (b.key or "").startswith("map-next-0-1-"))).click().run()
     assert not app.exception and "Section 149" in app.chat_message[1].markdown[0].value
-    app.chat_input[0].set_value("Can Zakat lower my tax?").run()
+    app.chat_input(key="map-question").set_value("Can Zakat lower my tax?").run()
     assert not app.exception and len(app.chat_message) == 4 and app.selectbox[0].value == "Section 60"
     app.selectbox[0].set_value("Section 63").run()                                # the map can still be moved by hand
     assert not app.exception and app.selectbox[0].value == "Section 63" and not app.session_state["messages"]

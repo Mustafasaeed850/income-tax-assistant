@@ -63,6 +63,11 @@ CSS = """
 [class*="st-key-tools"] button [data-testid="stIconMaterial"] {color: var(--link); font-size: 1.5rem;}
 [class*="st-key-tools"] button p {white-space: normal; overflow: visible; color: var(--muted); font-size: .92rem; line-height: 1.45;}
 [class*="st-key-tools"] button strong {color: var(--text); font-size: 1rem;}
+.simple {display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .4rem 1.6rem; background: var(--tint); border-radius: 10px; padding: .8rem 1.1rem; margin-bottom: .8rem;}
+.simple b {color: var(--link); font-size: .95rem;}
+.simple ul {margin: .25rem 0 0; padding-inline-start: 1.15rem;}
+.simple li {font-size: .97rem; line-height: 1.6; margin: .2rem 0;}
+.st-key-page .simple [dir="rtl"] li {text-align: right !important; line-height: 2.1 !important; direction: rtl;}
 .passage {white-space: pre-wrap; font-size: .95rem; line-height: 1.6; margin: 0;}
 .passage mark {background: var(--user); color: var(--text); font-weight: 600; padding: 0 .15rem; border-radius: 3px;}
 .proof {margin: .6rem 0; line-height: 1.6;}
@@ -71,6 +76,9 @@ CSS = """
 .edit del {color: var(--removed);}
 .edit ins {color: var(--text); background: var(--user); text-decoration: none; font-weight: 600; padding: 0 .2rem; border-radius: 3px;}
 [class*="st-key-tools"] h3 {font-size: 1.15rem; padding: .6rem 0 .35rem; margin-bottom: .8rem; color: var(--link); border-bottom: 2px solid var(--line);}
+
+[class*="st-key-feature"] {background: var(--surface); border-radius: 12px; scroll-margin-top: 1rem;}
+[class*="st-key-feature"] h2 {font-size: 1.5rem;}
 
 /* conversation */
 [data-testid="stChatMessage"] {background: transparent; padding: 0;}

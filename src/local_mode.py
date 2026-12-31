@@ -16,9 +16,10 @@ from pathlib import Path
 
 import numpy as np
 
-from src import messages, retrieval, search_model, sections
+from src import messages, pay_items, plain_words, retrieval, search_model, sections
 from src.agent import URDU_SCRIPT, current_tax_year
 from src.tax_calculator import SLABS, UNITS, calculate_tax, parse_amount, to_annual
+from src.tools_text import TOOLS_TEXT
 
 QUESTIONS, MODEL = Path("data/training/questions.txt"), Path("data/training/model.npz")
 LEARNED = Path("data/learned/model.npz")               # the same model after the user's corrections (src/learning.py)
@@ -207,6 +208,8 @@ def ask(question, history=(), facts=None, on_step=lambda name: None):
     if history and history[-1].get("outcome") == "asked" and (amounts or period or len(question.split()) < 4):       # "monthly" answers the question before it
         question = f"{history[-2]['content']} {question}"
     topic, sure, language, second = understand(question)
+    if not amounts and (items := _pay_items(question, topic)) is not None:
+        return _allowances(question, topic, sure, language, items, on_step)
     if history and len(question.split()) < 3 and not URDU_SCRIPT.search(question):
         language = history[-1].get("language", language)
     result = {"language": language, "topic": topic, "trace": [f"local mode: {topic} ({sure:.0%}), {language}"], "choices": [], "sources": []}
@@ -239,6 +242,37 @@ def ask(question, history=(), facts=None, on_step=lambda name: None):
     return result | {"answer": f"{text}\n\n{listed}", "outcome": "answered", "sources": sources, "rules_answer": text, "passages_shown": True}
 
 
+PAY_TOPICS = ("salary_income", "perks", "exemptions", "pension_received")
+PAY_WORDS = re.compile(r"(?i)allowance|provident|\bg?pf\b|gratuity|encash|الاؤنس|پراویڈنٹ|پرویڈنٹ|گریجویٹی|انکیشمنٹ")
+
+
+def _pay_items(question, topic):
+    """The allowances and benefits that the question is about: [] for all of them, None if it is about something else."""
+    if topic in ("calculation", "donation", "pension_fund"):
+        return None
+    items = pay_items.named(question)
+    if items and (topic in PAY_TOPICS or PAY_WORDS.search(question)):
+        return items
+    return [] if topic in PAY_TOPICS and re.search(r"(?i)\ballowances?\b|الاؤنس", question) else None
+
+
+def _allowances(question, topic, sure, language, items, on_step):
+    on_step("retrieve")
+    words, place = TOOLS_TEXT[language]["pay"], pay_items.LANGUAGES.index(language)
+    passages = list({p["chunk_id"]: p for p in map(pay_items.passage, items[:4])}.values())
+    number = {p["chunk_id"]: n for n, p in enumerate(passages, 1)}
+    if items:
+        lines = [f"- **{i.title[place]}** ({words['kinds'][i.kind]}): {i.text[place]} [{number[pay_items.passage(i)['chunk_id']]}]" for i in items[:4]]
+        heading = words["answer"]
+    else:
+        everything = [i for group in pay_items.ITEMS.values() for i in group if i.name in pay_items.found()]
+        heading, lines = words["all"], [f"- **{label}:** {'، '.join(names) if language == 'urdu' else ', '.join(names)}" for kind, label in words["kinds"].items() if (names := [i.title[place] for i in everything if i.kind == kind])]
+        passages = [pay_items.passage(next(i for i in everything if i.name == name)) for name in ("house_rent", "medical") if name in pay_items.found()]
+    text = "\n".join([heading, "", *lines, "", words["note"]])
+    return {"language": language, "topic": topic, "trace": [f"local mode: allowances and benefits ({topic} {sure:.0%}), {language}"], "choices": [], "answer": text, "rules_answer": text,
+            "outcome": "answered", "passages_shown": True, "sources": [{**p, "number": n} for n, p in enumerate(passages, 1)]}
+
+
 def _section(question, number, sub, on_step):
     """The question names a section: its main points in simple words if there are any, and its text."""
     on_step("retrieve")
@@ -248,6 +282,8 @@ def _section(question, number, sub, on_step):
     if not everything:
         return result | {"answer": messages.NO_SECTION[language].format(number=number), "outcome": "not_found"}
     points, passages = sections.explain(number, language, sub)
+    if not points and (simple := plain_words.about(f"Section {number}")):
+        points, passages = [p[pay_items.LANGUAGES.index(language)] for p in simple], sections.passages(number, sub, in_english(question))
     if points:
         text = messages.SECTION_SIMPLE[language].format(title=everything[0]["section"], points="\n".join(f"- {p}" for p in points))
     else:

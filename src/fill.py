@@ -10,6 +10,9 @@ from src.slip_rules import find as read_slip
 from src.tax_calculator import UNITS, parse_amount
 
 WORDS = {
+    "rent": r"rent(?:al)?\s+(?:income|received|from)|(?:rent|kiray\w*)\s+(?:ki\s+(?:income|aamdani)|mil\w*|a+y[ae]|a+t[ai]|wasool)\b|کرای\w*\s+(?:کی\s+آمدن\w*|ملا|ملتا|آیا|آتا)",
+    "business_costs": r"(?:business|shop|office|karobar\w*|dukaan)\s+(?:k[aei]\s+)?(?:expens\w*|costs?|kharch\w*)|کاروبار\w*\s+(?:کا\s+|کے\s+)?خرچ\w*",
+    "business": r"business|karobar\w*|freelanc\w*|consultan\w*|dukaan|کاروبار\w*|فری\s?لانس\w*|دکان",
     "tuition": r"tuition|school|college|university|academy|fees?\b|سکول|اسکول|فیس|ٹیوشن",
     "zakat": r"zakat|zakaat|زکو[ٰۃةات]+",
     "donations": r"donat\w*|charity|sadqa\w*|khairat|atiy\w*|عطی\w*|صدق\w*|خیرات",
@@ -35,7 +38,7 @@ _SPOKEN = re.compile(rf"(?i)(?<!\w)(?:({'|'.join(TENS)})(?:[\s-]+({'|'.join(ONES
 _SPLIT = re.compile(r"\n|;|(?<!\d),|,(?!\d)|[.،۔](?=\s|$)|\s(?:and|aur|plus|اور)\s")
 _DATE = re.compile(r"\b\d{1,4}[-/.]\d{1,2}[-/.]\d{1,4}\b|\b\d{1,2}:\d{2}\b")
 _TOTALS = [r"within\s*due\s*date", r"grand\s*total", r"net\s*(?:total|payable|amount|bill)", r"(?:amount|total)\s*(?:due|payable|paid)|payable", r"(?<!sub)(?<!sub )(?<!sub-)\btotal\b|کل رقم|ٹوٹل"]
-_SLIP = re.compile(r"(?i)pay\s*slip|salary\s*(?:slip|certificate)|gross|basic\s*(?:pay|salary)|net\s*(?:pay|salary)\b|offer(?:ed)? letter|take[\s-]?home")
+_SLIP = re.compile(r"(?i)pay\s*slip|salary\s*(?:slip|certificate)|taxable\s*salary|certificate\s*of\s*(?:collection|deduction|tax)|gross|basic\s*(?:pay|salary)|net\s*(?:pay|salary)\b|offer(?:ed)? letter|take[\s-]?home")
 CHILDREN = re.compile(r"(?i)(\d{1,2})\s*(?:children|child|kids|bach\w*|بچ\w*)")
 LOWEST, HIGHEST = 100, 100_000_000
 
@@ -133,7 +136,7 @@ def read_paper(text, fields, period="monthly", network=None):
             if "tax" in fields and slip["tax"] is not None:
                 found["tax"] = _convert(slip["tax"], slip["tax_period"] or slip["salary_period"], period)
             return found, []
-    listed, _ = read_sentence("\n".join(line for line in text.split("\n") if not re.search(r"(?i)total|due date", line)), fields, None)
+    listed, _ = read_sentence("\n".join(line for line in text.split("\n") if not re.search(r"(?i)total|due date", line)), fields, period)
     if len(listed) >= 2 and total_of(text, _TOTALS[:-1]) is None:          # "Total payable" is on a bill, so its lines are not separate expenses
         return listed, []
     total = total_of(text)
@@ -141,6 +144,8 @@ def read_paper(text, fields, period="monthly", network=None):
         return listed, [] if listed else [(text.strip().split("\n")[0][:60], n) for n, _ in _amounts(_clean(text))[-1:]]
     votes = {name: len(re.findall(rf"(?i)(?<!\w)(?:{pattern})", text)) for name, pattern in _words().items() if name in fields and name not in ("salary", "tax", "goal")}
     best = max(votes, key=votes.get, default=None)
+    if best == "home" and "rent" in fields and re.search(rf"(?i)\b(?:rent|kiray\w*)|کرای", text):
+        return {}, [(text.strip().split("\n")[0][:60], total)]            # a rent receipt: the user says if it was paid or received
     if best and votes[best]:
         return {best: total}, []
     return {}, [(text.strip().split("\n")[0][:60], total)]

@@ -14,8 +14,8 @@ TEXT = {
         "examples": ["My salary is 1.5 lakh a month. How much tax will I pay?",
                      "What is the penalty for filing my return late?",
                      "How do I become a filer?"],
-        "file_heading": "Check your salary slip",
-        "file_hint": "I compare the tax your employer deducted with the tax due. A photo, PDF, Word file, email or bank CSV works.",
+        "file_heading": "Add your slips and papers",
+        "file_hint": "One salary slip: I check that the right tax was deducted. Several papers (salary, fees, rent, business, bills): I work out how you can lower your tax.",
         "file_label": "Salary slip, tax certificate, HR email or bank statement",
         "privacy": "Only the pay lines go to an online AI service, with names, CNIC, account and phone numbers hidden. You can see what was sent. Your file is not saved.",
         "about": "Answers come from FBR documents for tax years {years}. I can make mistakes, so open the sources under an "
@@ -80,8 +80,8 @@ TEXT = {
         "examples": ["Meri salary 1.5 lakh mahana hai. Kitna tax lagega?",
                      "Return late file karne par kitna jurmana hai?",
                      "Main filer kaise ban sakta hoon?"],
-        "file_heading": "Salary slip check karein",
-        "file_hint": "Main dekhta hoon ke company ne sahi tax kaata hai ya nahi. Photo, PDF, Word file, email ya bank CSV chalegi.",
+        "file_heading": "Apni slips aur kaghaz daalein",
+        "file_hint": "Ek salary slip: check hota hai ke company ne sahi tax kaata. Kai kaghaz (salary, fees, rent, business, bill): hisaab nikalta hai ke tax kaise kam ho.",
         "file_label": "Salary slip, tax certificate, HR email ya bank statement",
         "privacy": "Online AI service ko sirf pay ki lines jati hain; naam, CNIC, account aur phone number chhupa diye jate hain. Aap dekh sakte hain ke kya bheja gaya. File save nahi hoti.",
         "about": "Jawab tax year {years} ke FBR documents se hain. Mujh se ghalti ho sakti hai, is liye amal karne se pehle jawab "
@@ -146,8 +146,8 @@ TEXT = {
         "examples": ["میری تنخواہ 1.5 لاکھ ماہانہ ہے۔ کتنا ٹیکس لگے گا؟",
                      "گوشوارہ دیر سے جمع کرانے پر کتنا جرمانہ ہے؟",
                      "میں فائلر کیسے بن سکتا ہوں؟"],
-        "file_heading": "سیلری سلپ چیک کریں",
-        "file_hint": "میں دیکھتا ہوں کہ کمپنی نے درست ٹیکس کاٹا ہے یا نہیں۔ تصویر، پی ڈی ایف، ورڈ فائل، ای میل یا بینک CSV چلے گی۔",
+        "file_heading": "اپنی سلپس اور کاغذ ڈالیں",
+        "file_hint": "ایک سیلری سلپ: چیک ہوتا ہے کہ کمپنی نے درست ٹیکس کاٹا۔ کئی کاغذ (تنخواہ، فیس، کرایہ، کاروبار، بل): حساب نکلتا ہے کہ ٹیکس کیسے کم ہو۔",
         "file_label": "سیلری سلپ، ٹیکس سرٹیفکیٹ، ای میل یا بینک اسٹیٹمنٹ",
         "privacy": "آن لائن اے آئی سروس کو صرف تنخواہ کی سطریں جاتی ہیں؛ نام، شناختی کارڈ، اکاؤنٹ اور فون نمبر چھپا دیے جاتے ہیں۔ آپ دیکھ سکتے ہیں کہ کیا بھیجا گیا۔ فائل محفوظ نہیں کی جاتی۔",
         "about": "جوابات ٹیکس سال {years} کی ایف بی آر دستاویزات سے ہیں۔ مجھ سے غلطی ہو سکتی ہے، اس لیے عمل کرنے سے پہلے جواب کے نیچے "

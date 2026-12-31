@@ -88,15 +88,23 @@ Ask "Explain section 149", "Section 149 samjhao" or "سیکشن 149 سمجھائ
 - **With an API key**, the passages of that section go to the agent first, and it explains them with citations. Tried with the real model on five sections (60D, 63, 114, 149, 182A): each answer cited the right section.
 - **Without an API key**, 17 sections that matter to salaried people (12, 60, 60D, 61, 63, 111, 114, 116, 119, 120, 122, 137, 149, 170, 177, 181A and 182) have a short explanation written in advance in all three languages. Each point rests on words of the law: if a newer Ordinance no longer has those words, the point is left out. For any other section it shows the law's own text.
 
+**In simple words.** Under a passage of the law the app explains it in simple English and Roman Urdu (and in Urdu on the Urdu page). These explanations were written in advance for the parts that matter most to salaried people, and each point rests on words of the law. Where there is none yet, the app says so; with an API key a button writes one, which can be wrong.
+
 ## Tools
 
 All sums are done by code, without an LLM.
+
+**One chat for everything.** A tool opens inside the chat, below the last message, and several can be open together. "More features" above the question box lists them, or type what you want: "budget banao, salary 2 lakh, rent 60,000". Questions go on below, and only "New chat" clears the page.
 
 - **Tax trap finder.** Finds places in the law where one more rupee of income costs far more than a rupee, tells you whether you are in one, and shows legal ways out. See [below](#the-tax-trap-finder).
 - **Fill in a form without typing.** The forms for a budget, tax savings, two salaries, the letter and the return take photos or files, a recording, or one sentence such as "Salary 2 lakh, rent 60,000, petrol 15 hazar". Photos are read on this computer. A bill or receipt counts with its total. If it is not clear what an amount is for, the app asks, and you check every figure before it calculates. It read four made-up papers (such as `evaluation/sample_bill.png`) correctly, both clear and blurred. Handwriting, Urdu print and real bills have not been tested. A recording needs an API key.
 - **Letter to my employer.** When a slip shows a wrong deduction, it drafts a letter to HR with the figures and section 149.
 - **What if the slabs change?** Change the rates, and see the tax for your salary and for every salary up to Rs 10 lakh a month. This is a what-if and does not change the calculator.
-- **Check a whole year.** Each month's deduction against section 149: the tax on the year's estimated income, less what was already deducted, spread over the months left. Slips fill in their own month. It then prepares the figures for the return; you file it yourself.
+- **Check a whole year.** Each month's deduction against section 149: the tax on the year's estimated income, less what was already deducted, spread over the months left. Slips fill in their own month. It passes its figures on to the return.
+- **Prepare my tax return.** Every slip has its place: salary, rent received, business income and its expenses, other tax paid, Zakat, donations, school fees, pension payments, and household expenses such as petrol, restaurants and bills. Household expenses do not lower the tax on a salary (section 12(4)), but the wealth statement asks for them (section 116).
+- **How can I lower my tax?** Add all your papers to the chat at once and ask. The app reads them on this computer, fills in the return and lists the legal ways with the saving in rupees, each with its section, and also what does not help. A certificate for the whole year counts before a monthly slip, and the papers decide the tax year. A bank CSV can only be read on its own.
+- **File my return, step by step.** Ten steps from collecting the papers to the Active Taxpayers List, from FBR's own guide and the Ordinance, with your own figures at the steps that need them. You log in to Iris and submit yourself; the app is not connected to Iris.
+- **Allowances and benefits.** 43 parts of a pay package, such as medical allowance, provident fund, gratuity, house rent and a company car: taxed, partly taxed or tax-free, with the words of the law. Questions about them in the chat get the same answer.
 - **Plan my budget.** Tax, expenses and a savings goal together. School fees, Zakat, donations and pension payments also change the tax, and so the take-home pay. If the salary does not cover the budget, it works out the salary before tax that would.
 - **Lower my tax.** What Zakat (section 60), school fees (60D), donations (61) and an approved pension fund (63) save, with their limits and what paying up to the limit would still save. It shows the tax only and gives no investment advice.
 - **Compare two salaries.** Take-home pay of two offers, or before and after a raise.

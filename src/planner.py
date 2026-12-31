@@ -243,15 +243,3 @@ def to_csv(header, rows):
     csv.writer(out).writerows([header, *([safe(c) for c in row] for row in rows)])
     return out.getvalue().encode("utf-8-sig")
 
-
-# ---------- The figures for the yearly return ----------
-
-def return_figures(year, tax_year, other_tax=0, **paid):
-    """The figures a salaried person needs for the income tax return, from a whole year of slips (year_check) and what they paid
-    towards credits (see savings). Returns {name: rupees}; "balance" is what is left to pay, or a refund if it is negative."""
-    salary, bonus = sum(m.salary for m in year.months), sum(m.bonus for m in year.months)
-    s = savings(salary + bonus, tax_year, **paid)
-    full = calculate_tax(s.taxable, tax_year).total_tax
-    return {"salary": salary, "bonus": bonus, "total_income": salary + bonus, "allowances": salary + bonus - s.taxable, "taxable_income": s.taxable,
-            "tax": full, "donation_credit": s.donations, "pension_credit": s.pension, "tax_after_credits": s.after,
-            "deducted_by_employer": year.deducted, "other_tax": other_tax, "balance": s.after - year.deducted - other_tax}
