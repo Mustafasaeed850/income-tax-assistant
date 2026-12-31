@@ -89,6 +89,6 @@ def understand(question, model=None):
         beside = fill._SPLIT.split(before)[-1] + " " + fill._SPLIT.split(after)[0]          # "3 lakh monthly and rent 9 lakh": monthly is about the first one
         x = amount_features(before, after)
         chances.append(_chances("what", x, model))
-        read.append((_choose("change", x, model)[0], n, fill._period(beside)))
+        read.append((_choose("change", x, model)[0], n, fill.period_of(beside)))
     names = _different(chances) if read else []
     return asked, sure, language, [(str(model["what"][name]), *rest) for name, rest in zip(names, read) if name is not None]

@@ -1,6 +1,7 @@
 """The app without an LLM: chat, checking a file's values, the three languages, colours, and messages when something goes wrong."""
 import json
 import re
+from datetime import date
 from pathlib import Path
 
 import httpx
@@ -276,8 +277,28 @@ def test_every_tool_opens_in_every_language(app, name, language):
     app.segmented_control[0].set_value(language).run()
     open_tool(app, name)
     assert app.header[0].value == TOOLS_TEXT[language]["names"][name][0]
+    assert app.session_state.page == name and not [c for c in app.chat_input if not c.key]               # its own page, without the chat
+    button(app, TOOLS_TEXT[language]["show_in_chat"]).click().run()
+    assert not app.exception and app.session_state.tools == {name: 0} and not app.session_state.page and question_box(app)
+    button(app, TOOLS_TEXT[language]["own_page"]).click().run()
+    button(app, TOOLS_TEXT[language]["back_to_chat"]).click().run()
     button(app, TOOLS_TEXT[language]["close"]).click().run()
     assert not app.exception and not app.session_state.tools and app.button(key="tool-year")
+
+
+def test_a_page_keeps_its_figures(app):
+    question_box(app).set_value("First").run()
+    open_tool(app, "budget")
+    app.text_input(key="budget-salary").set_value("2 lakh")
+    button(app, "Calculate").click().run()
+    button(app, "Back to chat").click().run()
+    assert ".st-key-feature-budget {display: none" in str([h.value for h in app.get("html")])               # out of sight in the chat
+    question_box(app).set_value("Second").run()
+    open_tool(app, "savings")
+    open_tool(app, "budget")
+    assert not app.exception and app.session_state.page == "budget" and app.metric[0].value == "Rs 187,000" and app.text_input(key="budget-salary").value == "2 lakh"
+    button(app, "New chat").click().run()
+    assert not app.exception and not app.session_state.tools and not app.session_state.page and app.button(key="tool-year")
 
 
 def test_two_offers(app):
@@ -320,6 +341,36 @@ def test_savings(app):
     assert not app.exception and [m.value for m in app.metric] == ["Rs 156,000", "Rs 140,400", "Rs 15,600"]
 
 
+@pytest.mark.parametrize("language", TEXT)
+def test_every_legal_way_to_lower_the_tax_has_a_field_and_its_law(app, language):
+    app.segmented_control[0].set_value(language).run()
+    open_tool(app, "savings")
+    words = TOOLS_TEXT[language]["lower"]
+    said = texts(app)
+    assert all(words["rows"][name] in str([e.label for e in app.expander]) for name in words["rows"]) and "fbr.gov.pk" in said and words["law_intro"][1] in said
+    for name, value in {"yearly_salary": "36 lakh", "basic": "18 lakh", "medical": "3 lakh", "house_loan": "2 lakh", "rent": "6 lakh", "rent_costs": "20,000", "tax": "1 lakh"}.items():
+        app.text_input(key=f"saving-{name}").set_value(value)
+    app.button(key="savings-go").click().run()
+    assert not app.exception and app.metric[2].value != "Rs 0" and app.info
+    app.text_input(key="saving-basic").set_value("")
+    app.button(key="savings-go").click().run()
+    assert words["need_basic"] in [w.value for w in app.warning]
+
+
+@pytest.mark.parametrize("language", TEXT)
+def test_a_slip_says_what_each_line_is(app, language):
+    app.segmented_control[0].set_value(language).run()
+    open_tool(app, "pay")
+    words = TOOLS_TEXT[language]["pay"]
+    app.file_uploader(key="pay-slip-files").upload("slip.docx", (Path(__file__).parents[1] / "evaluation" / "files" / "word_1_slip.docx").read_bytes())
+    app.text_input(key="pay-slip-text").set_value("Special thing 9,000")
+    button(app, words["slip_go"]).click().run()
+    said, lines = texts(app), [e.label for e in app.expander]
+    assert not app.exception and words["slip_medical"].format(free=10_000, taxed=0) in said and words["taken"]["own_fund"][1] in said
+    assert any("Utilities" in label and words["kinds"]["taxed"] in label for label in lines) and any("Provident fund" in label and words["slip_taken"] in label for label in lines)
+    assert "Special thing" in app.warning[0].value and not app.calls
+
+
 def test_a_whole_year_and_the_return(app):
     open_tool(app, "year")
     app.text_input[0].set_value("2 lakh"), app.text_input[1].set_value("14,000")
@@ -339,12 +390,14 @@ def test_one_chat_holds_every_feature_and_the_questions(app):
     """No new chat is needed: a feature stays where it was opened, with its result, and questions go on below it."""
     question_box(app).set_value("First").run()
     open_tool(app, "budget")
+    button(app, "Show in chat").click().run()
     app.text_input(key="budget-salary").set_value("2 lakh")
     button(app, "Calculate").click().run()
     question_box(app).set_value("Second").run()
     assert not app.exception and [c[0] for c in app.calls] == ["First", "Second"] and [m["content"] for m in app.calls[1][1]] == ["First", ANSWER["answer"]]
     assert app.metric[0].value == "Rs 187,000" and app.text_input(key="budget-salary").value == "2 lakh"
     open_tool(app, "savings")
+    button(app, "Show in chat").click().run()
     assert app.session_state.tools == {"budget": 2, "savings": 4} and len(app.metric) == 3
     button(app, "New chat").click().run()
     assert not app.exception and not app.session_state.tools and not app.session_state.messages and not app.metric
@@ -355,6 +408,7 @@ def test_all_features_can_be_open_together(app, language):
     app.segmented_control[0].set_value(language).run()
     for name in tools.SCREENS:
         open_tool(app, name)
+        button(app, TOOLS_TEXT[language]["show_in_chat"]).click().run()
     question_box(app).set_value("Hello").run()
     assert not app.exception and len(app.header) == len(tools.SCREENS)
 
@@ -408,6 +462,35 @@ def test_papers_in_the_chat_open_the_return_with_an_answer(app, monkeypatch):
     assert "156,000" in app.session_state.messages[-1]["content"] and app.session_state.papers[1]["salary"] == 2_400_000
     question_box(app).set_value("mai tax kaise bacha sakta hoon?").run()
     assert not app.exception and not app.calls and "31,200" in app.session_state.messages[-1]["content"]                # 20% of 24 lakh in a pension fund
+
+
+@pytest.mark.parametrize("speaks", ["english", "roman_urdu", "urdu"])
+def test_every_part_of_the_return_can_be_filled_by_itself(app, speaks):
+    app.session_state["language"] = speaks
+    open_tool(app, "return")
+    t, value = TOOLS_TEXT[speaks], lambda name: app.text_input(key=f"return-{name}").value
+    for part in ("income", "lowers", "spent"):
+        app.text_input(key=f"fill-text-return-{part}").set_value(t["fill_examples"][f"return-{part}"])
+        next(b for b in app.button if b.form_id == f"fill-return-{part}").click().run()
+        assert not app.exception
+    assert [value(name) for name in ("salary", "tax", "rent", "zakat", "tuition", "food", "transport", "bills")] == ["3,000,000", "276,000", "600,000", "50,000", "300,000", "500,000", "180,000", "120,000"]
+    assert app.number_input(key="return-children").value == 2
+
+
+def test_the_return_asks_about_a_rent_that_could_be_either(app):
+    open_tool(app, "return")
+    def go(text):
+        app.text_input(key="fill-text-return").set_value(text)
+        next(b for b in app.button if b.form_id == "fill-return").click().run()
+    asked = lambda: [r for r in app.radio if r.label.startswith("Rent of Rs")]
+    go("Salary 30 lakh, rent 6 lakh")
+    asked()[0].set_value("yearly").run()
+    assert not app.exception and app.text_input(key="return-rent").value == "600,000" and not asked()
+    go("Salary 30 lakh, rent 6 lakh")
+    asked()[0].set_value("paid").run()
+    assert app.text_input(key="return-home").value == "600,000" and not asked()
+    go("Salary 30 lakh, rent paid 5 lakh")
+    assert app.text_input(key="return-home").value == "500,000" and not asked()
 
 
 def test_the_return_takes_rent_business_and_household_expenses(app):
@@ -515,6 +598,34 @@ def test_every_result_links_to_fbr(app, language):
     assert sum(CARD[language]["check_fbr"] in m.value for m in app.markdown) == 1           # a question back is not a result
 
 
+FOUND = [{"id": "sro-1", "number": "S.R.O. 2340(I)/2026", "title": "Draft Income Tax Return for Tax Year 2027", "date": "2026-12-02", "url": "https://download1.fbr.gov.pk/a(I).pdf", "state": "draft"},
+         {"id": "circular-2", "number": "Circular No. 04 of 2026-27", "title": "Extension", "date": "2026-10-15", "url": "https://download1.fbr.gov.pk/b.pdf", "state": "update",
+          "tax_year": 2026, "deadline": "2026-10-31", "checks": {"number": True, "agree": True}},
+         {"id": "circular-3", "number": "Circular No. 03/2026-27", "title": "Extension", "date": "2026-09-30", "url": "https://download1.fbr.gov.pk/c.pdf", "state": "update",
+          "tax_year": 2026, "deadline": "2026-10-15", "checks": {"number": True, "agree": True}},
+         {"id": "circular-4", "number": "Circular No. 01/2026-27", "title": "Extension", "date": "2026-09-29", "url": "https://download1.fbr.gov.pk/d.pdf", "state": "unsure",
+          "tax_year": 2026, "deadline": None, "checks": {"number": True, "agree": False}}]
+
+
+@pytest.mark.parametrize("language", TEXT)
+def test_what_fbr_announced_is_shown_and_used(app, language):
+    updates.FOLDER.mkdir()
+    (updates.FOLDER / "news.json").write_text(json.dumps({"checked": "2026-12-31T10:00", "notices": [{**n, "found": date.today().isoformat()} for n in FOUND]}))
+    app.segmented_control[0].set_value(language).run()
+    words = TOOLS_TEXT[language]["news"]
+    button(app, words["banner_go"]).click().run()
+    said = texts(app)
+    assert not app.exception and app.session_state["page"] == "news" and all(words["states"][s] in said for s in ("draft", "update", "replaced", "unsure"))
+    assert "31" in said and words["checks"]["agree"] in said and "check_circle" in said and "cancel" in said
+    button(app, TOOLS_TEXT[language]["back_to_chat"]).click().run()
+    button(app, words["banner_close"]).click().run()
+    assert not [b for b in app.button if b.label == words["banner_go"]]
+    app.chat_input[0].set_value("When must I file my return?").run()
+    assert not app.exception and "31" in app.info[0].value and "b.pdf" in app.info[0].value
+    app.chat_input[0].set_value("What is a surcharge?").run()
+    assert len([i for i in app.info if "b.pdf" in i.value]) == 1                      # only beside the question about the date
+
+
 @pytest.mark.parametrize("language", TEXT)
 def test_the_start_page_says_how_current_the_law_is(app, language):
     app.segmented_control[0].set_value(language).run()
@@ -539,6 +650,18 @@ def test_the_letter_to_the_employer(app):
     assert not app.exception and "Rs 45,000 was deducted" in app.code[0].value
 
 
+@pytest.mark.parametrize("part,said,field,value,other", [("spent", "Petrol 15,000 a month", "transport", "15,000", "tuition"), ("lowers", "School fees 25,000 a month", "tuition", "25,000", "transport")])
+def test_each_part_of_the_budget_takes_a_file_a_voice_note_and_a_sentence(app, part, said, field, value, other):
+    open_tool(app, "budget")
+    app.text_input(key="budget-salary").set_value("2 lakh")
+    app.text_input(key=f"fill-text-budget-{part}").set_value(said)
+    next(b for b in app.button if f"fill-budget-{part}" in str(b.key) or b.form_id == f"fill-budget-{part}").click().run()
+    assert not app.exception and app.text_input(key=f"budget-{field}").value == value and not app.text_input(key=f"budget-{other}").value
+    assert app.text_input(key="budget-salary").value == "2 lakh"                             # what was typed before is kept
+    button(app, "Calculate").click().run()
+    assert not app.exception and app.metric
+
+
 def test_a_sentence_fills_the_budget(app):
     open_tool(app, "budget")
     app.text_input(key="fill-text-budget").set_value("Salary 2 lakh, rent 60,000 and 7,500 for Ali")
@@ -557,6 +680,38 @@ def test_a_sentence_fills_two_salaries(app):
     assert not app.exception and [app.text_input(key=f"offer-{k}").value for k in ("salary-0", "salary-1", "bonus-1")] == ["150,000", "200,000", "300,000"]
 
 
+def test_one_sentence_fills_the_trap_finder(app):
+    open_tool(app, "traps")
+    go = lambda text: (app.text_input(key="fill-text-traps").set_value(text), button(app, TOOLS_TEXT["english"]["fill_go"]).click().run())
+    go(TOOLS_TEXT["english"]["fill_examples"]["traps"] + ", bonus 3 lakh a year, Zakat 5,000 a month")
+    assert not app.exception and [app.text_input(key=f"trap-{k}").value for k in ("salary", "other", "bonus", "zakat")] == ["250,000", "1,050,000", "300,000", "60,000"]
+    go("Salary 200000, rent 60000, gorceries 25000, school fee 15000, gas 7500")                # rent paid or received? The user says
+    asked = [s for s in app.selectbox if s.label.startswith("What is Rs")]
+    assert [s.label for s in asked] == ["What is Rs 25,000? (gorceries 25000)"] and "gas 7500" in app.info[0].value and app.text_input(key="trap-tuition").value == "15,000"
+    asked[0].set_value("skip").run()
+    rent = lambda: next((r for r in app.radio if r.label == "Rent of Rs 60,000: do you earn it or pay it?"), None)
+    rent().set_value("monthly").run()
+    assert not app.exception and app.text_input(key="trap-other").value == "720,000" and not rent()
+    go("Salary 200000, rent 60000")
+    rent().set_value("paid").run()
+    assert not app.exception and not rent() and "rent 60000" in app.info[0].value
+    go("Salary 200000, rent 900,000 salana")
+    asked = next(r for r in app.radio if r.label.startswith("Rent of Rs 900,000"))
+    assert len(asked.options) == 2                                                             # the year is said, so it is not asked again
+    asked.set_value("yearly").run()
+    assert app.text_input(key="trap-other").value == "900,000"
+
+
+@pytest.mark.parametrize("facts", [(2027, 3_000_000, 1_050_000), (2027, 2_400_000), (2026, 3_000_000, 500_000, 100_000), (2026, 12_000_000), (2027, 500_000), (2027, 1_480_000, 0, 0, 200_000, 2)])
+def test_the_steps_of_a_trap_report_add_up(facts):
+    from src import trap_chat, traps
+    r = traps.report(traps.Facts(*facts))
+    low, fixed, rate = traps.slab(facts[0], r.tax.taxable, r.tax.salary_table)
+    assert fixed + round((r.tax.taxable - low) * rate / 100) + r.tax.surcharge == r.tax.total
+    for points in trap_chat.steps(r):
+        assert len(points) >= 4 and f"{r.in_hand:,}" in " ".join(points) and "{" not in " ".join(points)
+
+
 def test_the_trap_finder_and_its_chat(app):
     open_tool(app, "traps")
     app.chat_input(key="trap-question").set_value("Am I in a trap?").run()
@@ -566,6 +721,9 @@ def test_the_trap_finder_and_its_chat(app):
     button(app, "Find the traps").click().run()
     assert not app.exception and [m.value for m in app.metric][:2] == ["Rs 990,000", "Rs 3,060,000"]
     assert "You are in a trap" in app.error[0].value
+    said = texts(app)                                                             # worked out step by step, in two languages
+    assert all(x in said for x in ("Your salary is 74.07% of that", "salary 74.07% hai", "Rs 650,000 on the first Rs 3,200,000, and 40% on the other Rs 850,000", "Rs 516,000 hota", "Rs 423,999 zyada"))
+    assert "one-fifth off for repairs, Rs 210,000" in said and "paanchwan hissa" in said and "Section 60, page 137" in said and "Section 15A, page 77" in said and "Section 63, page 142" in said and "#page=137" in said
     app.chat_input(key="trap-question").set_value("rent 3 lakh kam ho jaye to").run()
     assert not app.exception and "750,000" in str([m.value for m in app.markdown])
     app.text_input(key="trap-other").set_value("0")

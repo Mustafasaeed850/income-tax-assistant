@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from src import commands, filing, local_mode, pay_items, plain_words, retrieval, saving, sections
+from src import commands, filing, local_mode, pay_items, plain_words, retrieval, saving, sections, tax_return, traps
 from src.tools_text import TOOLS_TEXT
 
 ITEMS = [i for items in pay_items.ITEMS.values() for i in items]
@@ -82,3 +82,27 @@ def test_commands(text, name):
 
 def test_a_question_never_opens_a_feature():
     assert [q for q in QUESTIONS if commands.wanted(q)] == [] and len(QUESTIONS) > 400
+
+
+def test_what_each_legal_way_saves():
+    s = saving.lowered(2027, {"salary": 2_400_000, "pension": 240_000})
+    assert (s.before, s.after, s.saved["pension"], sum(s.saved.values())) == (156_000, 140_400, 15_600, 15_600)
+    s = saving.lowered(2027, {"salary": 2_400_000, "house_loan": 240_000})                          # section 63A: (A / B) x C, as for the pension fund
+    assert s.saved["house_loan"] == 15_600 and s.most["house_loan"] == 720_000
+    assert saving.lowered(2027, {"salary": 2_400_000, "house_loan": 2_000_000}).after == saving.lowered(2027, {"salary": 2_400_000, "house_loan": 720_000}).after
+    s = saving.lowered(2027, {"salary": 2_400_000, "basic": 1_200_000, "medical": 500_000})         # 10% of the basic salary at most
+    assert s.after == traps.tax(traps.Facts(2027, 2_280_000)).total and s.most["medical"] == 120_000
+    assert saving.lowered(2027, {"salary": 2_400_000, "medical": 100_000}).saved["medical"] == 0    # the basic salary is not known
+
+
+def test_the_ways_add_up_and_agree_with_the_return():
+    a = {"salary": 3_000_000, "rent": 600_000, "rent_costs": 20_000, "business": 200_000, "business_costs": 50_000, "zakat": 50_000, "donations": 60_000, "pension": 100_000, "tax": 300_000, "other_tax": 10_000}
+    s = saving.lowered(2027, a)
+    assert s.before - s.after == sum(s.saved.values()) and all(n >= 0 for n in s.saved.values())
+    assert s.balance == tax_return.figures(2027, a).figures["balance"] == s.after - 310_000
+
+
+@pytest.mark.parametrize("name", [*saving.LOWERS, "withheld", "no_help"])
+def test_every_way_has_its_law_and_simple_words(name):
+    passage = saving.law(name)
+    assert passage and passage["key_line"] in passage["text"] and passage["url"].startswith("https://") and plain_words.points(passage)

@@ -29,6 +29,7 @@ class Facts:
     children: int = 0
     pension: int = 0
     donations: int = 0
+    house_loan: int = 0       # interest on the loan for one's own small house or flat, section 63A
 
 
 @dataclass(frozen=True)
@@ -40,17 +41,21 @@ class Tax:
     allowance: int            # for school fees
 
 
+def slab(year, taxable, salary_table):
+    """(where the slab starts, the tax up to there, the rate on the rest in %)"""
+    return [s for s in (SLABS if salary_table else OTHER_SLABS)[year] if taxable > s[0] or s[0] == 0][-1]
+
+
 def tax(f):
     income = max(0, f.salary + f.other - f.zakat)
     allowance = min(f.tuition * 5 // 100, income * 25 // 100, 60_000 * f.children) if income < planner.TUITION_INCOME_LIMIT else 0
     taxable = income - allowance
     salary_table = f.salary * 100 > SALARY_SHARE * taxable or not f.other
-    slabs = (SLABS if salary_table else OTHER_SLABS)[f.tax_year]
-    low, fixed, rate = [s for s in slabs if taxable > s[0] or s[0] == 0][-1]
+    low, fixed, rate = slab(f.tax_year, taxable, salary_table)
     due = fixed + _percent(taxable - low, rate)
     surcharge = _percent(due, SURCHARGE_PERCENT[f.tax_year]) if taxable > SURCHARGE_THRESHOLD else 0
     credits = sum(round(due * min(paid, taxable * limit // 100) / taxable) for paid, limit in
-                  ((f.donations, planner.DONATION_LIMIT), (f.pension, planner.PENSION_LIMIT))) if taxable else 0
+                  ((f.donations, planner.DONATION_LIMIT), (f.pension, planner.PENSION_LIMIT), (f.house_loan, planner.HOUSE_LOAN_LIMIT))) if taxable else 0
     return Tax(due + surcharge - credits, taxable, salary_table, surcharge, allowance)
 
 
@@ -182,7 +187,11 @@ LAW = {"share": ("First Schedule – Part I, Division I", "exceeds seventy-five 
        "surcharge": ("Section 4AB.", "where the taxable income exceeds rupees ten million"),
        "tuition": ("Section 60D.", "provided that the taxable income of the individual is less than one [and a half]million rupees"),
        "zakat": ("Section 60.", "A person shall be entitled to a deductible allowance for the amount of any Zakat paid"),
-       "later": ("Section 12.", "Any salary received by an employee in a tax year")}
+       "later": ("Section 12.", "Any salary received by an employee in a tax year"),
+       "repairs": ("Section 15A.", "an allowance equal to one-fifth of the rent chargeable to tax"),
+       "pension": ("Section 63.", "shall be entitled to a tax credit for a tax year in respect of any contribution or premium paid"),
+       "donations": ("Section 61.", "A person shall be entitled to a tax credit in respect of any sum paid")}
+LAW["raise"] = LAW["share"]                    # a higher salary helps through the 75% rule
 
 
 def law(rule):

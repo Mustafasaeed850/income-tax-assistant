@@ -32,7 +32,7 @@ def offer(monthly, bonus, tax_year):
 
 # ---------- Tax credits and allowances ----------
 
-DONATION_LIMIT, PENSION_LIMIT = 30, 20          # % of taxable income, sections 61(2) and 63(2)
+DONATION_LIMIT, PENSION_LIMIT, HOUSE_LOAN_LIMIT = 30, 20, 30          # % of taxable income, sections 61(2), 63(2) and 63A(2)
 TUITION_INCOME_LIMIT = 1_500_000                # section 60D(1)
 
 
@@ -103,6 +103,7 @@ def limits_are_current():
     def text(section):
         return re.sub(r"[\[\]\s]+", " ", " ".join(c["text"] for c in retrieval.load_chunks() if c["doc_id"] == "ordinance" and c["section"].startswith(section)))
     return ("thirty per cent of the taxable income" in text("Section 61.") and "twenty per cent of the eligible person" in text("Section 63.")
+            and "thirty per cent of the person" in text("Section 63A.")
             and all(x in text("Section 60D.") for x in ("less than one and a half million", "five per cent", "twenty-five per cent", "sixty thousand")))
 
 

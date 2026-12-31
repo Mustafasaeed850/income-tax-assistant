@@ -94,21 +94,22 @@ Ask "Explain section 149", "Section 149 samjhao" or "سیکشن 149 سمجھائ
 
 All sums are done by code, without an LLM.
 
-**One chat for everything.** A tool opens inside the chat, below the last message, and several can be open together. "More features" above the question box lists them, or type what you want: "budget banao, salary 2 lakh, rent 60,000". Questions go on below, and only "New chat" clears the page.
+**One chat for everything.** A tool chosen from the start page or from "More features" opens on its own page, and "Back to chat" returns to the chat with every figure kept. "Show in chat" puts it below the last message instead, where several can be open together. Typing what you want opens it in the chat too: "budget banao, salary 2 lakh, rent 60,000". Questions go on below, and only "New chat" clears the page.
 
 - **Tax trap finder.** Finds places in the law where one more rupee of income costs far more than a rupee, tells you whether you are in one, and shows legal ways out. See [below](#the-tax-trap-finder).
-- **Fill in a form without typing.** The forms for a budget, tax savings, two salaries, the letter and the return take photos or files, a recording, or one sentence such as "Salary 2 lakh, rent 60,000, petrol 15 hazar". Photos are read on this computer. A bill or receipt counts with its total. If it is not clear what an amount is for, the app asks, and you check every figure before it calculates. It read four made-up papers (such as `evaluation/sample_bill.png`) correctly, both clear and blurred. Handwriting, Urdu print and real bills have not been tested. A recording needs an API key.
+- **Fill in a form without typing.** The forms for a budget, tax savings, two salaries, the letter and the return take photos or files, a recording, or one sentence such as "Salary 2 lakh, rent 60,000, petrol 15 hazar". Photos are read on this computer. A bill or receipt counts with its total. If it is not clear what an amount is for, the app asks, and you check every figure before it calculates. Rent can be earned or paid, so it asks which. Each part of the tax return has this option of its own. It read four made-up papers (such as `evaluation/sample_bill.png`) correctly, both clear and blurred. Handwriting, Urdu print and real bills have not been tested. A recording needs an API key.
 - **Letter to my employer.** When a slip shows a wrong deduction, it drafts a letter to HR with the figures and section 149.
 - **What if the slabs change?** Change the rates, and see the tax for your salary and for every salary up to Rs 10 lakh a month. This is a what-if and does not change the calculator.
 - **Check a whole year.** Each month's deduction against section 149: the tax on the year's estimated income, less what was already deducted, spread over the months left. Slips fill in their own month. It passes its figures on to the return.
 - **Prepare my tax return.** Every slip has its place: salary, rent received, business income and its expenses, other tax paid, Zakat, donations, school fees, pension payments, and household expenses such as petrol, restaurants and bills. Household expenses do not lower the tax on a salary (section 12(4)), but the wealth statement asks for them (section 116).
 - **How can I lower my tax?** Add all your papers to the chat at once and ask. The app reads them on this computer, fills in the return and lists the legal ways with the saving in rupees, each with its section, and also what does not help. A certificate for the whole year counts before a monthly slip, and the papers decide the tax year. A bank CSV can only be read on its own.
 - **File my return, step by step.** Ten steps from collecting the papers to the Active Taxpayers List, from FBR's own guide and the Ordinance, with your own figures at the steps that need them. You log in to Iris and submit yourself; the app is not connected to Iris.
-- **Allowances and benefits.** 43 parts of a pay package, such as medical allowance, provident fund, gratuity, house rent and a company car: taxed, partly taxed or tax-free, with the words of the law. Questions about them in the chat get the same answer.
+- **Allowances and benefits.** 43 parts of a pay package, such as medical allowance, provident fund, gratuity, house rent and a company car: taxed, partly taxed or tax-free, with the words of the law. Questions about them in the chat get the same answer. A photo, PDF or Word file of a salary slip, a voice recording or one sentence works too: every line is named as an allowance or a deduction, with its law, and a line the app does not recognise is said to be unknown.
 - **Plan my budget.** Tax, expenses and a savings goal together. School fees, Zakat, donations and pension payments also change the tax, and so the take-home pay. If the salary does not cover the budget, it works out the salary before tax that would.
-- **Lower my tax.** What Zakat (section 60), school fees (60D), donations (61) and an approved pension fund (63) save, with their limits and what paying up to the limit would still save. It shows the tax only and gives no investment advice.
+- **Lower my tax.** What Zakat (section 60), school fees (60D), donations (61) and an approved pension fund (63) save, with their limits and what paying up to the limit would still save. Also the interest on a home loan (63A), a medical allowance (Second Schedule, clause 139), the costs of rent (15A) and business income (20), and tax already deducted (168). Under the form is the law behind each one, explained in two languages. It shows the tax only and gives no investment advice.
 - **Compare two salaries.** Take-home pay of two offers, or before and after a raise.
 - **Check a payroll.** A table of employees in a PDF, Word, text or CSV file, in photos of its pages, or pasted from Excel: who had too much or too little deducted, and whether an old year's rates or no deduction explains it. A row that does not fit the columns is listed, not guessed. In photos a lone "-" for no tax is often missed, so that row is listed too.
+- **New from FBR.** Circulars and SROs that concern salaried people: a picture of each, what it means, and what was checked. If FBR extends the date to file, the app uses the new date. See [below](#how-the-law-stays-current).
 - **Reply to an FBR notice.** Reads a file of a notice, or a photo of each page, on this computer: its section, the last day to reply, the tax year and the amount. It explains nine kinds of notice (sections 111, 114, 116, 120, 122, 137, 138, 176 and 177) with the words of the law, and drafts a reply with [brackets] for what only you know. Tested on made-up notices, such as `evaluation/sample_notice.png`, not on real ones.
 - **Find a rule in your own words.** Type a question in Urdu, Roman Urdu or English and get the passages of the law that match its meaning, on this computer.
 - **What the app has learned.** Every correction you gave, whether it is in use, and a button to forget it.
@@ -125,7 +126,7 @@ The rules are code: both rate tables, the 75% rule that chooses between them, th
 | **The surcharge** (section 4AB). 9% of the whole tax once taxable income passes Rs 1 crore. Ended for salaried people in tax year 2027. | Tax year 2026, salary growing past Rs 1 crore | Rs 241,289 |
 | **School fees** (section 60D). The allowance ends at a taxable income of Rs 15 lakh. | Tax year 2027, fees of Rs 6 lakh, 2 children | Rs 3,299 |
 
-For each person it shows how much room is left before the next trap, a chart of the drop, the words of the law, and the smallest change that gets them out: more Zakat, a higher salary, or part of a bonus paid after 30 June. It also shows the lowest tax the pension and donation credits allow.
+For each person it shows how much room is left before the next trap, a chart of the drop, the words of the law, and the smallest change that gets them out: more Zakat, a higher salary, or part of a bonus paid after 30 June. It also shows the lowest tax the pension and donation credits allow. Under the result it explains the calculation step by step in simple words, and every legal way out links to its page in FBR's Ordinance.
 
 **Its chat** answers questions such as "agar rent 2 lakh aur barhe?". A model trained for it reads the question on this computer: what is asked, the language, and what each amount is. The calculator then works out the figures, so the model never makes up a number. The training questions are in `data/training/trap_questions.txt`; on 64 test questions written before them:
 
@@ -230,6 +231,10 @@ Once a day, while the app is open, it looks at [FBR's Ordinance page](https://ww
 
 If a check fails, the app keeps the old law and shows a warning with a link to the new one. Each update is a folder in `data/updates`; delete the folder to undo it.
 
+**FBR's notices.** Once a day, with or without an API key, the app also reads FBR's own lists of circulars and SROs. It keeps those whose title concerns salaried people and that came out since 1 July, takes a picture of the first page, and reads that picture on this computer.
+
+Only one thing is updated from a notice: the last date to file a return. All six checks must pass: the number is the one in FBR's list, the notice names section 214A, the tax year is the same in both, it is for people who file by 30 September, the new date is the latest one in the notice, and it is within six months. A draft, or a notice that fails a check, changes nothing: the app shows it and says why. Tax rates come only from the Ordinance. The five extension circulars of 2024 to 2026 that were tried were all read correctly.
+
 Still done by hand: the circulars, the penalty table of section 182, the FBR web pages and the withholding rate card. The 2027 rate card is left out of the search once a later tax year is added.
 
 ## Your data
@@ -255,11 +260,12 @@ Still done by hand: the circulars, the penalty table of section 182, the FBR web
 - `src/local_mode.py`: the topic model and answers without an online model. `data/training`: its questions and glossary, and the pay in the job ads.
 - `src/memory.py`: the corrections in MongoDB. `src/learning.py`: how the models learn from them.
 - `src/search_model.py`: search by meaning, with the fine-tuned model in `data/search_model`. `training/`: how it was fine-tuned.
-- `datasets/`: what each model was trained on, as tables, with a short guide. `presentation/`: the slides and a 44-second video of the features.
+- `datasets/`: what each model was trained on, as tables, with a short guide. `presentation/`: the slides, a 44-second introduction (the problem, the app and how it differs) and a 44-second video of the features.
 - `src/sections.py`: the explanations of sections. `src/fill.py`: reads a sentence, bill or list into a form.
 - `src/voice.py`, `online/`: spoken questions, and the online version.
 - `src/ui_text.py`: every word of the interface in English, Urdu and Roman Urdu. `src/style.py`: colours and layout.
 - `src/tax_calculator.py`: salary tax for tax years 2026 and 2027, with a slab-by-slab breakdown. No LLM.
+- `src/news.py`: FBR's circulars and SROs. `src/pay_law.py`: what the law's words under each allowance mean. `src/slip_items.py`: the lines of a salary slip.
 - `src/updates.py`: finds, checks and adds a newer Ordinance.
 - `src/build_knowledge_base.py`: turns the FBR documents in `data/raw` into cited chunks in `data/processed/chunks.jsonl`.
 - `src/agent.py`: the LangGraph agent. `src/baselines.py`: the two systems it is compared with (LLM alone, plain RAG).
@@ -313,7 +319,7 @@ Run it again with `.venv\Scripts\python -m evaluation.run_evaluation`, or add `a
 
 ## Limits
 
-The 10 test files are clean, made-up samples in English. Automatic tests also cover sideways photos, scans with a printed footer, forwarded emails and several bank layouts. Real slips vary more, so check the values shown. In the chat, one file is used at a time.
+The 10 test files are clean, made-up samples in English. Automatic tests also cover sideways photos, scans with a printed footer, forwarded emails and several bank layouts. Real slips vary more, so check the values shown. In the chat, one file is checked as a salary slip; several files together are read for ways to lower the tax.
 
 The calculator uses the salary table, which applies when salary is more than 75% of taxable income. It treats the amount entered as taxable income and does not apply tax credits; the budget, tax savings and return tools do. This is general information, not professional tax advice.
 

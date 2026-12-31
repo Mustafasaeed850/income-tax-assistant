@@ -4,7 +4,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from src import local_mode, memory, slip_model, updates
+from src import local_mode, memory, news, slip_model, updates
 
 
 class FakeCollection:
@@ -32,6 +32,7 @@ class FakeCollection:
 def no_updates(monkeypatch, tmp_path):
     monkeypatch.setattr(updates, "FOLDER", tmp_path / "updates")
     monkeypatch.setattr(updates, "check_daily", lambda: None)
+    monkeypatch.setattr(news, "check_daily", lambda: None)
 
 
 @pytest.fixture(autouse=True)

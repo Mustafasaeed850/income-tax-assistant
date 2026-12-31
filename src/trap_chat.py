@@ -3,7 +3,7 @@ src/traps.py works out every figure, and the sentences are written in src/tools_
 import re
 from dataclasses import replace
 
-from src import local_mode, messages, sections, trap_model, traps
+from src import local_mode, messages, pay_items, sections, trap_model, traps
 from src.tools_text import TOOLS_TEXT
 
 MONTHLY_BELOW = 1_500_000         # a salary below this, without "a month" or "a year", is a month's salary
@@ -30,8 +30,46 @@ def ways(t, r):
     return [t["trap"]["ways"][w.how].format(amount=w.amount, gain=w.gain) for w in r.ways]
 
 
+def legal_ways(r):
+    """Every legal way to pay less, those out of a trap first: [(name, {language: sentence}, the passage of the law it rests on)]."""
+    f, due, found = r.facts, r.tax.total, [(w.how, {"amount": w.amount, "gain": w.gain}) for w in r.ways]
+    less = replace(f, other=f.other - f.other // 5)
+    if f.other and (saved := due - traps.tax(less).total) > 0:
+        found.append(("repairs", {"now": f.other, "off": f.other // 5, "left": less.other, "saved": saved}))
+    for name, limit in (("pension", r.pension_limit), ("donations", r.donation_limit)):
+        if (saved := due - traps.tax(replace(f, **{name: limit})).total) > 0:
+            found.append((name, {"amount": limit, "saved": saved}))
+    return [(name, {language: TOOLS_TEXT[language]["trap"]["ways"][name].format(**figures) for language in pay_items.LANGUAGES}, traps.law(name)) for name, figures in found]
+
+
 def lowest(t, r):
     return t["trap"]["lowest"].format(now=r.tax.total, pension=r.pension_limit, first=r.lowest[0], donations=r.donation_limit, both=r.lowest[1])
+
+
+def steps(r):
+    """How the figures of a report come about, as (english, roman urdu, urdu) points for simple_words in src/tools.py."""
+    f, x = r.facts, r.tax
+    low, fixed, rate = traps.slab(f.tax_year, x.taxable, x.salary_table)
+    said = []
+    for language in pay_items.LANGUAGES:
+        words, names = TOOLS_TEXT[language]["trap"]["steps"], TOOLS_TEXT[language]["trap"]["what"]
+        points = [words["income" if f.other else "salary"].format(salary=f.salary, other=f.other, total=f.salary + f.other)]
+        if x.taxable < f.salary + f.other:
+            points.append(words["off"].format(off=f.salary + f.other - x.taxable, taxable=x.taxable))
+        if f.other and x.taxable:
+            points.append(words["low" if x.salary_table else "high"].format(share=f"{int(f.salary * 10_000 / x.taxable) / 100:g}"))
+        points.append(words["rates"].format(low=low, fixed=fixed, rate=rate, rest=x.taxable - low, due=x.total - x.surcharge) if x.total else words["none"])
+        if x.surcharge:
+            points.append(words["surcharge"].format(surcharge=x.surcharge, total=x.total))
+        points.append(words["hand"].format(income=f.salary + f.other - f.zakat, tax=x.total, hand=r.in_hand))
+        if trap := next(iter(r.inside or sorted(r.ahead, key=lambda a: a.last - getattr(f, a.what))), None):
+            before, after = (replace(f, **{trap.what: trap.last + n}) for n in (0, 1))
+            points.append(words["inside" if r.inside else "ahead"].format(what=names[trap.what], last=trap.last, next=trap.last + 1, before=traps.tax(before).total, after=traps.tax(after).total,
+                                                                          hand=traps.in_hand(before), more=traps.in_hand(before) - r.in_hand, loss=trap.loss))
+        if r.ways:
+            points.append(words["way"] + " " + ways(TOOLS_TEXT[language], r)[0])
+        said.append(points)
+    return tuple(said)
 
 
 # ---------- The chat ----------

@@ -14,9 +14,43 @@ LAW = {"refund": ("Section 170.", None), "pension": ("Section 63.", "shall be en
        "zakat": ("Section 60.", traps.LAW["zakat"][1]), "tuition": ("Section 60D.", traps.LAW["tuition"][1]),
        "rent": ("Section 15A.", "an allowance equal to one-fifth of the rent chargeable to tax"),
        "business": ("Section 20.", "for any expenditure incurred by the person in the year wholly and exclusively for the purposes of business"),
+       "house_loan": ("Section 63A.", "An individual shall be entitled to a tax credit for a tax year in respect of any profit on debt"),
        "withheld": ("Section 168.", "shall be treated as tax paid by the person from whom the tax was collected or deducted"),
        "filer": ("Section 182A.", "not be included in the active taxpayers' list for the year for which return was not filed within the due date"),
        "no_help": ("Section 12.", "No deduction shall be allowed for any expenditure incurred by an employee")}
+
+
+LOWERS = ("medical", "rent", "business", "zakat", "tuition", "donations", "pension", "house_loan")      # in this order: first the income, then the credits
+MEDICAL_LIMIT = 10            # % of the basic salary, Second Schedule, clause (139)
+
+
+@dataclass
+class Lowered:
+    before: int               # tax if none of LOWERS counted
+    after: int
+    saved: dict               # {a name in LOWERS: rupees}; together they are before - after
+    most: dict                # {name: the most that counts}
+    more: dict                # {name: what paying up to that limit would still save}
+    balance: int              # after the tax already paid; negative is a refund
+
+
+def lowered(tax_year, a, children=0):
+    """What each thing saves. a: as in tax_return.figures, with medical (allowance, part of the salary), basic (salary) and house_loan (interest)."""
+    get = lambda name: a.get(name, 0)
+    end = tax_return.facts(tax_year, a, children)
+    medical = min(get("medical"), get("basic") * MEDICAL_LIMIT // 100, end.salary)
+    rent = tax_return.facts(tax_year, {**a, "business": 0}).other                  # after its costs
+    f = traps.Facts(tax_year, end.salary, get("rent") + get("business"), children=children)
+    before, saved = traps.tax(f).total, {}
+    due = before
+    for name, change in {"medical": {"salary": end.salary - medical}, "rent": {"other": rent + get("business")}, "business": {"other": end.other},
+                         **{name: {name: get(name)} for name in LOWERS[3:]}}.items():
+        f = replace(f, **change)
+        saved[name], due = due - traps.tax(f).total, traps.tax(f).total
+    taxable = traps.tax(f).taxable
+    most = {name: taxable * limit // 100 for name, limit in (("donations", planner.DONATION_LIMIT), ("pension", planner.PENSION_LIMIT), ("house_loan", planner.HOUSE_LOAN_LIMIT))}
+    more = {name: max(0, due - traps.tax(replace(f, **{name: most[name]})).total) for name in ("donations", "pension")}
+    return Lowered(before, due, saved, most | {"medical": get("basic") * MEDICAL_LIMIT // 100}, more, due - get("tax") - get("other_tax"))
 
 
 @dataclass(frozen=True)
@@ -51,6 +85,7 @@ def ways(tax_year, a, children=0):
             found.append(Way(name, {**step, "saved": saved}))
     if f.tuition or f.salary + f.other < planner.TUITION_INCOME_LIMIT:
         found.append(Way("tuition", {"saved": traps.tax(replace(f, tuition=0)).total - now.total, "taxable": now.taxable, "paid": f.tuition, "children": children}))
+    found.append(Way("house_loan", {}))
     found.append(Way("withheld", {}))
     found.append(Way("filer", {}))
     if spent := [name for name in tax_return.HOUSEHOLD if a.get(name)]:

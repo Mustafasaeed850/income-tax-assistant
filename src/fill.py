@@ -10,6 +10,9 @@ from src.slip_rules import find as read_slip
 from src.tax_calculator import UNITS, parse_amount
 
 WORDS = {
+    "house_loan": r"(?:home|house|housing|flat|ghar\w*|makaan)\s+(?:k[aei]\s+)?(?:loan|qarz\w*)(?:\s+(?:k[aei]\s+)?(?:interest|sood|mark-?up))?|گھر\s+کے\s+قرض\w*(?:\s+کا\s+سود)?",
+    "medical": r"medical\s+allowance|میڈیکل\s+الاؤنس",
+    "basic": r"basic(?:\s+(?:salary|pay))?|بنیادی\s+تنخواہ",
     "rent": r"rent(?:al)?\s+(?:income|received|from)|(?:rent|kiray\w*)\s+(?:ki\s+(?:income|aamdani)|mil\w*|a+y[ae]|a+t[ai]|wasool)\b|کرای\w*\s+(?:کی\s+آمدن\w*|ملا|ملتا|آیا|آتا)",
     "business_costs": r"(?:business|shop|office|karobar\w*|dukaan)\s+(?:k[aei]\s+)?(?:expens\w*|costs?|kharch\w*)|کاروبار\w*\s+(?:کا\s+|کے\s+)?خرچ\w*",
     "business": r"business|karobar\w*|freelanc\w*|consultan\w*|dukaan|کاروبار\w*|فری\s?لانس\w*|دکان",
@@ -29,6 +32,7 @@ WORDS = {
     "tax": r"tax\w*|deduct\w*|kat[ai]\w*|kaat\w*|ٹیکس|کٹ\w*",
     "salary": r"salary|salaries|income|pay\b|tankh\w*|tankhuwah|earn\w*|aamdani|تنخواہ|آمدن\w*",
 }
+ONLY_SOMETIMES = ("house_loan", "medical", "basic")        # a form without these fields has a place for their words elsewhere, such as "home"
 TENS = {"ten": 10, "twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90, "fifteen": 15, "twelve": 12,
         "das": 10, "pandrah": 15, "bees": 20, "pachees": 25, "tees": 30, "paintees": 35, "chalees": 40, "paintalees": 45, "pachaas": 50, "pachas": 50, "saath": 60, "sattar": 70, "assi": 80, "nabbay": 90,
         "دس": 10, "پندرہ": 15, "بیس": 20, "پچیس": 25, "تیس": 30, "پینتیس": 35, "چالیس": 40, "پینتالیس": 45, "پچاس": 50, "ساٹھ": 60, "ستر": 70, "اسی": 80, "نوے": 90}
@@ -41,6 +45,7 @@ _TOTALS = [r"within\s*due\s*date", r"grand\s*total", r"net\s*(?:total|payable|am
 _SLIP = re.compile(r"(?i)pay\s*slip|salary\s*(?:slip|certificate)|taxable\s*salary|certificate\s*of\s*(?:collection|deduction|tax)|gross|basic\s*(?:pay|salary)|net\s*(?:pay|salary)\b|offer(?:ed)? letter|take[\s-]?home")
 CHILDREN = re.compile(r"(?i)(\d{1,2})\s*(?:children|child|kids|bach\w*|بچ\w*)")
 LOWEST, HIGHEST = 100, 100_000_000
+_HOUSEHOLD = re.compile("(?i)(?<!\\w)(?:" + "|".join(WORDS[name] for name in ("food", "bills", "transport", "health")) + ")")
 
 
 def _words():
@@ -72,7 +77,7 @@ def _amounts(text):
     return found
 
 
-def _period(text):
+def period_of(text):
     named = [name for name, pattern in _PERIODS.items() if re.search(rf"(?i)\b(?:{pattern})", text)]
     return named[0] if len(named) == 1 else None
 
@@ -81,10 +86,25 @@ def _convert(n, said, form):
     return n if said in (None, form) else round(n / 12) if said == "yearly" else n * 12
 
 
-def read_sentence(text, fields, period="monthly"):
+def is_household(words):
+    """"gas 7,500": an everyday expense, which a form without such fields does not need."""
+    return bool(_HOUSEHOLD.search(words))
+
+
+def is_rent(words):
+    """Rent can be earned, which is income, or paid, which is an expense. Only the user knows."""
+    return bool(re.search(r"(?i)\brent\b|\bkiray|\bkiraa?\b|کرای", words))
+
+
+def is_paid(words):
+    return bool(re.search(r"(?i)\b(?:paid|pay|paying|diya|dete|deta|deti|dena|ada)\b|دیا|دیتے|دیتا|دیتی|دینا|ادا", words))
+
+
+def read_sentence(text, fields, period="monthly", yearly=("bonus",)):
     """({field: rupees}, [(words, rupees)] that fit no field). An amount goes with the word before it ("rent 60,000"), or after it ("60,000 rent").
-    period: what the form asks for. "salana" beside an amount in a monthly form divides it by 12."""
-    found, unplaced, known = {}, [], _words()
+    period: what the form asks for. "salana" beside an amount in a monthly form divides it by 12.
+    yearly: the fields that hold a whole year in every form."""
+    found, unplaced, known = {}, [], {name: pattern for name, pattern in _words().items() if name in fields or name not in ONLY_SOMETIMES}
     for part in _SPLIT.split(_clean(text)):
         amounts = _amounts(part)
         words, taken = [], []
@@ -103,8 +123,8 @@ def read_sentence(text, fields, period="monthly"):
                     used.add(partner[m])
         for n, m in amounts:
             word = partner.get(m)
-            if word and word[2] in fields:
-                found[word[2]] = found.get(word[2], 0) + _convert(n, _period(part), period)
+            if word and word[2] in fields and not (word[2] == "home" and "rent" in fields and is_rent(part) and not is_paid(part)):
+                found[word[2]] = found.get(word[2], 0) + _convert(n, period_of(part), "yearly" if word[2] in yearly else period)
             else:
                 unplaced.append((part.strip()[:60], n))
     return found, unplaced

@@ -14,7 +14,7 @@ import threading
 import time
 from datetime import date, datetime
 from pathlib import Path
-from urllib.parse import quote, urlparse
+from urllib.parse import quote, urlencode, urlparse
 from urllib.request import Request, urlopen
 
 import pymupdf
@@ -47,12 +47,12 @@ class CheckFailed(Exception):
 
 # ---------- Find ----------
 
-def fetch(url, limit=MAX_BYTES):
-    """Read a page or file from FBR's own website, and from nowhere else."""
+def fetch(url, limit=MAX_BYTES, form=None):
+    """Read a page or file from FBR's own website, and from nowhere else. form: what a list on the page is asked for."""
     parts = urlparse(url)
     if parts.scheme != "https" or not (parts.hostname or "").endswith(".fbr.gov.pk"):
         raise CheckFailed(f"not an FBR address: {url}")
-    request = Request(quote(url, safe=":/%,()&?=+~"), headers={"User-Agent": "Mozilla/5.0"})
+    request = Request(quote(url, safe=":/%,()&?=+~"), headers={"User-Agent": "Mozilla/5.0"}, data=urlencode(form).encode() if form else None)
     with urlopen(request, timeout=60) as response:
         data = response.read(limit + 1)
     if len(data) > limit:

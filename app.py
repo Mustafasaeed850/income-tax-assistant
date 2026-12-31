@@ -8,7 +8,7 @@ from datetime import date, datetime
 import openai
 import streamlit as st
 
-from src import commands, law_graph, learning, local_mode, map_chat, memory, saving, tools, trap_chat, traps, updates
+from src import commands, law_graph, learning, local_mode, map_chat, memory, news, saving, tools, trap_chat, traps, updates
 from src.agent import URDU_SCRIPT, ask, current_tax_year
 from src.file_intake import SUPPORTED, FileError, PayDetails, file_error, read_pay_file, read_text
 from src.messages import CALC, PER
@@ -83,6 +83,8 @@ def show(message, number):
             if text:
                 markdown(text)
         if message.get("outcome") == "answered":
+            if isinstance(number, int) and number and news.ASKS.search(state.messages[number - 1]["content"]):
+                tools.filing_date()
             fbr_links(message, number)
         if message.get("sources"):
             with st.expander(CARD[message["language"]]["sources"].format(n=len(message["sources"])), expanded=bool(message.get("passages_shown"))), st.container(key=f"ltr-sources-{number}"):
@@ -461,13 +463,19 @@ def open_by_message(name, text):
 
 
 def show_tool(name):
-    """A tool inside the chat. It stays where it was opened, so its figures can be read again later."""
+    """A tool on its own page, or inside the chat where it was opened. One that is open elsewhere is drawn too, but hidden, so that it keeps its figures."""
     with st.container(border=True, key=f"feature-{name}"):
         tools.show(name, private)
         if name == "map":
             ask_the_map()
         if name == "traps":
             ask_about_traps()
+
+
+def scroll_to_opened():
+    """The feature starts at the top of the window."""
+    if name := state.pop("opened", None):
+        st.html(f"<script>setTimeout(() => document.querySelector('.st-key-feature-{name}')?.scrollIntoView({{block: 'start'}}), 300)</script>", unsafe_allow_javascript=True)
 
 
 def listen(audio):
@@ -507,6 +515,7 @@ def show_law():
 
 def start_page():
     file = None
+    tools.news_banner()
     left, right = st.columns([1.15, 1], gap="medium")
     with left, st.container(key="ask-card"):
         st.subheader(t["ask_heading"], anchor=False)
@@ -537,20 +546,30 @@ def start_page():
 state = st.session_state
 for name, value in {"messages": [], "facts": None, "found": None, "file_question": None, "file_error": None, "form_errors": {}, "forms": 0,
                     "uploads": 0, "file_from": 0, "pending": None, "failed": None, "language": "english",
-                    "tools": {}, "heard": None}.items():
+                    "tools": {}, "page": None, "heard": None}.items():
     state.setdefault(name, value)
 t, w = TEXT[state.language], TOOLS_TEXT[state.language]
 st.set_page_config(page_title=t["title"], page_icon="🧾")
-start = not (state.messages or state.pending or state.found or state.tools or state.heard)
-st.html(css("start" if start or state.tools else "chat", state.language == "urdu"))
+in_chat = {name: place for name, place in state.tools.items() if place is not None}
+start = not (state.messages or state.pending or state.found or in_chat or state.heard or state.page)
+st.html(css("start" if start or in_chat or state.page else "chat", state.language == "urdu"))
+if hidden := [name for name in state.tools if (name != state.page if state.page else name not in in_chat)]:
+    st.html(f"<style>{', '.join(f'.st-key-feature-{name}' for name in hidden)} {{display: none !important}}</style>")
 online = bool(os.environ.get("TAX_APP_ONLINE"))         # set by online/streamlit_app.py: open to everyone, so it never uses the online model and saves nothing
 has_key = bool(os.environ.get("OPENAI_API_KEY")) and not online
 private = state.private = not has_key                   # without a key the models on this computer answer (src/local_mode.py)
 law_date = updates.use_newest()
 if has_key:
     updates.check_daily()                       # a new law needs new embeddings, so only with a key
+news.check_daily()
 
 header()
+if state.page:                                  # nothing but the feature
+    with st.container(key="page"):
+        for name in list(state.tools):
+            show_tool(name)
+    scroll_to_opened()
+    st.stop()
 if not start:
     question_box()
 with st.container(key="page"):
@@ -560,10 +579,10 @@ with st.container(key="page"):
     else:
         st.empty()                              # takes the place of the start page's two cards, which would stay until the answer is ready
     for number, message in enumerate(state.messages):
-        for name in [name for name, place in state.tools.items() if place == number]:
+        for name in [name for name, place in in_chat.items() if place == number]:
             show_tool(name)
         show(message, number)
-    newest = [name for name, place in state.tools.items() if place >= len(state.messages)]
+    newest = [name for name, place in in_chat.items() if place >= len(state.messages)]
     for name in newest:
         show_tool(name)
     if state.pending:
@@ -580,7 +599,7 @@ with st.container(key="page"):
             st.caption(t["next"])
         if state.facts and last["comparison"] and last["comparison"][0] in ("more", "less") and st.button(w["letter_button"], icon=":material/edit_document:"):
             tools.start("letter")
-        if (name := commands.about(state.messages[-2]["content"])) and name not in state.tools and st.button(w["names"][name][0], icon=f":material/{tools.ICONS[name]}:", key=f"offer-{name}"):
+        if (name := commands.about(state.messages[-2]["content"])) and name not in in_chat and st.button(w["names"][name][0], icon=f":material/{tools.ICONS[name]}:", key=f"offer-{name}"):
             tools.start(name)
         question = buttons(follow_ups(last), f"next-{len(state.messages)}")
         if memory.ready():
@@ -593,13 +612,14 @@ with st.container(key="page"):
         st.caption(w["other_papers"])
         with st.container(horizontal=True):
             for name in ("return", "budget"):
-                if name not in state.tools and st.button(w["names"][name][0], icon=f":material/{tools.ICONS[name]}:", key=f"papers-{name}"):
+                if name not in in_chat and st.button(w["names"][name][0], icon=f":material/{tools.ICONS[name]}:", key=f"papers-{name}"):
                     state.file_error = None
                     tools.start(name)
     if state.facts and not state.found and not start:
         file_in_use(state.facts)
+    for name in hidden:
+        show_tool(name)
     if question:
         submit(question)
         st.rerun()
-if name := state.pop("opened", None):         # the feature starts at the top of the window
-    st.html(f"<script>setTimeout(() => document.querySelector('.st-key-feature-{name}')?.scrollIntoView({{block: 'start'}}), 300)</script>", unsafe_allow_javascript=True)
+scroll_to_opened()
