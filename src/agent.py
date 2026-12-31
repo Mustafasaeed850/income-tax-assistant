@@ -462,6 +462,11 @@ def chat(state):
 
 
 def decline(state):
+    from src import trap_chat, trap_model, traps          # they import this module
+    question = state["question"]
+    if {"salary", "other"} <= {what for what, *_ in trap_model.understand(question)[-1]}:         # "Salary 2 lakh, and 9 lakh a year from rent"
+        found = trap_chat.ask(question, traps.Facts(current_tax_year(), 0))
+        return {**{k: found[k] for k in ("answer", "outcome", "language", "sources")}, "trace": state["trace"] + found["trace"]}
     return {"answer": messages.OUT_OF_SCOPE[state["language"]], "outcome": "out_of_scope", "sources": []}
 
 

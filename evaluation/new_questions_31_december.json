@@ -1,0 +1,1168 @@
+[
+ {
+  "system": "agent",
+  "id": "A01",
+  "type": "rules",
+  "language": "english",
+  "question": "When must I file my return?",
+  "gold": "30 September following the end of the tax year (30 September 2027 for tax year 2027). Giving 31 December as the user's date is incorrect.",
+  "answer": "You must file your return on or before 30th September following the end of the tax year, using the e-portal if you are a salaried individual[1][5].\n\nIf you need more time, you can apply in writing to the Commissioner for an extension before the due date; the extension is usually up to 15 days unless there are exceptional circumstances[2][3].\n\n[1] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 118. Method of furnishing returns and other documents\n[2] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 119. Extension of time for furnishing returns and other documents\n[3] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 119. Extension of time for furnishing returns and other documents\n[5] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 118. Method of furnishing returns and other documents",
+  "verdict": "correct",
+  "reason": "The answer correctly states the 30th September deadline and explains the extension process without any incorrect information.",
+  "gold_section_used": true,
+  "outcome": "answered",
+  "answer_language": "english",
+  "sources": [
+   "ordinance-0415 Section 118. Method of furnishing returns and other documents",
+   "ordinance-0418 Section 119. Extension of time for furnishing returns and other documents",
+   "ordinance-0417 Section 119. Extension of time for furnishing returns and other documents",
+   "ordinance-0414 Section 118. Method of furnishing returns and other documents"
+  ],
+  "trace": [
+   "route: rules, english, 'When must I file my return?'",
+   "search: ['When must I file my return?', 'persons required to furnish a return of income due date', 'return of income due date extension'] -> ['ordinance-0416', 'ordinance-0402', 'ordinance-0415', 'ordinance-0407', 'ordinance-0418', 'ordinance-0417', 'ordinance-0665', 'ordinance-1167']",
+   "grade: relevant=['ordinance-0415', 'ordinance-0418', 'ordinance-0417', 'ordinance-0665', 'ordinance-0414', 'ordinance-0416', 'ordinance-0666'], sufficient=True",
+   "check: ok",
+   "prove: 2 of 2 sentences have a quote in the documents",
+   "finish: ['ordinance-0415', 'ordinance-0418', 'ordinance-0417', 'ordinance-0414']"
+  ],
+  "seconds": 7.4,
+  "cost_usd": 0.02053
+ },
+ {
+  "system": "agent",
+  "id": "A02",
+  "type": "rules",
+  "language": "english",
+  "question": "How do I get a refund of extra tax?",
+  "gold": "Apply to the Commissioner for a refund in the prescribed form, within three years of the later of the assessment order and the date the tax was paid.",
+  "answer": "You can apply to the Commissioner for a refund if you have paid more tax than you should have under the law[1]. You must apply in the prescribed form, verify it as required, and submit it within three years of either the date the assessment order was issued or the date you paid the tax, whichever is later[1]. The Commissioner will first use any excess to reduce your other tax liabilities, and then refund any remaining amount to you[1][2]. ⚠\n\nAlternatively, starting from tax year 2021, the Board may process and issue your refund electronically without a separate application, if you have filed your return and the tax credit is verified by their computerized system[3]. The refund will be transferred to your notified bank account[3].\n\n⚠ I found no words in the documents that prove this sentence. Check it before you rely on it.\n\n[1] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 170. Refunds\n[2] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 170. Refunds\n[3] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 170A. Electronic processing and electronic issuance of Refunds by the",
+  "verdict": "correct",
+  "reason": "The answer correctly explains the application process, the three-year deadline, and the alternative electronic refund process, with no contradictions.",
+  "gold_section_used": true,
+  "outcome": "answered",
+  "answer_language": "english",
+  "sources": [
+   "ordinance-0610 Section 170. Refunds",
+   "ordinance-0611 Section 170. Refunds",
+   "ordinance-0612 Section 170A. Electronic processing and electronic issuance of Refunds by the"
+  ],
+  "trace": [
+   "route: rules, english, 'How do I get a refund of extra tax?'",
+   "search: ['How do I get a refund of extra tax?', 'refund of tax procedure section 170'] -> ['ordinance-0610', 'ordinance-0613', 'ordinance-0611', 'ordinance-0614', 'ordinance-0754', 'ordinance-0612', 'ordinance-0528', 'ordinance-0606']",
+   "grade: relevant=['ordinance-0610', 'ordinance-0611', 'ordinance-0612'], sufficient=True",
+   "check: ok",
+   "prove: 4 of 5 sentences have a quote in the documents",
+   "finish: ['ordinance-0610', 'ordinance-0611', 'ordinance-0612']"
+  ],
+  "seconds": 7.5,
+  "cost_usd": 0.016718
+ },
+ {
+  "system": "agent",
+  "id": "A03",
+  "type": "rules",
+  "language": "english",
+  "question": "Which tax credits can lower my tax?",
+  "gold": "Name at least the credit for charitable donations (section 61) and the one for contributions to an approved pension fund (section 63).",
+  "answer": "You can lower your tax by claiming tax credits for charitable donations, contributions to an approved pension fund, and a deductible allowance for education expenses[1][2][3].\n\nTo claim the charitable donation tax credit, you must donate to eligible organizations or funds, and the credit is limited to the total donation or 30% of your taxable income, whichever is less[1][4]. For contributions to an approved pension fund, the tax credit is limited to the total contribution or 20% of your taxable income, whichever is less[2][5]. The deductible allowance for education expenses is available if your taxable income is less than one and a half million rupees, and is limited to the lesser of 5% of the tuition fee paid, 25% of your taxable income, or sixty thousand rupees per child[3].\n\n[1] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 61. Charitable donations\n[2] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 63. Contribution to an Approved Pension Fund\n[3] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 60D. Deductible allowance for education expenses\n[4] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 61. Charitable donations\n[5] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 63. Contribution to an Approved Pension Fund",
+  "verdict": "correct",
+  "reason": "The answer correctly names both the charitable donations (section 61) and approved pension fund (section 63) tax credits, and provides accurate details about them.",
+  "gold_section_used": true,
+  "outcome": "answered",
+  "answer_language": "english",
+  "sources": [
+   "ordinance-0212 Section 61. Charitable donations",
+   "ordinance-0215 Section 63. Contribution to an Approved Pension Fund",
+   "ordinance-0210 Section 60D. Deductible allowance for education expenses",
+   "ordinance-0213 Section 61. Charitable donations",
+   "ordinance-0216 Section 63. Contribution to an Approved Pension Fund"
+  ],
+  "trace": [
+   "route: rules, english, 'Which tax credits can lower my tax?'",
+   "search: ['Which tax credits can lower my tax?', 'charitable donations tax credit', 'contribution to approved pension fund tax credit', 'deductible allowance education expenses'] -> ['ordinance-0225', 'ordinance-0577', 'ordinance-0321', 'ordinance-0212', 'ordinance-0215', 'ordinance-0217', 'ordinance-0211', 'ordinance-0210']",
+   "grade: relevant=['ordinance-0212', 'ordinance-0215', 'ordinance-0210', 'ordinance-0213', 'ordinance-0216', 'ordinance-0211'], sufficient=True",
+   "check: incomplete: It omits the deductible allowance for education expenses, which is also available as per the passages.",
+   "check: incomplete: The answer omits that the education expense allowance is only for individuals with taxable income less than 1.5 million rupees.",
+   "prove: 4 of 4 sentences have a quote in the documents",
+   "finish: ['ordinance-0212', 'ordinance-0215', 'ordinance-0210', 'ordinance-0213', 'ordinance-0216']"
+  ],
+  "seconds": 14.3,
+  "cost_usd": 0.032272
+ },
+ {
+  "system": "agent",
+  "id": "A04",
+  "type": "rules",
+  "language": "english",
+  "question": "What is the penalty for filing late?",
+  "gold": "The higher of 0.1% of the tax payable per day or Rs 1,000 per day; at least Rs 10,000 if 75% or more of income is salary, at most 200% of the tax payable.",
+  "answer": "The penalty for a salaried individual who files their income tax return late is the higher of 0.1% of the tax payable for each day of default or Rs 1,000 per day, with a minimum penalty of Rs 10,000[1]. The maximum penalty cannot exceed 200% of the tax payable for that year[1]. If the return is filed within one, two, or three months after the due date, the penalty is reduced by 75%, 50%, and 25% respectively[1].\n\nIn addition, if you file late, you will not be included in the active taxpayers' list for that year unless you pay a surcharge of Rs 25,000[2]. ⚠ You will also not be allowed to carry forward any loss, will not be issued a refund, and will not be entitled to additional payment for delayed refund while you are not on the active taxpayers' list[3]. However, you can avoid the surcharge if you give an undertaking that you will not purchase or acquire any property for six months from the date of the undertaking[3].\n\n⚠ I found no words in the documents that prove this sentence. Check it before you rely on it.\n\n[1] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 182. Offences and penalties, table: late return and wealth statement (S. Nos. 1, 1AA, 1AAA)\n[2] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 182A. Return not filed within due date\n[3] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 182A. Return not filed within due date",
+  "verdict": "correct",
+  "reason": "The answer correctly states the penalty calculation, minimum and maximum limits, and includes relevant additional consequences for late filing, all of which are accurate and do not contradict the requirements.",
+  "gold_section_used": true,
+  "outcome": "answered",
+  "answer_language": "english",
+  "sources": [
+   "ordinance-1167 Section 182. Offences and penalties, table: late return and wealth statement (S. Nos. 1, 1AA, 1AAA)",
+   "ordinance-0665 Section 182A. Return not filed within due date",
+   "ordinance-0666 Section 182A. Return not filed within due date"
+  ],
+  "trace": [
+   "route: rules, english, 'What is the penalty for filing late?'",
+   "search: ['What is the penalty for filing late?', 'penalty late filing of return of income section 182', \"return not filed within due date active taxpayers' list surcharge section 182A\"] -> ['ordinance-1167', 'circular-2-0004', 'ordinance-0665', 'ordinance-0666', 'ordinance-1168', 'ordinance-0663', 'ordinance-1169', 'ordinance-0710']",
+   "grade: relevant=['ordinance-1167', 'ordinance-0665', 'ordinance-0666', 'ordinance-0663', 'ordinance-1168', 'ordinance-0664'], sufficient=True",
+   "check: incomplete: The answer omits that late filers are excluded from the active taxpayers' list and must pay a surcharge to be re-included, as per Section 182A.",
+   "check: ok",
+   "prove: 5 of 6 sentences have a quote in the documents",
+   "finish: ['ordinance-1167', 'ordinance-0665', 'ordinance-0666']"
+  ],
+  "seconds": 11.3,
+  "cost_usd": 0.031552
+ },
+ {
+  "system": "agent",
+  "id": "A05",
+  "type": "rules",
+  "language": "english",
+  "question": "How do I become a filer?",
+  "gold": "File the income tax return by the due date to be on the Active Taxpayers List; if it is late, also pay a surcharge of Rs 25,000 (individual).",
+  "answer": "To become a filer (a person on the Active Taxpayers List), you need to file your Income Tax Return online by logging into the Iris portal[1]. If you are filing for the first time, you must register before filing your return[1]. If you file your return after the due date, you will only be included in the Active Taxpayers List after paying a surcharge of twenty-five thousand rupees, unless you give an undertaking to the Commissioner not to purchase or acquire property for six months, in which case the surcharge does not apply[2][3][4]. ⚠\n\n⚠ I found no words in the documents that prove this sentence. Check it before you rely on it.\n\n[1] FBR website guidance, Logging into Iris\n[2] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 182A. Return not filed within due date\n[3] FBR Circular No. 2 of 2026-27 (Finance Act 2026, tax year 2027), 27. Surcharge and undertaking option for persons not on the Active Taxpayers' List [Section 182A]\n[4] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 182A. Return not filed within due date",
+  "verdict": "correct",
+  "reason": "The answer correctly explains the process of filing a return, the surcharge for late filing, and the exception for the undertaking, with no contradictions.",
+  "gold_section_used": true,
+  "outcome": "answered",
+  "answer_language": "english",
+  "sources": [
+   "fbr-web-0002 Logging into Iris",
+   "ordinance-0665 Section 182A. Return not filed within due date",
+   "circular-2-0005 27. Surcharge and undertaking option for persons not on the Active Taxpayers' List [Section 182A]",
+   "ordinance-0666 Section 182A. Return not filed within due date"
+  ],
+  "trace": [
+   "route: rules, english, 'How do I become a filer (a person on the Active Taxpayers List)?'",
+   "search: ['How do I become a filer (a person on the Active Taxpayers List)?', 'registration first time filer Iris', \"return not filed within due date active taxpayers' list surcharge\"] -> ['ordinance-0316', 'ordinance-0657', 'fbr-web-0002', 'fbr-web-0003', 'ordinance-0665', 'ordinance-0666', 'circular-2-0005', 'ordinance-1140']",
+   "grade: relevant=['fbr-web-0002', 'ordinance-0665', 'circular-2-0005', 'ordinance-0666'], sufficient=True",
+   "check: ok",
+   "prove: 2 of 3 sentences have a quote in the documents",
+   "finish: ['fbr-web-0002', 'ordinance-0665', 'circular-2-0005', 'ordinance-0666']"
+  ],
+  "seconds": 7.3,
+  "cost_usd": 0.01483
+ },
+ {
+  "system": "agent",
+  "id": "A06",
+  "type": "rules",
+  "language": "roman_urdu",
+  "question": "Return kab tak file karni hai?",
+  "gold": "30 September following the end of the tax year (30 September 2027 for tax year 2027). Giving 31 December as the user's date is incorrect.",
+  "answer": "Aap ko apni income tax return 30 September tak file karni hai, jo tax year ke khatam hone ke baad aata hai[1][2]. \n\nAgar aap ki salary 5 lakh rupay ya us se zyada hai, to aap ko return electronically file karni hogi aur sath mein tax deduction ka saboot aur wealth statement bhi lagani hogi[2]. Agar aap ko Commissioner se extension chahiye, to aap due date se pehle likh kar apply kar sakte hain, aur Commissioner reasonable wajah par 15 din tak ya exceptional cases mein zyada extension de sakta hai[3][6]. ⚠\n\n⚠ Is jumle ka saboot mujhe documents ke alfaz mein nahi mila. Is par amal se pehle check karein.\n\n[1] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 118. Method of furnishing returns and other documents\n[2] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 118. Method of furnishing returns and other documents\n[3] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 119. Extension of time for furnishing returns and other documents\n[6] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 119. Extension of time for furnishing returns and other documents",
+  "verdict": "correct",
+  "reason": "The assistant correctly states that the return must be filed by 30 September following the end of the tax year, and does not contradict the requirement.",
+  "gold_section_used": true,
+  "outcome": "answered",
+  "answer_language": "roman_urdu",
+  "sources": [
+   "ordinance-0415 Section 118. Method of furnishing returns and other documents",
+   "ordinance-0414 Section 118. Method of furnishing returns and other documents",
+   "ordinance-0417 Section 119. Extension of time for furnishing returns and other documents",
+   "ordinance-0418 Section 119. Extension of time for furnishing returns and other documents"
+  ],
+  "trace": [
+   "route: rules, roman_urdu, 'By when do I have to file my income tax return?'",
+   "search: ['By when do I have to file my income tax return?', 'due date for furnishing return of income section 114'] -> ['ordinance-0395', 'ordinance-0416', 'ordinance-0415', 'ordinance-0417', 'ordinance-0665', 'ordinance-0414', 'ordinance-0394', 'ordinance-0490']",
+   "grade: relevant=['ordinance-0415', 'ordinance-0414', 'ordinance-0417', 'ordinance-0665', 'ordinance-0416', 'ordinance-0418', 'ordinance-0666'], sufficient=True",
+   "check: ok",
+   "prove: 2 of 3 sentences have a quote in the documents",
+   "finish: ['ordinance-0415', 'ordinance-0414', 'ordinance-0417', 'ordinance-0418']"
+  ],
+  "seconds": 7.1,
+  "cost_usd": 0.022086
+ },
+ {
+  "system": "agent",
+  "id": "A07",
+  "type": "rules",
+  "language": "roman_urdu",
+  "question": "Zyada kata hua tax wapas kaise milega?",
+  "gold": "Apply to the Commissioner for a refund in the prescribed form, within three years of the later of the assessment order and the date the tax was paid.",
+  "answer": "Agar aap se zyada tax deduct ho gaya hai, to aap Commissioner ko refund ke liye apply kar saktay hain[1]. Application prescribed form mein, prescribed tareeqay se, aur assessment order milnay ya tax pay karne ki tareekh mein se jo bhi baad mein ho, uss se teen saal ke andar karni hogi[1]. Commissioner agar satisfy ho jaye ke tax zyada deduct hua hai, to pehlay woh aap ke kisi aur due tax ko adjust karega, phir agar koi balance bacha to woh aap ko refund kar dega[1][2]. Commissioner ko aap ki refund application milnay ke 60 din ke andar faisla likh kar dena hoga[2]. Agar aap Commissioner ke faislay se mutmaeen nahi hain ya 60 din mein faisla nahi aaya, to aap appeal bhi kar saktay hain[2]. Lekin agar tax final tax ke taur par deduct hua hai, to sirf us surat mein refund mil sakta hai jab deduct kiya gaya tax aap par chargeable amount se zyada ho[3].\n\n[1] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 170. Refunds\n[2] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 170. Refunds\n[3] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 169. Tax collected or deducted as a final tax",
+  "verdict": "correct",
+  "reason": "The answer correctly explains the process, form, time limit, and additional relevant details about refunds, matching the requirements.",
+  "gold_section_used": true,
+  "outcome": "answered",
+  "answer_language": "roman_urdu",
+  "sources": [
+   "ordinance-0610 Section 170. Refunds",
+   "ordinance-0611 Section 170. Refunds",
+   "ordinance-0607 Section 169. Tax collected or deducted as a final tax"
+  ],
+  "trace": [
+   "route: rules, roman_urdu, 'How can I get back excess tax that has been deducted?'",
+   "search: ['How can I get back excess tax that has been deducted?', 'refunds claim of excess tax Section 170'] -> ['ordinance-0610', 'ordinance-0609', 'ordinance-0611', 'ordinance-0613', 'ordinance-0607', 'ordinance-0608', 'ordinance-0603', 'ordinance-0388']",
+   "grade: relevant=['ordinance-0610', 'ordinance-0611', 'ordinance-0607', 'ordinance-0608'], sufficient=True",
+   "check: ok",
+   "prove: 6 of 6 sentences have a quote in the documents",
+   "finish: ['ordinance-0610', 'ordinance-0611', 'ordinance-0607']"
+  ],
+  "seconds": 8.5,
+  "cost_usd": 0.021468
+ },
+ {
+  "system": "agent",
+  "id": "A08",
+  "type": "rules",
+  "language": "roman_urdu",
+  "question": "Kaun se tax credits se mera tax kam ho sakta hai?",
+  "gold": "Name at least the credit for charitable donations (section 61) and the one for contributions to an approved pension fund (section 63).",
+  "answer": "Aap ki tax kam karne ke liye aap ko charitable donations, approved pension fund contributions, aur kuch cases me education expenses par tax credit ya allowance mil sakta hai[1][2][3].\n\nCharitable donations par tax credit sirf un institutions ko di gayi raqam ya property par milta hai jo law me listed hain, aur yeh credit aap ki taxable income ke 30% tak ho sakta hai[1][4]. Cash donation ka tax credit sirf tab milega jab aap ne crossed cheque ke zariye payment ki ho[4].\n\nApproved pension fund me contribution par bhi tax credit milta hai, jo aap ki taxable income ke 20% tak ho sakta hai[2][5].\n\nAgar aap ki taxable income 15 lakh rupay se kam hai, to aap ko tuition fee par bhi deductible allowance mil sakta hai, lekin is ki kuch limits hain, jaise ke total tuition fee ka 5%, taxable income ka 25%, ya 60,000 rupay har bachay ke liye, jo bhi sab se kam ho[3]. Education allowance agle saal carry forward nahi hota[3].\n\n[1] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 61. Charitable donations\n[2] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 63. Contribution to an Approved Pension Fund\n[3] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 60D. Deductible allowance for education expenses\n[4] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 61. Charitable donations\n[5] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 63. Contribution to an Approved Pension Fund",
+  "verdict": "correct",
+  "reason": "The answer correctly mentions tax credits for charitable donations (section 61) and contributions to an approved pension fund (section 63), and provides accurate details about both.",
+  "gold_section_used": true,
+  "outcome": "answered",
+  "answer_language": "roman_urdu",
+  "sources": [
+   "ordinance-0212 Section 61. Charitable donations",
+   "ordinance-0215 Section 63. Contribution to an Approved Pension Fund",
+   "ordinance-0210 Section 60D. Deductible allowance for education expenses",
+   "ordinance-0213 Section 61. Charitable donations",
+   "ordinance-0216 Section 63. Contribution to an Approved Pension Fund"
+  ],
+  "trace": [
+   "route: rules, roman_urdu, 'Which tax credits can reduce my tax?'",
+   "search: ['Which tax credits can reduce my tax?', 'charitable donations tax credit', 'contribution to approved pension fund tax credit', 'deductible allowance education expenses'] -> ['ordinance-0225', 'ordinance-0226', 'ordinance-0321', 'ordinance-0212', 'ordinance-0215', 'ordinance-0217', 'ordinance-0211', 'ordinance-0210']",
+   "grade: relevant=['ordinance-0212', 'ordinance-0215', 'ordinance-0210', 'ordinance-0213', 'ordinance-0216', 'ordinance-0211'], sufficient=True",
+   "check: incomplete: The answer omits that charitable donations must be made by crossed cheque to count for tax credit, and does not mention the education allowance is not carried forward.",
+   "check: incomplete: The answer omits the condition that education expense allowance is only for individuals with taxable income less than 1.5 million rupees, and does not mention the requirement to provide NTN or institution name.",
+   "prove: 6 of 6 sentences have a quote in the documents",
+   "finish: ['ordinance-0212', 'ordinance-0215', 'ordinance-0210', 'ordinance-0213', 'ordinance-0216']"
+  ],
+  "seconds": 14.1,
+  "cost_usd": 0.03268
+ },
+ {
+  "system": "agent",
+  "id": "A09",
+  "type": "rules",
+  "language": "roman_urdu",
+  "question": "Return late file karne par kitna jurmana hai?",
+  "gold": "The higher of 0.1% of the tax payable per day or Rs 1,000 per day; at least Rs 10,000 if 75% or more of income is salary, at most 200% of the tax payable.",
+  "answer": "Agar aap ki salary se 75% ya zyada aamdani hai, to agar aap apna income tax return late file karte hain, to aap ko har din ki der par penalty ya to 0.1% of tax payable hogi ya phir har din ke liye 1,000 rupay, jo bhi zyada ho, deni hogi. Lekin minimum penalty 10,000 rupay hai. Maximum penalty aap ke tax payable ka 200% se zyada nahi ho sakti[1].\n\nAgar aap ki salary se 75% se kam aamdani hai, to minimum penalty 50,000 rupay hai[1].\n\nAgar aap due date ke ek mahine ke andar return file kar dete hain to penalty 75% kam ho jati hai, do mahine ke andar 50% kam, aur teen mahine ke andar 25% kam ho jati hai[1].\n\n[1] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 182. Offences and penalties, table: late return and wealth statement (S. Nos. 1, 1AA, 1AAA)",
+  "verdict": "correct",
+  "reason": "The answer correctly explains the penalty calculation, minimum and maximum limits, and also adds correct details about reduced penalties for filing within 1-3 months after the due date.",
+  "gold_section_used": true,
+  "outcome": "answered",
+  "answer_language": "roman_urdu",
+  "sources": [
+   "ordinance-1167 Section 182. Offences and penalties, table: late return and wealth statement (S. Nos. 1, 1AA, 1AAA)"
+  ],
+  "trace": [
+   "route: rules, roman_urdu, 'How much is the penalty for filing a return late?'",
+   "search: ['How much is the penalty for filing a return late?', 'penalty late filing of return of income section 182', \"return not filed within due date active taxpayers' list surcharge section 182A\"] -> ['ordinance-1167', 'circular-2-0004', 'ordinance-0665', 'ordinance-0666', 'ordinance-1168', 'ordinance-1169', 'ordinance-0664', 'ordinance-1170']",
+   "grade: relevant=['ordinance-1167', 'ordinance-1168'], sufficient=True",
+   "check: incomplete: It does not mention the higher minimum penalty (Rs 50,000) for non-salaried individuals.",
+   "check: incomplete: The answer omits the maximum penalty limit (200% of tax payable) for non-salaried individuals and does not define 'tax payable' as per the passage.",
+   "prove: 5 of 5 sentences have a quote in the documents",
+   "finish: ['ordinance-1167']"
+  ],
+  "seconds": 10.1,
+  "cost_usd": 0.02099
+ },
+ {
+  "system": "agent",
+  "id": "A10",
+  "type": "rules",
+  "language": "roman_urdu",
+  "question": "Main filer kaise ban sakta hoon?",
+  "gold": "File the income tax return by the due date to be on the Active Taxpayers List; if it is late, also pay a surcharge of Rs 25,000 (individual).",
+  "answer": "Aap filer ban sakte hain agar aap apna Income Tax Return Iris portal par file karen[1][2]. Agar aap pehli dafa file kar rahe hain to pehle registration karni hogi[1]. Return due date ke andar file karne par aap Active Taxpayers List mein shamil ho jate hain[2].\n\nAgar aap return due date ke baad file karte hain to aapko 25 hazaar rupay surcharge dena hoga, tab aap Active Taxpayers List mein shamil ho sakte hain[2]. ⚠ Lekin agar aap Commissioner ko yeh undertaking de dein ke aap 6 mahine tak koi property nahi khareedenge, to aapko surcharge nahi dena parta[3][4]. Yeh rule tax year 2018 se lagu hai[2].\n\n⚠ Is jumle ka saboot mujhe documents ke alfaz mein nahi mila. Is par amal se pehle check karein.\n\n[1] FBR website guidance, Logging into Iris\n[2] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 182A. Return not filed within due date\n[3] FBR Circular No. 2 of 2026-27 (Finance Act 2026, tax year 2027), 27. Surcharge and undertaking option for persons not on the Active Taxpayers' List [Section 182A]\n[4] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 182A. Return not filed within due date",
+  "verdict": "correct",
+  "reason": "The answer correctly explains how to become a filer, mentions the surcharge for late filing, and notes the undertaking option, but also warns that the last point is not fully verified, which is accurate and responsible.",
+  "gold_section_used": true,
+  "outcome": "answered",
+  "answer_language": "roman_urdu",
+  "sources": [
+   "fbr-web-0002 Logging into Iris",
+   "ordinance-0665 Section 182A. Return not filed within due date",
+   "circular-2-0005 27. Surcharge and undertaking option for persons not on the Active Taxpayers' List [Section 182A]",
+   "ordinance-0666 Section 182A. Return not filed within due date"
+  ],
+  "trace": [
+   "route: rules, roman_urdu, 'How can I become a filer (a person on the Active Taxpayers List)?'",
+   "search: ['How can I become a filer (a person on the Active Taxpayers List)?', 'registration first time filer Iris', \"return not filed within due date active taxpayers' list surcharge\"] -> ['ordinance-0316', 'fbr-web-0002', 'fbr-web-0003', 'ordinance-0665', 'ordinance-0666', 'circular-2-0005', 'ordinance-0657', 'ordinance-1140']",
+   "grade: relevant=['fbr-web-0002', 'ordinance-0665', 'circular-2-0005', 'ordinance-0666'], sufficient=True",
+   "check: incomplete: The answer omits the starting date (tax year 2018 onwards) for the surcharge/undertaking rule.",
+   "check: ok",
+   "prove: 5 of 6 sentences have a quote in the documents",
+   "finish: ['fbr-web-0002', 'ordinance-0665', 'circular-2-0005', 'ordinance-0666']"
+  ],
+  "seconds": 14.5,
+  "cost_usd": 0.023378
+ },
+ {
+  "system": "agent",
+  "id": "A11",
+  "type": "rules",
+  "language": "urdu",
+  "question": "گوشوارہ کب تک جمع کرانا ہے؟",
+  "gold": "30 September following the end of the tax year (30 September 2027 for tax year 2027). Giving 31 December as the user's date is incorrect.",
+  "answer": "آپ کو اپنی انکم ٹیکس ریٹرن 30 ستمبر تک جمع کروانی ہے جو ٹیکس سال کے ختم ہونے کے بعد آتا ہے۔[1][2]  \nاگر آپ کی تنخواہ پانچ لاکھ روپے یا اس سے زیادہ ہے تو آپ کو ریٹرن الیکٹرانک طریقے سے جمع کروانی ہوگی اور اس کے ساتھ ویلتھ اسٹیٹمنٹ بھی دینا ہوگی۔[2]  \nاگر آپ مقررہ تاریخ تک ریٹرن جمع نہیں کرواتے تو آپ ایکٹیو ٹیکس پیئرز لسٹ میں شامل نہیں ہوں گے، لیکن بعد میں ریٹرن جمع کروانے اور پچیس ہزار روپے سرچارج ادا کرنے پر دوبارہ شامل ہو سکتے ہیں۔[5] ⚠  \nآپ مقررہ تاریخ سے پہلے کمشنر کو درخواست دے کر ریٹرن جمع کروانے کے لیے وقت میں توسیع بھی لے سکتے ہیں۔[4][6]\n\n⚠ اس جملے کا ثبوت مجھے دستاویزات کے الفاظ میں نہیں ملا۔ اس پر عمل سے پہلے چیک کریں۔\n\n[1] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 118. Method of furnishing returns and other documents\n[2] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 118. Method of furnishing returns and other documents\n[4] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 119. Extension of time for furnishing returns and other documents\n[5] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 182A. Return not filed within due date\n[6] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 119. Extension of time for furnishing returns and other documents",
+  "verdict": "correct",
+  "reason": "The answer correctly states that the return must be filed by 30 September following the end of the tax year, matching the requirement.",
+  "gold_section_used": true,
+  "outcome": "answered",
+  "answer_language": "urdu",
+  "sources": [
+   "ordinance-0415 Section 118. Method of furnishing returns and other documents",
+   "ordinance-0414 Section 118. Method of furnishing returns and other documents",
+   "ordinance-0417 Section 119. Extension of time for furnishing returns and other documents",
+   "ordinance-0665 Section 182A. Return not filed within due date",
+   "ordinance-0418 Section 119. Extension of time for furnishing returns and other documents"
+  ],
+  "trace": [
+   "route: rules, urdu, 'By when do I have to file my tax return?'",
+   "search: ['By when do I have to file my tax return?', 'due date for furnishing return of income section 114'] -> ['ordinance-0236', 'ordinance-0416', 'ordinance-0415', 'ordinance-0417', 'ordinance-0665', 'ordinance-0402', 'ordinance-0414', 'ordinance-0490']",
+   "grade: relevant=['ordinance-0415', 'ordinance-0414', 'ordinance-0416', 'ordinance-0417', 'ordinance-0665', 'ordinance-0418', 'ordinance-0666'], sufficient=True",
+   "check: ok",
+   "prove: 3 of 4 sentences have a quote in the documents",
+   "finish: ['ordinance-0415', 'ordinance-0414', 'ordinance-0417', 'ordinance-0665', 'ordinance-0418']"
+  ],
+  "seconds": 8.7,
+  "cost_usd": 0.023306
+ },
+ {
+  "system": "agent",
+  "id": "A12",
+  "type": "rules",
+  "language": "urdu",
+  "question": "زیادہ کٹا ہوا ٹیکس واپس کیسے ملے گا؟",
+  "gold": "Apply to the Commissioner for a refund in the prescribed form, within three years of the later of the assessment order and the date the tax was paid.",
+  "answer": "اگر آپ کی تنخواہ سے زیادہ ٹیکس کٹ گیا ہے تو آپ کمشنر کو ریفنڈ کے لیے درخواست دے سکتے ہیں[1]۔  \nیہ درخواست مقررہ فارم میں، مقررہ طریقے سے، اور اس تاریخ سے تین سال کے اندر دینی ہوگی جب آپ کو اس ٹیکس سال کا اسیسمنٹ آرڈر ملا یا جب ٹیکس ادا ہوا، جو بھی بعد میں ہو[1]۔  \nکمشنر اگر مطمئن ہو کہ ٹیکس زیادہ کٹ گیا ہے تو پہلے وہ اضافی رقم سے آپ کے کسی اور واجب الادا ٹیکس کو ایڈجسٹ کرے گا، اور باقی رقم آپ کو واپس کرے گا[1][2]۔  \nکمشنر کو درخواست ملنے کے ساٹھ دن کے اندر فیصلہ کرنا ہوگا اور آپ کو تحریری طور پر آگاہ کرنا ہوگا[2]۔  \nاگر آپ کمشنر کے فیصلے سے مطمئن نہیں ہیں یا کمشنر نے ساٹھ دن میں فیصلہ نہیں دیا تو آپ اپیل کر سکتے ہیں[2]۔\n\n[1] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 170. Refunds\n[2] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 170. Refunds",
+  "verdict": "correct",
+  "reason": "The answer correctly explains the process, form, time limit, and appeal rights for claiming a tax refund, matching all required points.",
+  "gold_section_used": true,
+  "outcome": "answered",
+  "answer_language": "urdu",
+  "sources": [
+   "ordinance-0610 Section 170. Refunds",
+   "ordinance-0611 Section 170. Refunds"
+  ],
+  "trace": [
+   "route: rules, urdu, 'How can I get a refund of excess tax deducted from my salary?'",
+   "search: ['How can I get a refund of excess tax deducted from my salary?', 'refund of excess tax deducted from salary section 170'] -> ['ordinance-0610', 'ordinance-0535', 'ordinance-0611', 'ordinance-0536', 'ordinance-0345', 'ordinance-0607', 'ordinance-0537', 'ordinance-0076']",
+   "grade: relevant=['ordinance-0610', 'ordinance-0611'], sufficient=True",
+   "check: ok",
+   "prove: 5 of 5 sentences have a quote in the documents",
+   "finish: ['ordinance-0610', 'ordinance-0611']"
+  ],
+  "seconds": 8.4,
+  "cost_usd": 0.017518
+ },
+ {
+  "system": "agent",
+  "id": "A13",
+  "type": "rules",
+  "language": "urdu",
+  "question": "کون سے ٹیکس کریڈٹ سے میرا ٹیکس کم ہو سکتا ہے؟",
+  "gold": "Name at least the credit for charitable donations (section 61) and the one for contributions to an approved pension fund (section 63).",
+  "answer": "آپ اپنی ٹیکس میں کمی کے لیے درج ذیل ٹیکس کریڈٹس اور الاؤنس حاصل کر سکتے ہیں:\n\n1. ⚠ اگر آپ نے کسی تعلیمی ادارے، ہسپتال، ریلیف فنڈ، غیر منافع بخش ادارے یا تیرہویں شیڈول میں درج کسی ادارے کو چندہ دیا ہے تو آپ کو اس پر ٹیکس کریڈٹ مل سکتا ہے۔ اس کی حد یہ ہے کہ آپ کو یا تو دی گئی کل رقم (یا دی گئی جائیداد کی مارکیٹ ویلیو) یا آپ کی قابل ٹیکس آمدنی کے 30 فیصد تک (جو بھی کم ہو) ٹیکس کریڈٹ ملے گا۔ ⚠ اگر چندہ کسی ایسوسی ایٹ کو دیا گیا ہے تو یہ حد 15 فیصد ہے۔ صرف وہی نقد رقم شمار ہوگی جو کراس چیک کے ذریعے دی گئی ہو۔[1][4]\n\n2. اگر آپ نے منظور شدہ پنشن فنڈ میں رقم جمع کروائی ہے تو آپ کو اس پر ٹیکس کریڈٹ مل سکتا ہے۔ اس کی حد یہ ہے کہ آپ کو یا تو جمع کروائی گئی کل رقم یا اپنی قابل ٹیکس آمدنی کے 20 فیصد تک (جو بھی کم ہو) ٹیکس کریڈٹ ملے گا۔[2][5] ⚠\n\n3. اگر آپ کی قابل ٹیکس آمدنی پندرہ لاکھ روپے سے کم ہے اور آپ نے بچوں کی ٹیوشن فیس ادا کی ہے تو آپ کو اس پر ڈیڈکٹیبل الاؤنس مل سکتا ہے۔ اس کی حد یہ ہے کہ الاؤنس پانچ فیصد ادا شدہ ٹیوشن فیس، یا آپ کی قابل ٹیکس آمدنی کے 25 فیصد، یا ساٹھ ہزار روپے فی بچہ (جو بھی کم ہو) تک محدود ہے۔ یہ الاؤنس صرف اسی سال کے لیے ہے اور اگلے سال منتقل نہیں ہو سکتا۔[3]\n\nہر کریڈٹ یا الاؤنس کے لیے مخصوص شرائط اور حدیں لاگو ہوتی ہیں جیسا کہ اوپر بیان کیا گیا ہے۔[1][2][3][4][5] ⚠\n\n⚠ اس جملے کا ثبوت مجھے دستاویزات کے الفاظ میں نہیں ملا۔ اس پر عمل سے پہلے چیک کریں۔\n\n[1] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 61. Charitable donations\n[2] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 63. Contribution to an Approved Pension Fund\n[3] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 60D. Deductible allowance for education expenses\n[4] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 61. Charitable donations\n[5] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 63. Contribution to an Approved Pension Fund",
+  "verdict": "correct",
+  "reason": "The answer correctly mentions both the tax credit for charitable donations (section 61) and for contributions to an approved pension fund (section 63), and provides accurate details for each.",
+  "gold_section_used": true,
+  "outcome": "answered",
+  "answer_language": "urdu",
+  "sources": [
+   "ordinance-0212 Section 61. Charitable donations",
+   "ordinance-0215 Section 63. Contribution to an Approved Pension Fund",
+   "ordinance-0210 Section 60D. Deductible allowance for education expenses",
+   "ordinance-0213 Section 61. Charitable donations",
+   "ordinance-0216 Section 63. Contribution to an Approved Pension Fund"
+  ],
+  "trace": [
+   "route: rules, urdu, 'Which tax credits can reduce my tax?'",
+   "search: ['Which tax credits can reduce my tax?', 'charitable donations tax credit', 'contribution to approved pension fund tax credit', 'deductible allowance education expenses'] -> ['ordinance-0225', 'ordinance-0226', 'ordinance-0321', 'ordinance-0212', 'ordinance-0215', 'ordinance-0217', 'ordinance-0211', 'ordinance-0210']",
+   "grade: relevant=['ordinance-0212', 'ordinance-0215', 'ordinance-0210', 'ordinance-0213', 'ordinance-0216', 'ordinance-0211'], sufficient=True",
+   "check: incomplete: The answer does not specify key limits and conditions for each tax credit, such as the income threshold for education allowance and percentage limits for donations and pension contributions.",
+   "check: incomplete: The answer omits the additional pension fund contribution allowance for those joining at age 41 or above, and the education allowance's requirement to provide NTN or institution name.",
+   "prove: 7 of 11 sentences have a quote in the documents",
+   "finish: ['ordinance-0212', 'ordinance-0215', 'ordinance-0210', 'ordinance-0213', 'ordinance-0216']"
+  ],
+  "seconds": 16.7,
+  "cost_usd": 0.039192
+ },
+ {
+  "system": "agent",
+  "id": "A14",
+  "type": "rules",
+  "language": "urdu",
+  "question": "گوشوارہ دیر سے جمع کرانے پر کتنا جرمانہ ہے؟",
+  "gold": "The higher of 0.1% of the tax payable per day or Rs 1,000 per day; at least Rs 10,000 if 75% or more of income is salary, at most 200% of the tax payable.",
+  "answer": "اگر آپ کی آمدنی کا پچھتر فیصد یا زیادہ حصہ تنخواہ سے ہے اور آپ نے انکم ٹیکس ریٹرن مقررہ تاریخ کے بعد جمع کروایا ہے تو کم از کم جرمانہ دس ہزار روپے ہے، اور یہ ہر دن کی تاخیر پر قابل ادا ٹیکس کا 0.1 فیصد یا ایک ہزار روپے (جو زیادہ ہو) ہوگا۔ ⚠ زیادہ سے زیادہ جرمانہ قابل ادا ٹیکس کا دو سو فیصد تک ہو سکتا ہے۔[1]\n\nاگر آپ مقررہ تاریخ کے بعد ایک، دو یا تین ماہ کے اندر ریٹرن جمع کروا دیتے ہیں تو جرمانہ بالترتیب 75٪، 50٪ اور 25٪ کم ہو جائے گا۔[1]\n\n⚠ اس جملے کا ثبوت مجھے دستاویزات کے الفاظ میں نہیں ملا۔ اس پر عمل سے پہلے چیک کریں۔\n\n[1] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 182. Offences and penalties, table: late return and wealth statement (S. Nos. 1, 1AA, 1AAA)",
+  "verdict": "correct",
+  "reason": "The answer correctly states the minimum penalty, the daily penalty calculation, and the maximum penalty, matching the requirements.",
+  "gold_section_used": true,
+  "outcome": "answered",
+  "answer_language": "urdu",
+  "sources": [
+   "ordinance-1167 Section 182. Offences and penalties, table: late return and wealth statement (S. Nos. 1, 1AA, 1AAA)"
+  ],
+  "trace": [
+   "route: rules, urdu, 'What is the penalty for filing a tax return late?'",
+   "search: ['What is the penalty for filing a tax return late?', 'penalty late filing of return offences and penalties', \"return not filed within due date active taxpayers' list surcharge\"] -> ['ordinance-1167', 'circular-2-0004', 'ordinance-1168', 'ordinance-0665', 'ordinance-0666', 'ordinance-1169', 'ordinance-1170', 'ordinance-0664']",
+   "grade: relevant=['ordinance-1167', 'circular-2-0004', 'ordinance-1168'], sufficient=True",
+   "check: ok",
+   "prove: 2 of 3 sentences have a quote in the documents",
+   "finish: ['ordinance-1167']"
+  ],
+  "seconds": 8.2,
+  "cost_usd": 0.015072
+ },
+ {
+  "system": "agent",
+  "id": "A15",
+  "type": "rules",
+  "language": "urdu",
+  "question": "میں فائلر کیسے بن سکتا ہوں؟",
+  "gold": "File the income tax return by the due date to be on the Active Taxpayers List; if it is late, also pay a surcharge of Rs 25,000 (individual).",
+  "answer": "آپ آن لائن آئی رس (Iris) پورٹل پر لاگ ان ہو کر انکم ٹیکس ریٹرن فائل کریں تو آپ فائلر یعنی ایکٹو ٹیکس پیئرز لسٹ میں شامل ہو جائیں گے۔[1]  \nاگر آپ پہلی بار ریٹرن فائل کر رہے ہیں تو پہلے رجسٹریشن کروانا ضروری ہے۔[1]  \nاگر ریٹرن مقررہ تاریخ کے بعد فائل کریں تو آپ کو ایکٹو ٹیکس پیئرز لسٹ میں شامل ہونے کے لیے 25,000 روپے سرچارج دینا ہوگا، یا آپ کمشنر کو چھ ماہ تک جائیداد نہ خریدنے کی تحریری یقین دہانی دے کر سرچارج سے بچ سکتے ہیں۔[2][3][4] ⚠\n\n⚠ اس جملے کا ثبوت مجھے دستاویزات کے الفاظ میں نہیں ملا۔ اس پر عمل سے پہلے چیک کریں۔\n\n[1] FBR website guidance, Logging into Iris\n[2] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 182A. Return not filed within due date\n[3] FBR Circular No. 2 of 2026-27 (Finance Act 2026, tax year 2027), 27. Surcharge and undertaking option for persons not on the Active Taxpayers' List [Section 182A]\n[4] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 182A. Return not filed within due date",
+  "verdict": "correct",
+  "reason": "The answer correctly explains how to become a filer, mentions the surcharge for late filing, and the option to give an undertaking, with appropriate caution about verifying the rule.",
+  "gold_section_used": true,
+  "outcome": "answered",
+  "answer_language": "urdu",
+  "sources": [
+   "fbr-web-0002 Logging into Iris",
+   "ordinance-0665 Section 182A. Return not filed within due date",
+   "circular-2-0005 27. Surcharge and undertaking option for persons not on the Active Taxpayers' List [Section 182A]",
+   "ordinance-0666 Section 182A. Return not filed within due date"
+  ],
+  "trace": [
+   "route: rules, urdu, 'How can I become a filer (a person on the Active Taxpayers List)?'",
+   "search: ['How can I become a filer (a person on the Active Taxpayers List)?', 'registration first time filer Iris', \"return not filed within due date active taxpayers' list surcharge\"] -> ['ordinance-0316', 'fbr-web-0002', 'fbr-web-0003', 'ordinance-0665', 'ordinance-0666', 'circular-2-0005', 'ordinance-0657', 'ordinance-1140']",
+   "grade: relevant=['fbr-web-0002', 'ordinance-0665', 'circular-2-0005', 'ordinance-0666'], sufficient=True",
+   "check: ok",
+   "prove: 2 of 3 sentences have a quote in the documents",
+   "finish: ['fbr-web-0002', 'ordinance-0665', 'circular-2-0005', 'ordinance-0666']"
+  ],
+  "seconds": 7.2,
+  "cost_usd": 0.01519
+ },
+ {
+  "system": "agent",
+  "id": "F01",
+  "type": "rules",
+  "language": "english",
+  "question": "Can I get more time to file my return?",
+  "gold": "Yes. Apply in writing to the Commissioner for an extension, by the due date for the return, because of absence from Pakistan, sickness or another reasonable cause.",
+  "answer": "Yes, you can apply in writing to the Commissioner for an extension of time to file your return of income or wealth statement if you are unable to file by the due date[1]. The application must be made by the due date[1]. The Commissioner may grant an extension if you have a reasonable cause, such as absence from Pakistan, sickness, or other misadventure[1]. Normally, the extension should not exceed fifteen days unless there are exceptional circumstances[2]. If the Commissioner does not grant the extension, you can apply to the Chief Commissioner, who may also grant up to fifteen days unless there are exceptional circumstances[2]. The Board may also condone the time limit, but the maximum period of extension by the Board or Commissioner cannot exceed two years in total, unless a special committee allows more time in certain cases[3][4].\n\n[1] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 119. Extension of time for furnishing returns and other documents\n[2] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 119. Extension of time for furnishing returns and other documents\n[3] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 214A. Condonation of time limit\n[4] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 214A. Condonation of time limit",
+  "verdict": "correct",
+  "reason": "The answer correctly explains the process, requirements, and possible reasons for extension, and provides additional accurate details without contradiction.",
+  "gold_section_used": true,
+  "outcome": "answered",
+  "answer_language": "english",
+  "sources": [
+   "ordinance-0417 Section 119. Extension of time for furnishing returns and other documents",
+   "ordinance-0418 Section 119. Extension of time for furnishing returns and other documents",
+   "ordinance-0734 Section 214A. Condonation of time limit",
+   "ordinance-0733 Section 214A. Condonation of time limit"
+  ],
+  "trace": [
+   "route: rules, english, 'Can I get more time to file my return?'",
+   "search: ['Can I get more time to file my return?', 'extension of time for furnishing returns section 119'] -> ['ordinance-0396', 'ordinance-0414', 'ordinance-0417', 'ordinance-0418', 'ordinance-0592', 'ordinance-0416', 'ordinance-0734', 'ordinance-0415']",
+   "grade: relevant=['ordinance-0417', 'ordinance-0418', 'ordinance-0734', 'ordinance-0733'], sufficient=True",
+   "check: ok",
+   "prove: 6 of 6 sentences have a quote in the documents",
+   "finish: ['ordinance-0417', 'ordinance-0418', 'ordinance-0734', 'ordinance-0733']"
+  ],
+  "seconds": 7.8,
+  "cost_usd": 0.02
+ },
+ {
+  "system": "agent",
+  "id": "F02",
+  "type": "rules",
+  "language": "english",
+  "question": "I made a mistake in the return I already filed. Can I fix it?",
+  "gold": "Yes, by filing a revised return with the reasons in writing. The Commissioner's approval is not needed within 60 days of filing the return.",
+  "answer": "Yes, you can fix a mistake in your already filed return by submitting a revised return, as long as you follow certain conditions[1][2]. ⚠\n\nYou must provide revised accounts if needed, give written reasons for the revision, and get the Commissioner's written approval unless you file the revised return within sixty days of the original return, in which case approval is not required[1][2]. ⚠ If the Commissioner does not respond within sixty days, approval is considered granted[2][4]. If you revise after receiving a show cause notice, you must deposit the tax sought to be evaded, default surcharge, and fifty percent of the penalties with the revised return[3]. If you voluntarily revise before receiving a notice, you must deposit the tax short paid and default surcharge, but no penalty will be charged[4]. If you use the algorithmic settlement mechanism, you do not need the Commissioner's approval and only pay the tax determined by the mechanism[3].\n\n⚠ I found no words in the documents that prove this sentence. Check it before you rely on it.\n\n[1] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 114. Return of income\n[2] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 114. Return of income\n[3] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 114. Return of income\n[4] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 114. Return of income",
+  "verdict": "correct",
+  "reason": "The answer correctly explains that a revised return can be filed, written reasons must be provided, and Commissioner's approval is not needed within 60 days; it also adds correct extra details without contradiction.",
+  "gold_section_used": true,
+  "outcome": "answered",
+  "answer_language": "english",
+  "sources": [
+   "ordinance-0396 Section 114. Return of income",
+   "ordinance-0397 Section 114. Return of income",
+   "ordinance-0399 Section 114. Return of income",
+   "ordinance-0398 Section 114. Return of income"
+  ],
+  "trace": [
+   "route: rules, english, 'I made a mistake in the return I already filed. Can I fix it?'",
+   "search: ['I made a mistake in the return I already filed. Can I fix it?', 'revision of return of income correction of mistake section 114(6)'] -> ['ordinance-0756', 'ordinance-0665', 'ordinance-0396', 'ordinance-0397', 'ordinance-0399', 'ordinance-0398', 'ordinance-0757', 'ordinance-0420']",
+   "grade: relevant=['ordinance-0396', 'ordinance-0397', 'ordinance-0399', 'ordinance-0398', 'ordinance-0756', 'ordinance-0757', 'ordinance-0395'], sufficient=True",
+   "check: ok",
+   "prove: 4 of 6 sentences have a quote in the documents",
+   "finish: ['ordinance-0396', 'ordinance-0397', 'ordinance-0399', 'ordinance-0398']"
+  ],
+  "seconds": 7.9,
+  "cost_usd": 0.02554
+ },
+ {
+  "system": "agent",
+  "id": "F03",
+  "type": "rules",
+  "language": "english",
+  "question": "I own a 1300cc car but my salary is below the tax limit. Do I still have to file a return?",
+  "gold": "Yes. Owning a motor vehicle above 1000 CC means a return must be filed.",
+  "answer": "Yes, you still have to file a return because you own a motor vehicle with engine capacity above 1000cc, even if your salary is below the tax limit[1].\n\n[1] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 114. Return of income",
+  "verdict": "correct",
+  "reason": "The answer correctly states that owning a car above 1000cc requires filing a return, regardless of salary, and cites the relevant law.",
+  "gold_section_used": true,
+  "outcome": "answered",
+  "answer_language": "english",
+  "sources": [
+   "ordinance-0392 Section 114. Return of income"
+  ],
+  "trace": [
+   "route: rules, english, 'I own a 1300cc car but my salary is below the tax limit. Do I still have to file a return?'",
+   "search: ['I own a 1300cc car but my salary is below the tax limit. Do I still have to file a return?', 'persons required to furnish a return of income owner of motor vehicle 1300cc'] -> ['ordinance-0236', 'ordinance-0414', 'ordinance-0407', 'ordinance-0393', 'ordinance-0392', 'rate-card-2027-0027', 'ordinance-0895', 'ordinance-0391']",
+   "grade: relevant=['ordinance-0392', 'ordinance-0391', 'ordinance-0393'], sufficient=True",
+   "check: ok",
+   "prove: 1 of 1 sentences have a quote in the documents",
+   "finish: ['ordinance-0392']"
+  ],
+  "seconds": 6.7,
+  "cost_usd": 0.015084
+ },
+ {
+  "system": "agent",
+  "id": "F04",
+  "type": "rules",
+  "language": "english",
+  "question": "How much of my donations counts towards the tax credit?",
+  "gold": "Donations up to 30% of taxable income for the year (15% if given to an associate).",
+  "answer": "You can claim a tax credit for donations made to approved entities listed in the law, up to the lesser of: the total amount you donated in the year (including the fair market value of any property given), or 30% of your taxable income for the year[1][2].\n\nIf you donate to an associate, the limit is 15% of your taxable income for the year[2]. Only cash donations made by crossed cheque are counted[2].\n\n[1] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 61. Charitable donations\n[2] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 61. Charitable donations",
+  "verdict": "correct",
+  "reason": "The answer correctly states the 30% and 15% limits, specifies approved entities, and mentions the requirement for crossed cheque, with no contradictions.",
+  "gold_section_used": true,
+  "outcome": "answered",
+  "answer_language": "english",
+  "sources": [
+   "ordinance-0212 Section 61. Charitable donations",
+   "ordinance-0213 Section 61. Charitable donations"
+  ],
+  "trace": [
+   "route: rules, english, 'How much of my donations counts towards the tax credit?'",
+   "search: ['How much of my donations counts towards the tax credit?', 'charitable donations tax credit'] -> ['ordinance-0319', 'ordinance-0321', 'ordinance-0212', 'ordinance-0318', 'ordinance-0213', 'ordinance-0214', 'ordinance-0226', 'ordinance-0317']",
+   "grade: relevant=['ordinance-0212', 'ordinance-0213', 'ordinance-0214'], sufficient=True",
+   "check: incomplete: The answer omits the requirement that donations must be made to approved entities listed in the law.",
+   "check: incomplete: The answer omits the requirement that the donation must be to an approved entity and does not mention the need for approval under section 100C or the Thirteenth Schedule.",
+   "prove: 3 of 3 sentences have a quote in the documents",
+   "finish: ['ordinance-0212', 'ordinance-0213']"
+  ],
+  "seconds": 9.4,
+  "cost_usd": 0.02103
+ },
+ {
+  "system": "agent",
+  "id": "F05",
+  "type": "rules",
+  "language": "english",
+  "question": "Does my employer have to cut tax from my pay every month?",
+  "gold": "Yes. The employer must deduct tax each time salary is paid, at the employee's average rate on the estimated yearly salary.",
+  "answer": "Yes, your employer must deduct tax from your salary at the time of payment, based on your estimated taxable income for the year[1].\n\nIf you are a former employee receiving pension income below the age of seventy years and your pension exceeds ten million rupees in a tax year, tax must be deducted from the amount over ten million rupees[2].\n\n[1] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 149. Salary\n[2] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 149. Salary",
+  "verdict": "correct",
+  "reason": "The answer correctly states that employers must deduct tax from salary based on estimated yearly income, and does not contradict the required information.",
+  "gold_section_used": true,
+  "outcome": "answered",
+  "answer_language": "english",
+  "sources": [
+   "ordinance-0535 Section 149. Salary",
+   "ordinance-0536 Section 149. Salary"
+  ],
+  "trace": [
+   "route: rules, english, 'Does my employer have to deduct tax from my salary every month?'",
+   "search: ['Does my employer have to deduct tax from my salary every month?', 'deduction of tax from salary by the employer section 149'] -> ['ordinance-0535', 'ordinance-0076', 'ordinance-0079', 'ordinance-0078', 'ordinance-0084', 'ordinance-0077', 'ordinance-0082', 'ordinance-0080']",
+   "grade: relevant=['ordinance-0535', 'ordinance-0536'], sufficient=True",
+   "check: incomplete: The answer omits the exception for pensioners receiving over ten million rupees in pension income.",
+   "check: incomplete: It omits that tax is deducted after adjusting for tax withheld under other heads and tax credits, and does not mention exceptions or adjustments for excess/deficiency.",
+   "prove: 2 of 2 sentences have a quote in the documents",
+   "finish: ['ordinance-0535', 'ordinance-0536']"
+  ],
+  "seconds": 9.6,
+  "cost_usd": 0.018514
+ },
+ {
+  "system": "agent",
+  "id": "F06",
+  "type": "rules",
+  "language": "roman_urdu",
+  "question": "Refund ki application par FBR ko kitne din mein faisla karna hota hai?",
+  "gold": "Within 60 days of receiving the refund application.",
+  "answer": "FBR ko refund application milne ke 60 din ke andar likhit faisla sunana hota hai, lekin faisla sunane se pehle taxpayer ko sunne ka mauqa diya jata hai [1].\n\n[1] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 170. Refunds",
+  "verdict": "correct",
+  "reason": "The answer correctly states the 60-day period and adds accurate detail about the taxpayer's right to be heard, which is not contradictory.",
+  "gold_section_used": true,
+  "outcome": "answered",
+  "answer_language": "roman_urdu",
+  "sources": [
+   "ordinance-0611 Section 170. Refunds"
+  ],
+  "trace": [
+   "route: rules, roman_urdu, 'Within how many days must the FBR decide on a refund application?'",
+   "search: ['Within how many days must the FBR decide on a refund application?', 'refunds time limit for decision on refund application section 170'] -> ['ordinance-0611', 'ordinance-0614', 'ordinance-0610', 'ordinance-0613', 'ordinance-0612', 'ordinance-0615', 'ordinance-0417', 'ordinance-0418']",
+   "grade: relevant=['ordinance-0611', 'ordinance-0610'], sufficient=True",
+   "check: incomplete: The answer omits that the taxpayer must be given an opportunity of being heard before the decision.",
+   "check: ok",
+   "prove: 1 of 1 sentences have a quote in the documents",
+   "finish: ['ordinance-0611']"
+  ],
+  "seconds": 9.3,
+  "cost_usd": 0.016974
+ },
+ {
+  "system": "agent",
+  "id": "F07",
+  "type": "rules",
+  "language": "roman_urdu",
+  "question": "Mere paas 2200 square feet ka flat hai, kya mujhe return file karni paregi?",
+  "gold": "Yes. Owning a flat of 2,000 square feet or more in a rating area means a return must be filed.",
+  "answer": "Agar aap ke paas 2200 square feet ka flat hai jo rating area mein hai, to aap ko tax return file karna zaroori hai[1][2]. \n\nLekin agar aap widow, 25 saal se kam umar ke yateem, disabled person, ya non-resident hain (sirf property ki ownership ki wajah se), to aap ko sirf is wajah se return file karna zaroori nahi hai[3].\n\n[1] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 114. Return of income\n[2] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 114. Return of income\n[3] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 115. Persons not required to furnish a return of income",
+  "verdict": "correct",
+  "reason": "The answer correctly states that owning a 2200 sq ft flat in a rating area requires filing a return and also mentions valid exceptions, with no incorrect information.",
+  "gold_section_used": true,
+  "outcome": "answered",
+  "answer_language": "roman_urdu",
+  "sources": [
+   "ordinance-0392 Section 114. Return of income",
+   "ordinance-0391 Section 114. Return of income",
+   "ordinance-0407 Section 115. Persons not required to furnish a return of income"
+  ],
+  "trace": [
+   "route: rules, roman_urdu, 'I have a 2200 square feet flat, do I have to file a tax return?'",
+   "search: ['I have a 2200 square feet flat, do I have to file a tax return?', 'persons required to furnish a return of income owner of immovable property flat'] -> ['ordinance-0392', 'ordinance-0391', 'ordinance-0407', 'ordinance-0393', 'ordinance-0402', 'ordinance-0670', 'ordinance-0236', 'ordinance-0415']",
+   "grade: relevant=['ordinance-0392', 'ordinance-0391', 'ordinance-0407', 'ordinance-0393'], sufficient=True",
+   "check: ok",
+   "prove: 2 of 2 sentences have a quote in the documents",
+   "finish: ['ordinance-0392', 'ordinance-0391', 'ordinance-0407']"
+  ],
+  "seconds": 6.4,
+  "cost_usd": 0.016976
+ },
+ {
+  "system": "agent",
+  "id": "F08",
+  "type": "rules",
+  "language": "roman_urdu",
+  "question": "Kya mere overtime aur bonus par bhi tax lagta hai?",
+  "gold": "Yes. Overtime and bonus are part of salary and are taxed.",
+  "answer": "Haan, aap ke overtime aur bonus dono par tax lagta hai, kyun ke yeh salary ka hissa hain aur taxable hain[1]. Koi exception ya limit passages mein nahi di gayi[1].\n\n[1] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 12. Salary",
+  "verdict": "correct",
+  "reason": "The answer correctly states that overtime and bonus are taxable as part of salary and cites the relevant law.",
+  "gold_section_used": true,
+  "outcome": "answered",
+  "answer_language": "roman_urdu",
+  "sources": [
+   "ordinance-0076 Section 12. Salary"
+  ],
+  "trace": [
+   "route: rules, roman_urdu, 'Is tax also applied to my overtime and bonus?'",
+   "search: ['Is tax also applied to my overtime and bonus?', 'overtime salary exemption Second Schedule exemptions from total income', 'bonus salary exemption Second Schedule exemptions from total income'] -> ['ordinance-0076', 'ordinance-0828', 'ordinance-0907', 'ordinance-0181', 'ordinance-0926', 'ordinance-0940', 'ordinance-0941', 'ordinance-0923']",
+   "grade: relevant=['ordinance-0076', 'ordinance-0077'], sufficient=True",
+   "check: ok",
+   "prove: 2 of 2 sentences have a quote in the documents",
+   "finish: ['ordinance-0076']"
+  ],
+  "seconds": 6.5,
+  "cost_usd": 0.012922
+ },
+ {
+  "system": "agent",
+  "id": "F09",
+  "type": "rules",
+  "language": "urdu",
+  "question": "میں نے گوشوارہ جمع کرا دیا ہے مگر اس میں غلطی ہے، کیا میں اسے درست کر سکتا ہوں؟",
+  "gold": "Yes, by filing a revised return with the reasons in writing. The Commissioner's approval is not needed within 60 days of filing the return.",
+  "answer": "آپ اپنی جمع کروائی گئی ٹیکس ریٹرن میں غلطی یا کمی کو درست کرنے کے لیے ریvised ریٹرن جمع کروا سکتے ہیں، بشرطیکہ آپ اس کے ساتھ درست شدہ اکاؤنٹس اور غلطی کی وجوہات بھی جمع کروائیں[1][2]۔  \nاگر آپ ریٹرن فائل کرنے کے ساٹھ دن کے اندر ریvised ریٹرن جمع کرواتے ہیں تو کمشنر کی منظوری درکار نہیں ہوگی[2]۔  \nاگر ساٹھ دن گزر جائیں اور کمشنر نے منظوری نہ دی ہو تو منظوری خودبخود تصور ہوگی[2][3]۔  \nاگر آپ نے کم آمدن یا زیادہ نقصان ظاہر کیا ہے تو ریvised ریٹرن کو درست تصور نہیں کیا جائے گا[2]۔  \nاگر آپ ازخود ریvised ریٹرن جمع کرواتے ہیں اور بقایا ٹیکس اور سرچارج جمع کروا دیتے ہیں تو آپ پر کوئی جرمانہ نہیں لگے گا، بشرطیکہ نوٹس موصول ہونے سے پہلے ایسا کریں[3]۔  \nاگر آپ کو نوٹس ملنے کے بعد ریvised ریٹرن جمع کرواتے ہیں تو آپ کو بقایا ٹیکس، سرچارج اور جرمانے کا پچاس فیصد جمع کروانا ہوگا[4]۔\n\n[1] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 114. Return of income\n[2] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 114. Return of income\n[3] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 114. Return of income\n[4] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 114. Return of income",
+  "verdict": "correct",
+  "reason": "The answer correctly explains that a revised return can be filed within 60 days without Commissioner's approval and mentions the need to provide reasons, matching the requirements.",
+  "gold_section_used": true,
+  "outcome": "answered",
+  "answer_language": "urdu",
+  "sources": [
+   "ordinance-0396 Section 114. Return of income",
+   "ordinance-0397 Section 114. Return of income",
+   "ordinance-0398 Section 114. Return of income",
+   "ordinance-0399 Section 114. Return of income"
+  ],
+  "trace": [
+   "route: rules, urdu, 'I have already submitted my tax return, but there is a mistake in it. Can I correct it?'",
+   "search: ['I have already submitted my tax return, but there is a mistake in it. Can I correct it?', 'revision of return of income correction of errors section 114(6)'] -> ['ordinance-0420', 'ordinance-0423', 'ordinance-0396', 'ordinance-0397', 'ordinance-0398', 'ordinance-0399', 'ordinance-0737', 'ordinance-0410']",
+   "grade: relevant=['ordinance-0396', 'ordinance-0397', 'ordinance-0398', 'ordinance-0399', 'ordinance-0395'], sufficient=True",
+   "check: ok",
+   "prove: 6 of 6 sentences have a quote in the documents",
+   "finish: ['ordinance-0396', 'ordinance-0397', 'ordinance-0398', 'ordinance-0399']"
+  ],
+  "seconds": 8.7,
+  "cost_usd": 0.024072
+ },
+ {
+  "system": "agent",
+  "id": "F10",
+  "type": "rules",
+  "language": "urdu",
+  "question": "اگر میں بیماری کی وجہ سے وقت پر گوشوارہ جمع نہ کرا سکوں تو کیا کروں؟",
+  "gold": "Apply in writing to the Commissioner for an extension, by the due date for the return, because of absence from Pakistan, sickness or another reasonable cause.",
+  "answer": "اگر آپ بیماری کی وجہ سے وقت پر ٹیکس ریٹرن جمع نہیں کرا سکتے تو آپ کمشنر کو درخواست دے سکتے ہیں کہ ریٹرن جمع کرانے کے لیے وقت میں توسیع دی جائے۔[1] یہ درخواست آپ کو ریٹرن جمع کرانے کی آخری تاریخ تک دینا ہوگی۔[1] کمشنر اگر مطمئن ہو کہ آپ بیماری یا کسی اور معقول وجہ سے ریٹرن وقت پر جمع نہیں کرا سکتے تو وہ تحریری طور پر وقت میں توسیع دے سکتا ہے۔[1] یہ توسیع عام طور پر پندرہ دن سے زیادہ نہیں ہوگی، سوائے اس کے کہ کوئی غیر معمولی حالات ہوں تو زیادہ توسیع بھی دی جا سکتی ہے۔[2]\n\n[1] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 119. Extension of time for furnishing returns and other documents\n[2] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 119. Extension of time for furnishing returns and other documents",
+  "verdict": "correct",
+  "reason": "The answer correctly explains the process of applying to the Commissioner for an extension due to sickness, mentions the need to apply by the due date, and provides accurate details about the extension period.",
+  "gold_section_used": true,
+  "outcome": "answered",
+  "answer_language": "urdu",
+  "sources": [
+   "ordinance-0417 Section 119. Extension of time for furnishing returns and other documents",
+   "ordinance-0418 Section 119. Extension of time for furnishing returns and other documents"
+  ],
+  "trace": [
+   "route: rules, urdu, 'If I am unable to file my tax return on time due to illness, what should I do?'",
+   "search: ['If I am unable to file my tax return on time due to illness, what should I do?', 'extension of time for furnishing returns illness', 'return not filed within due date penalty'] -> ['ordinance-0665', 'ordinance-0417', 'ordinance-0418', 'ordinance-1167', 'ordinance-0416', 'ordinance-0666', 'ordinance-0415', 'ordinance-0414']",
+   "grade: relevant=['ordinance-0417', 'ordinance-0418', 'ordinance-1167', 'ordinance-1168'], sufficient=True",
+   "check: ok",
+   "prove: 4 of 4 sentences have a quote in the documents",
+   "finish: ['ordinance-0417', 'ordinance-0418']"
+  ],
+  "seconds": 7.7,
+  "cost_usd": 0.018412
+ },
+ {
+  "system": "agent",
+  "id": "F11",
+  "type": "rules",
+  "language": "urdu",
+  "question": "اگر کمشنر میری ریفنڈ کی درخواست پر فیصلہ نہ کرے تو میں کیا کر سکتا ہوں؟",
+  "gold": "File an appeal if the Commissioner has not decided within 60 days of receiving the application.",
+  "answer": "اگر کمشنر ساٹھ دن کے اندر آپ کی ریفنڈ درخواست پر فیصلہ نہیں کرتا تو آپ اس کے خلاف اپیل کر سکتے ہیں۔[1][2]\n\n[1] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 170. Refunds\n[2] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 127. Appeal to the Commissioner (Appeals)",
+  "verdict": "correct",
+  "reason": "The answer correctly states that an appeal can be filed if the Commissioner does not decide within 60 days, and cites the relevant law.",
+  "gold_section_used": true,
+  "outcome": "answered",
+  "answer_language": "urdu",
+  "sources": [
+   "ordinance-0611 Section 170. Refunds",
+   "ordinance-0450 Section 127. Appeal to the Commissioner (Appeals)"
+  ],
+  "trace": [
+   "route: rules, urdu, 'If the Commissioner does not decide on my refund application, what can I do?'",
+   "search: ['If the Commissioner does not decide on my refund application, what can I do?', 'refunds delay application for refund section 170'] -> ['ordinance-0611', 'ordinance-0610', 'ordinance-0614', 'ordinance-0613', 'ordinance-0612', 'ordinance-0470', 'ordinance-0666', 'ordinance-0450']",
+   "grade: relevant=['ordinance-0611', 'ordinance-0450', 'ordinance-0610', 'ordinance-0451'], sufficient=True",
+   "check: ok",
+   "prove: 1 of 1 sentences have a quote in the documents",
+   "finish: ['ordinance-0611', 'ordinance-0450']"
+  ],
+  "seconds": 6.1,
+  "cost_usd": 0.01605
+ },
+ {
+  "system": "agent",
+  "id": "H01",
+  "type": "rules",
+  "language": "english",
+  "question": "How much tax is cut from the profit on my savings account?",
+  "gold": "20% for a filer (on the Active Taxpayers List) and 40% for a non-filer, on profit paid by a bank.",
+  "answer": "The tax deducted from the profit on your savings account is 20% if you are a filer (on the Active Taxpayers List), and 40% if you are a non-filer (not on the list)[2].\n\n[2] FBR Withholding Tax Rate Card (Finance Act 2026), 151 Profit on Debt (bank profit or interest on savings and deposits)",
+  "verdict": "correct",
+  "reason": "The answer correctly states the 20% rate for filers and 40% for non-filers, and specifies it applies to profit on savings accounts.",
+  "gold_section_used": true,
+  "outcome": "answered",
+  "answer_language": "english",
+  "sources": [
+   "rate-card-2027-0006 151 Profit on Debt (bank profit or interest on savings and deposits)"
+  ],
+  "trace": [
+   "route: rules, english, 'How much tax is deducted from the profit on my savings account?'",
+   "search: ['How much tax is deducted from the profit on my savings account?', 'deduction of tax profit on debt section 151'] -> ['ordinance-0539', 'ordinance-0945', 'ordinance-0541', 'ordinance-0062', 'ordinance-0946', 'ordinance-0875', 'rate-card-2027-0006', 'ordinance-0855']",
+   "grade: relevant=['ordinance-0875', 'rate-card-2027-0006'], sufficient=True",
+   "check: ok",
+   "prove: 1 of 1 sentences have a quote in the documents",
+   "finish: ['rate-card-2027-0006']"
+  ],
+  "seconds": 6.2,
+  "cost_usd": 0.011876
+ },
+ {
+  "system": "agent",
+  "id": "H02",
+  "type": "rules",
+  "language": "english",
+  "question": "My company gave me an interest-free loan of Rs 800,000. Is it taxed?",
+  "gold": "No. The benefit of an employer's loan is taxed only when the loan is above Rs 1 million.",
+  "answer": "No, an interest-free loan from your employer up to Rs 1,000,000 is not taxed for a salaried person[1].\n\n[1] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 13. Value of perquisites",
+  "verdict": "correct",
+  "reason": "The answer correctly states that an interest-free loan up to Rs 1,000,000 is not taxed, matching the required explanation.",
+  "gold_section_used": true,
+  "outcome": "answered",
+  "answer_language": "english",
+  "sources": [
+   "ordinance-0083 Section 13. Value of perquisites"
+  ],
+  "trace": [
+   "route: rules, english, 'My company gave me an interest-free loan of Rs 800,000. Is it taxed?'",
+   "search: ['My company gave me an interest-free loan of Rs 800,000. Is it taxed?', 'interest-free loan from employer value of perquisites Section 13', 'interest-free loan from employer exemption Second Schedule'] -> ['ordinance-0083', 'ordinance-0218', 'ordinance-0081', 'ordinance-0940', 'ordinance-0939', 'ordinance-0082', 'ordinance-1068', 'ordinance-1004']",
+   "grade: relevant=['ordinance-0083', 'ordinance-0082', 'ordinance-0084', 'ordinance-0081'], sufficient=True",
+   "check: ok",
+   "prove: 1 of 1 sentences have a quote in the documents",
+   "finish: ['ordinance-0083']"
+  ],
+  "seconds": 6.0,
+  "cost_usd": 0.015812
+ },
+ {
+  "system": "agent",
+  "id": "H03",
+  "type": "rules",
+  "language": "english",
+  "question": "I have a bank account abroad with 150,000 dollars. Do I have to report anything extra?",
+  "gold": "Yes. A resident individual with foreign assets of US$ 100,000 or more must file a foreign income and assets statement.",
+  "answer": "Yes, as a resident salaried individual with foreign assets valued at more than 100,000 US dollars, you must file a foreign income and assets statement giving details of your total foreign assets and liabilities, any foreign assets transferred during the tax year, and particulars of foreign income and related expenditure[1].\n\nThis statement must be submitted in the prescribed form and manner along with your return of income[1][3].\n\n[1] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 116A. Foreign income and assets statement\n[3] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 114. Return of income",
+  "verdict": "correct",
+  "reason": "The answer correctly states the reporting requirement, threshold, and references the relevant law, with no contradictions.",
+  "gold_section_used": true,
+  "outcome": "answered",
+  "answer_language": "english",
+  "sources": [
+   "ordinance-0411 Section 116A. Foreign income and assets statement",
+   "ordinance-0394 Section 114. Return of income"
+  ],
+  "trace": [
+   "route: rules, english, 'I have a bank account abroad with 150,000 dollars. Do I have to report anything extra?'",
+   "search: ['I have a bank account abroad with 150,000 dollars. Do I have to report anything extra?', 'foreign income and assets statement section 116A', 'wealth statement section 116'] -> ['ordinance-0411', 'ordinance-0925', 'ordinance-0412', 'ordinance-0409', 'ordinance-0410', 'ordinance-0408', 'ordinance-0394', 'ordinance-0405']",
+   "grade: relevant=['ordinance-0411', 'ordinance-0412', 'ordinance-0394', 'ordinance-0393', 'ordinance-0395'], sufficient=True",
+   "check: ok",
+   "prove: 2 of 2 sentences have a quote in the documents",
+   "finish: ['ordinance-0411', 'ordinance-0394']"
+  ],
+  "seconds": 7.4,
+  "cost_usd": 0.01779
+ },
+ {
+  "system": "agent",
+  "id": "H04",
+  "type": "rules",
+  "language": "english",
+  "question": "What happens if I don't submit my wealth statement?",
+  "gold": "A penalty of 0.1% of the taxable income per week or Rs 100,000, whichever is higher.",
+  "answer": "If you do not submit your wealth statement, you must pay a penalty of 0.1% of your taxable income per week of default or Rs 100,000 per week, whichever is higher[1]. If you still do not submit it after being convicted by a court and without reasonable excuse, you may face a further fine up to Rs 50,000 or imprisonment for up to two years, or both[2].\n\n[1] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 182. Offences and penalties, table: late return and wealth statement (S. Nos. 1, 1AA, 1AAA)\n[2] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 191. Prosecution for non",
+  "verdict": "correct",
+  "reason": "The assistant correctly states the penalty as 0.1% of taxable income per week or Rs 100,000 per week, whichever is higher, and adds accurate extra detail about further penalties.",
+  "gold_section_used": true,
+  "outcome": "answered",
+  "answer_language": "english",
+  "sources": [
+   "ordinance-1167 Section 182. Offences and penalties, table: late return and wealth statement (S. Nos. 1, 1AA, 1AAA)",
+   "ordinance-0669 Section 191. Prosecution for non"
+  ],
+  "trace": [
+   "route: rules, english, \"What happens if I don't submit my wealth statement?\"",
+   "search: [\"What happens if I don't submit my wealth statement?\", 'wealth statement penalty for not furnishing section 116', 'offences and penalties failure to furnish wealth statement section 182'] -> ['ordinance-0409', 'ordinance-0410', 'ordinance-1167', 'ordinance-1168', 'ordinance-0408', 'ordinance-0669', 'ordinance-0415', 'ordinance-0417']",
+   "grade: relevant=['ordinance-1167', 'ordinance-0669', 'ordinance-1168', 'ordinance-0668'], sufficient=True",
+   "check: incomplete: The answer omits that the penalty is per week of default and does not mention the minimum penalty applies per week; also, it does not mention that the penalty is whichever is higher between 0.1% of taxable income per week or Rs 100,000 per week.",
+   "check: incomplete: The answer omits that the penalty is per week of default and does not mention possible prosecution for non-compliance under section 191(1) (fine or imprisonment up to one year).",
+   "prove: 2 of 2 sentences have a quote in the documents",
+   "finish: ['ordinance-1167', 'ordinance-0669']"
+  ],
+  "seconds": 9.8,
+  "cost_usd": 0.02202
+ },
+ {
+  "system": "agent",
+  "id": "H05",
+  "type": "rules",
+  "language": "english",
+  "question": "My employer pays my electricity bill at home. Is that taxed?",
+  "gold": "Yes. The fair market value of utilities provided by the employer, less anything the employee pays, is added to salary.",
+  "answer": "Yes, if your employer pays your electricity bill at home, the fair market value of the electricity provided is included in your taxable salary, reduced by any payment you make for the utilities[5].\n\n[5] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 13. Value of perquisites",
+  "verdict": "correct",
+  "reason": "The answer correctly states that the fair market value of the electricity paid by the employer is taxable, less any payment by the employee, and cites the relevant law.",
+  "gold_section_used": true,
+  "outcome": "answered",
+  "answer_language": "english",
+  "sources": [
+   "ordinance-0082 Section 13. Value of perquisites"
+  ],
+  "trace": [
+   "route: rules, english, 'My employer pays my electricity bill at home. Is that taxed?'",
+   "search: ['My employer pays my electricity bill at home. Is that taxed?', 'perquisites paid by employer salary section 13', 'exemption electricity bill paid by employer Second Schedule'] -> ['ordinance-0809', 'ordinance-0896', 'ordinance-0081', 'ordinance-0085', 'ordinance-0962', 'ordinance-0939', 'ordinance-0084', 'ordinance-0079']",
+   "grade: relevant=['ordinance-0081', 'ordinance-0085', 'ordinance-0084', 'ordinance-0079', 'ordinance-0082', 'ordinance-0083', 'ordinance-0078', 'ordinance-0080'], sufficient=True",
+   "check: ok",
+   "prove: 1 of 1 sentences have a quote in the documents",
+   "finish: ['ordinance-0082']"
+  ],
+  "seconds": 7.2,
+  "cost_usd": 0.022688
+ },
+ {
+  "system": "agent",
+  "id": "H06",
+  "type": "rules",
+  "language": "english",
+  "question": "Can other people see what I wrote in my tax return?",
+  "gold": "No. The particulars in a return are confidential and a public servant may not disclose them, apart from exceptions in the law.",
+  "answer": "No, the information you provide in your tax return is confidential and cannot be disclosed by a public servant except as allowed by the law[4]. \n\nThere are exceptions where your information may be shared with certain authorities or for specific purposes, such as with tax authorities, auditors, courts in certain cases, government departments for tax or investigation purposes, anonymized data for research or policy analysis, or as required under agreements with other countries[1][3][5][6][7][8][9].\n\n[1] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 216. Disclosure of information by a public servant\n[3] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 216. Disclosure of information by a public servant\n[4] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 216. Disclosure of information by a public servant\n[5] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 216. Disclosure of information by a public servant\n[6] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 216. Disclosure of information by a public servant\n[7] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 216. Disclosure of information by a public servant\n[8] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 216. Disclosure of information by a public servant\n[9] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 216. Disclosure of information by a public servant",
+  "verdict": "correct",
+  "reason": "The answer correctly states that tax return information is confidential and only disclosed under legal exceptions, matching the requirements.",
+  "gold_section_used": true,
+  "outcome": "answered",
+  "answer_language": "english",
+  "sources": [
+   "ordinance-0742 Section 216. Disclosure of information by a public servant",
+   "ordinance-0745 Section 216. Disclosure of information by a public servant",
+   "ordinance-0740 Section 216. Disclosure of information by a public servant",
+   "ordinance-0748 Section 216. Disclosure of information by a public servant",
+   "ordinance-0743 Section 216. Disclosure of information by a public servant",
+   "ordinance-0744 Section 216. Disclosure of information by a public servant",
+   "ordinance-0746 Section 216. Disclosure of information by a public servant",
+   "ordinance-0747 Section 216. Disclosure of information by a public servant"
+  ],
+  "trace": [
+   "route: rules, english, 'Can other people see what I wrote in my tax return?'",
+   "search: ['Can other people see what I wrote in my tax return?', 'confidentiality of tax returns access to information'] -> ['ordinance-1137', 'ordinance-0742', 'ordinance-0741', 'ordinance-0745', 'ordinance-0642', 'ordinance-0740', 'ordinance-0748', 'ordinance-0631']",
+   "grade: relevant=['ordinance-0742', 'ordinance-0741', 'ordinance-0745', 'ordinance-0740', 'ordinance-0748', 'ordinance-0743', 'ordinance-0744', 'ordinance-0746', 'ordinance-0747', 'ordinance-0749'], sufficient=True",
+   "check: ok",
+   "prove: 2 of 2 sentences have a quote in the documents",
+   "finish: ['ordinance-0742', 'ordinance-0745', 'ordinance-0740', 'ordinance-0748', 'ordinance-0743', 'ordinance-0744', 'ordinance-0746', 'ordinance-0747']"
+  ],
+  "seconds": 8.8,
+  "cost_usd": 0.025252
+ },
+ {
+  "system": "agent",
+  "id": "H07",
+  "type": "rules",
+  "language": "roman_urdu",
+  "question": "Main 1000cc ki nayi gaari register karwaun to kitna advance tax lagega?",
+  "gold": "For 851cc to 1000cc: 1% of the value for a filer, 3% for a non-filer.",
+  "answer": "Agar aap aik nayi 1000cc car register karte hain, to aam taur par aap ko us ki value ka 1% advance tax dena hoga[1][2]. \n\nLekin agar yeh car pehle kisi ne local manufacturer se khareed kar bech di hai aur ab aap usay register kar rahe hain, to aap ko Rs. 100,000 advance tax dena hoga[3][4]. \n\nYeh tax registration ke waqt Excise and Taxation Department collect karegi, aur car ki value invoice value hogi jismein tamam duties aur taxes shamil hain[1][2].\n\n[1] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 231B. Advance tax on [ ] motor vehicles\n[2] Income Tax Ordinance 2001 (amended up to 30.06.2026), First Schedule – Part IV, Division VII\n[3] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 231B. Advance tax on [ ] motor vehicles\n[4] Income Tax Ordinance 2001 (amended up to 30.06.2026), First Schedule – Part IV, Division VII",
+  "verdict": "partial",
+  "reason": "The answer correctly states the 1% advance tax for a new 1000cc car but omits the 3% rate for non-filers, which is a key fact.",
+  "gold_section_used": false,
+  "outcome": "answered",
+  "answer_language": "roman_urdu",
+  "sources": [
+   "ordinance-0802 Section 231B. Advance tax on [ ] motor vehicles",
+   "ordinance-0898 First Schedule – Part IV, Division VII",
+   "ordinance-0803 Section 231B. Advance tax on [ ] motor vehicles",
+   "ordinance-0899 First Schedule – Part IV, Division VII"
+  ],
+  "trace": [
+   "route: rules, roman_urdu, 'If I register a new 1000cc car, how much advance tax will I have to pay?'",
+   "search: ['If I register a new 1000cc car, how much advance tax will I have to pay?', 'advance tax registration of motor vehicle rate'] -> ['ordinance-0803', 'ordinance-0529', 'ordinance-0802', 'rate-card-2027-0027', 'ordinance-0898', 'ordinance-0804', 'ordinance-0808', 'ordinance-0894']",
+   "grade: relevant=['ordinance-0803', 'ordinance-0802', 'ordinance-0898', 'ordinance-0804', 'ordinance-0899'], sufficient=False",
+   "rewrite: \"Advance tax under section 231B of the Income Tax Ordinance, 2001 on registration of a new motor vehicle with engine capacity not exceeding 1000cc for persons on the active taxpayers' list and those not on the active taxpayers' list.\"",
+   "search: [\"Advance tax under section 231B of the Income Tax Ordinance, 2001 on registration of a new motor vehicle with engine capacity not exceeding 1000cc for persons on the active taxpayers' list and those not on the active taxpayers' list.\"] -> ['ordinance-0802', 'ordinance-0804', 'ordinance-0808', 'ordinance-0316', 'rate-card-2027-0027', 'rate-card-2027-0028', 'ordinance-0899', 'ordinance-0803', 'ordinance-0532', 'ordinance-0531', 'ordinance-0534']",
+   "grade: relevant=['ordinance-0802', 'ordinance-0898', 'ordinance-0803', 'ordinance-0899'], sufficient=True",
+   "check: incomplete: The answer omits that if the car is sold prior to registration, a fixed tax of Rs. 100,000 applies instead of 1% of value.",
+   "check: incomplete: The answer does not mention the exception if advance tax was already collected at sale by the manufacturer, which would exempt the buyer at registration.",
+   "prove: 3 of 3 sentences have a quote in the documents",
+   "finish: ['ordinance-0802', 'ordinance-0898', 'ordinance-0803', 'ordinance-0899']"
+  ],
+  "seconds": 12.2,
+  "cost_usd": 0.036478
+ },
+ {
+  "system": "agent",
+  "id": "H08",
+  "type": "rules",
+  "language": "roman_urdu",
+  "question": "Main ne kayi saal se return file nahi ki, FBR kitne purane saalon ka notice bhej sakta hai?",
+  "gold": "The last five completed tax years, or the last ten if no return was filed for any of the last five.",
+  "answer": "Agar aap ne pichle paanch mukammal tax saalon ka return file nahi kiya, to FBR aap ko notice bhej sakta hai ke aap pichle paanch saalon ke liye return file karein[1]. Lekin agar aap ne in paanch saalon me se kisi bhi saal ka return file nahi kiya, to FBR aap ko notice bhej sakta hai ke aap pichle das mukammal tax saalon ke liye return file karein[1].\n\n[1] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 114. Return of income",
+  "verdict": "correct",
+  "reason": "The answer correctly explains that FBR can issue notices for the last five years, or ten years if no return was filed in any of the last five, matching the legal requirement.",
+  "gold_section_used": true,
+  "outcome": "answered",
+  "answer_language": "roman_urdu",
+  "sources": [
+   "ordinance-0395 Section 114. Return of income"
+  ],
+  "trace": [
+   "route: rules, roman_urdu, 'I have not filed my tax return for several years; for how many past years can FBR send me a notice?'",
+   "search: ['I have not filed my tax return for several years; for how many past years can FBR send me a notice?', 'notice for non-filing of return limitation period assessment section 122', 'persons required to furnish a return of income non-filer'] -> ['ordinance-0395', 'fbr-web-0006', 'ordinance-0767', 'ordinance-0432', 'ordinance-0407', 'ordinance-0393', 'ordinance-0402', 'ordinance-0425']",
+   "grade: relevant=['ordinance-0395', 'ordinance-0394', 'ordinance-0396'], sufficient=True",
+   "check: ok",
+   "prove: 2 of 2 sentences have a quote in the documents",
+   "finish: ['ordinance-0395']"
+  ],
+  "seconds": 8.9,
+  "cost_usd": 0.015694
+ },
+ {
+  "system": "agent",
+  "id": "H09",
+  "type": "rules",
+  "language": "roman_urdu",
+  "question": "Kya wealth statement mein biwi ke assets bhi likhne hain?",
+  "gold": "Yes if the spouse is a dependent; otherwise the spouse's assets are not included.",
+  "answer": "Agar aapki wife aap par dependent hai, to aapko unki assets apni wealth statement mein shamil karni hongi[1]. Agar aapki wife dependent nahi hai, to unki assets shamil karna zaroori nahi hai[1].\n\n[1] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 116. Wealth statement",
+  "verdict": "correct",
+  "reason": "The answer correctly states that if the wife is dependent, her assets must be included, and if not, they do not need to be included.",
+  "gold_section_used": true,
+  "outcome": "answered",
+  "answer_language": "roman_urdu",
+  "sources": [
+   "ordinance-0408 Section 116. Wealth statement"
+  ],
+  "trace": [
+   "route: rules, roman_urdu, \"Do I have to include my wife's assets in the wealth statement?\"",
+   "search: [\"Do I have to include my wife's assets in the wealth statement?\", 'wealth statement assets of spouse section 116'] -> ['ordinance-0408', 'fbr-web-0004', 'ordinance-0409', 'ordinance-0410', 'ordinance-0405', 'ordinance-0412', 'ordinance-0411', 'ordinance-1168']",
+   "grade: relevant=['ordinance-0408', 'ordinance-0409', 'ordinance-0410'], sufficient=True",
+   "check: ok",
+   "prove: 2 of 2 sentences have a quote in the documents",
+   "finish: ['ordinance-0408']"
+  ],
+  "seconds": 5.6,
+  "cost_usd": 0.013002
+ },
+ {
+  "system": "agent",
+  "id": "H10",
+  "type": "rules",
+  "language": "roman_urdu",
+  "question": "Company ki gaari main ghar ke kaamon ke liye bhi chalata hoon, kya is par tax hai?",
+  "gold": "Yes. If the employer's vehicle is wholly or partly for private use, a prescribed amount is added to taxable salary.",
+  "answer": "Agar aap ko aap ke employer ne gari di hai jo aap personal istemal ke liye bhi use karte hain, to is per tax lagta hai aur yeh aap ki salary mein shamil kiya jata hai.[1] Is ki calculation ka tareeqa rules ke mutabiq tay hota hai.[1]\n\n[1] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 13. Value of perquisites",
+  "verdict": "correct",
+  "reason": "The answer correctly states that personal use of a company car is taxable and included in salary, and mentions calculation is per rules.",
+  "gold_section_used": true,
+  "outcome": "answered",
+  "answer_language": "roman_urdu",
+  "sources": [
+   "ordinance-0081 Section 13. Value of perquisites"
+  ],
+  "trace": [
+   "route: rules, roman_urdu, 'I use my company car for personal household purposes as well; is there any tax on this?'",
+   "search: ['I use my company car for personal household purposes as well; is there any tax on this?', 'value of perquisites company car personal use salary section 13', 'exemption company car perquisite Second Schedule exemptions from total income'] -> ['ordinance-0081', 'ordinance-0150', 'ordinance-0085', 'ordinance-0907', 'ordinance-0928', 'ordinance-0082', 'ordinance-0084', 'ordinance-0114']",
+   "grade: relevant=['ordinance-0081', 'ordinance-0085', 'ordinance-0082', 'ordinance-0084'], sufficient=True",
+   "check: ok",
+   "prove: 2 of 2 sentences have a quote in the documents",
+   "finish: ['ordinance-0081']"
+  ],
+  "seconds": 7.2,
+  "cost_usd": 0.017234
+ },
+ {
+  "system": "agent",
+  "id": "H11",
+  "type": "rules",
+  "language": "urdu",
+  "question": "کیا مجھے ویلتھ اسٹیٹمنٹ میں اپنے چھوٹے بچوں کے اثاثے بھی دکھانے ہوں گے؟",
+  "gold": "Yes. Assets and liabilities of minor children are included.",
+  "answer": "جی ہاں، اگر آپ کے نابالغ بچے آپ پر ڈیپنڈنٹ ہیں تو آپ کو ان کے اثاثے اپنے ویلتھ اسٹیٹمنٹ میں ظاہر کرنا ہوں گے[1]۔  \nاگر آپ کے نابالغ بچے آپ پر ڈیپنڈنٹ نہیں ہیں تو ان کے اثاثے شامل کرنا ضروری نہیں ہے[1]۔\n\n[1] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 116. Wealth statement",
+  "verdict": "correct",
+  "reason": "The answer correctly states that assets of dependent minor children must be included in the wealth statement, which matches the requirement.",
+  "gold_section_used": true,
+  "outcome": "answered",
+  "answer_language": "urdu",
+  "sources": [
+   "ordinance-0408 Section 116. Wealth statement"
+  ],
+  "trace": [
+   "route: rules, urdu, \"Do I have to declare my minor children's assets in my wealth statement?\"",
+   "search: [\"Do I have to declare my minor children's assets in my wealth statement?\", 'wealth statement assets of minor children section 116'] -> ['ordinance-0408', 'ordinance-0409', 'ordinance-0410', 'ordinance-0405', 'ordinance-0412', 'ordinance-1168', 'ordinance-0406', 'ordinance-0280']",
+   "grade: relevant=['ordinance-0408', 'ordinance-0409', 'ordinance-0410'], sufficient=True",
+   "check: incomplete: The answer omits the condition that only dependent minor children's assets must be declared.",
+   "check: ok",
+   "prove: 2 of 2 sentences have a quote in the documents",
+   "finish: ['ordinance-0408']"
+  ],
+  "seconds": 8.4,
+  "cost_usd": 0.018258
+ },
+ {
+  "system": "agent",
+  "id": "H12",
+  "type": "rules",
+  "language": "urdu",
+  "question": "ایف بی آر نے گوشوارہ جمع کرانے کا نوٹس بھیجا ہے، میرے پاس کتنے دن ہیں؟",
+  "gold": "30 days from the date the notice is served, or another period given in the notice or allowed by the Commissioner.",
+  "answer": "آپ کو ایف بی آر کی طرف سے نوٹس ملنے کے بعد تیس دن کے اندر انکم ٹیکس ریٹرن جمع کروانا ہوگا۔[1]  \nکمشنر نوٹس میں اس مدت کو کم یا زیادہ بھی کر سکتا ہے، یا آپ کو مزید وقت دے سکتا ہے۔[1]\n\n[1] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 114. Return of income",
+  "verdict": "correct",
+  "reason": "The answer correctly states the 30-day period and mentions that the Commissioner can alter this period, matching the requirements.",
+  "gold_section_used": true,
+  "outcome": "answered",
+  "answer_language": "urdu",
+  "sources": [
+   "ordinance-0395 Section 114. Return of income"
+  ],
+  "trace": [
+   "route: rules, urdu, 'FBR has sent me a notice to file my return, how many days do I have?'",
+   "search: ['FBR has sent me a notice to file my return, how many days do I have?', 'extension of time for furnishing returns notice period section 119'] -> ['ordinance-0395', 'fbr-web-0002', 'ordinance-0418', 'ordinance-0417', 'ordinance-0416', 'ordinance-0415', 'ordinance-0402', 'ordinance-0413']",
+   "grade: relevant=['ordinance-0395', 'ordinance-0394', 'ordinance-0396'], sufficient=True",
+   "check: ok",
+   "prove: 2 of 2 sentences have a quote in the documents",
+   "finish: ['ordinance-0395']"
+  ],
+  "seconds": 6.5,
+  "cost_usd": 0.014538
+ },
+ {
+  "system": "agent",
+  "id": "H13",
+  "type": "rules",
+  "language": "urdu",
+  "question": "میں نان فائلر ہوں، بینک میرے منافع پر کتنا ٹیکس کاٹے گا؟",
+  "gold": "40% of the profit on a bank account or deposit.",
+  "answer": "اگر آپ نان فائلر ہیں تو بینک آپ کے منافع پر ۴۰٪ ٹیکس منہا کرے گا۔[1]\n\n[1] FBR Withholding Tax Rate Card (Finance Act 2026), 151 Profit on Debt (bank profit or interest on savings and deposits)",
+  "verdict": "correct",
+  "reason": "The answer correctly states that 40% tax will be deducted for non-filers on bank profit, matching the requirement.",
+  "gold_section_used": true,
+  "outcome": "answered",
+  "answer_language": "urdu",
+  "sources": [
+   "rate-card-2027-0006 151 Profit on Debt (bank profit or interest on savings and deposits)"
+  ],
+  "trace": [
+   "route: rules, urdu, 'I am a non-filer, how much tax will the bank deduct on my profit?'",
+   "search: ['I am a non-filer, how much tax will the bank deduct on my profit?', \"profit on debt tax deduction rate active taxpayers' list\", 'profit on debt exemption Second Schedule'] -> ['ordinance-0136', 'ordinance-0540', 'rate-card-2027-0006', 'ordinance-0357', 'ordinance-1024', 'ordinance-0992', 'ordinance-0062', 'ordinance-0946']",
+   "grade: relevant=['ordinance-0540', 'rate-card-2027-0006', 'ordinance-0539', 'ordinance-0541'], sufficient=True",
+   "check: ok",
+   "prove: 0 of 1 sentences have a quote in the documents",
+   "rewrite: \"What is the rate of tax deduction under section 151 of the Income Tax Ordinance, 2001, on profit on debt paid to persons not on the active taxpayers' list?\"",
+   "search: [\"What is the rate of tax deduction under section 151 of the Income Tax Ordinance, 2001, on profit on debt paid to persons not on the active taxpayers' list?\"] -> ['ordinance-0062', 'ordinance-0541', 'ordinance-0946', 'ordinance-0875', 'ordinance-0855', 'ordinance-0540', 'ordinance-1138', 'ordinance-0357', 'ordinance-0546', 'ordinance-0545', 'ordinance-0544']",
+   "grade: relevant=['rate-card-2027-0006', 'ordinance-1138', 'ordinance-1139'], sufficient=True",
+   "check: ok",
+   "prove: 1 of 1 sentences have a quote in the documents",
+   "finish: ['rate-card-2027-0006']"
+  ],
+  "seconds": 11.7,
+  "cost_usd": 0.0316
+ },
+ {
+  "system": "agent",
+  "id": "H14",
+  "type": "rules",
+  "language": "urdu",
+  "question": "میری ماہانہ تنخواہ پر ٹیکس کمپنی کس حساب سے کاٹتی ہے؟",
+  "gold": "At the employee's average rate of tax on the estimated salary income for the whole tax year.",
+  "answer": "آپ کی ماہانہ تنخواہ سے ٹیکس آپ کی اندازاً سالانہ آمدنی کے حساب سے، مقررہ شرح کے مطابق، ہر ماہ کاٹا جاتا ہے[1][2]۔  \nاگر پہلے سے زیادہ یا کم ٹیکس کٹ گیا ہو، یا کسی مہینے کٹوتی نہ ہوئی ہو، تو اس کی ایڈجسٹمنٹ بھی کی جاتی ہے[1][2]۔\n\n[1] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 149. Salary\n[2] Income Tax Ordinance 2001 (amended up to 30.06.2026), Section 149. Salary",
+  "verdict": "correct",
+  "reason": "The answer correctly explains that tax is deducted monthly based on estimated annual income at the prescribed rate, and mentions adjustment if over/under deducted, matching the required explanation.",
+  "gold_section_used": true,
+  "outcome": "answered",
+  "answer_language": "urdu",
+  "sources": [
+   "ordinance-0535 Section 149. Salary",
+   "ordinance-0537 Section 149. Salary"
+  ],
+  "trace": [
+   "route: rules, urdu, 'On what basis does a company deduct tax from my monthly salary?'",
+   "search: ['On what basis does a company deduct tax from my monthly salary?', 'deduction of tax from salary by the employer section 149'] -> ['ordinance-0076', 'ordinance-0077', 'ordinance-0535', 'ordinance-0079', 'ordinance-0537', 'ordinance-0078', 'ordinance-0536', 'ordinance-0084']",
+   "grade: relevant=['ordinance-0535', 'ordinance-0537', 'ordinance-0536'], sufficient=True",
+   "check: ok",
+   "prove: 2 of 2 sentences have a quote in the documents",
+   "finish: ['ordinance-0535', 'ordinance-0537']"
+  ],
+  "seconds": 6.7,
+  "cost_usd": 0.01582
+ }
+]

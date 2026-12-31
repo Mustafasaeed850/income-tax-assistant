@@ -77,7 +77,7 @@ graph LR
 - The first search uses the user's words, plus one search in the wording of the law for each section the answer needs, because people say "sell my flat" and the Ordinance says "transfer of immovable property". The two best passages of every search are kept.
 - The passages before and after a relevant one in the same section are added, because one rule is often split over two.
 - Every draft is checked against its passages, and the objection is given to the next draft. An answer that is still wrong after the last search is replaced by "I can't answer that".
-- Then a second agent step looks for the proof of each sentence: a quote from the documents. Code checks that the quote is really printed there, so it can't be made up. A sentence without proof is marked ⚠, and an answer without any proof is not shown. "Behind this answer" lists the quotes. This step is tested with a scripted LLM; its effect on real answers has not been measured yet, and it adds one LLM call to each answer about the rules.
+- Then a second agent step looks for the proof of each sentence: a quote from the documents. Code checks that the quote is really printed there, so it can't be made up. A sentence without proof is marked ⚠, and an answer without any proof is not shown. "Behind this answer" lists the quotes. It ran on 40 real questions on 31 December 2026; three of five section explanations had one sentence marked ⚠.
 - Tax figures and their wording come from code (`src/messages.py`), not from the LLM.
 - If the salary or its period is missing or unclear, the agent asks instead of guessing. If no tax year is named, it uses the current one and says so.
 
@@ -85,7 +85,7 @@ graph LR
 
 Ask "Explain section 149", "Section 149 samjhao" or "سیکشن 149 سمجھائیں".
 
-- **With an API key**, the passages of that section go to the agent first, and it explains them with citations. This is tested with a scripted LLM, not yet with the real one.
+- **With an API key**, the passages of that section go to the agent first, and it explains them with citations. Tried with the real model on five sections (60D, 63, 114, 149, 182A): each answer cited the right section.
 - **Without an API key**, 17 sections that matter to salaried people (12, 60, 60D, 61, 63, 111, 114, 116, 119, 120, 122, 137, 149, 170, 177, 181A and 182) have a short explanation written in advance in all three languages. Each point rests on words of the law: if a newer Ordinance no longer has those words, the point is left out. For any other section it shows the law's own text.
 
 ## Tools
@@ -191,6 +191,8 @@ A new model is used only if it scores at least as well as the old one on the 100
 
 Press the microphone in the question box. An online speech model writes down what you said, and you correct it before it is answered.
 
+Spoken Urdu first came back in Hindi script in 2 of 3 recordings. The app now gives the speech model a hint in the language of the page and rewrites any Hindi script as Urdu. After that, 24 of 24 tries with 3 Urdu and 3 English recordings were right. The recordings were spoken by a computer. Real voices, accents and noise have not been tested.
+
 ## Put it online for free
 
 `online/streamlit_app.py` starts the app without an online AI service: it ignores any API key, so visitors can't spend your credit, and it saves nothing. [Streamlit Community Cloud](https://share.streamlit.io) hosts it for free: sign in with GitHub, choose this repository, set the main file to `online/streamlit_app.py`, and choose Python 3.13 under Advanced settings. Vercel and Netlify can't run it, because Streamlit needs a server that keeps running.
@@ -288,13 +290,13 @@ How to read this:
 - **The agent's score is optimistic.** Its prompts were improved while looking at these questions.
 - **On new questions it scores lower.** `fresh_set` (26 questions in users' own words) found faults in search: 18 right before the fixes, 22 and 23 after. Those runs used `gpt-4.1-mini`. `final_set` (14 questions) was asked only after all changes: **13 right** with `gpt-4.1`, 11 with `gpt-4.1-mini`, 8 for plain RAG with either. That is the fairest number, but the sample is small and the model was chosen after seeing it.
 - **Why `gpt-4.1`:** `gpt-4.1-mini` read the wrong row of the bank-profit rate table. On the same 60 questions `gpt-4.1` costs about 5 times as much ($0.75 against $0.15 per 100) and is no slower. The earlier run is in `evaluation/results_gpt-4.1-mini.json` (59/60).
-- **These scores are from before the last fix.** The agent used to say that the owner of a 1300cc car with a low salary need not file (`F03`), because search found section 115 and not section 114. After the fix, six questions like it, asked four times each, were all correct. The full question sets have not been run again since.
+- **These scores are from before the last fix.** The agent used to say that the owner of a 1300cc car with a low salary need not file (`F03`), because search found section 115 and not section 114. After the fix, six questions like it, asked four times each, were all correct. On 31 December 2026 the 40 new questions were run again with the finished app: 26 of 26 and **13 of 14** right (`evaluation/new_questions_31_december.json`). The miss (`H07`) gave the car tax for filers and left out the rate for non-filers. All 10 test files were read and answered correctly. The 60 questions have not been run again.
 - The grader is the same model as the systems it grades, so it may miss mistakes they share.
 - Scores change between runs. With `gpt-4.1-mini` the agent scored 57 to 59 on the 60 questions; calculations were 25/25 every time.
 - The agent's own check sometimes makes a right answer worse. In the run that scored 57, it changed "a wealth statement is required" (R19) to "only if a notice is sent".
 - The judge makes small mistakes. In an earlier run it marked two answers "partial" for adding correct detail.
 - The LLM alone answers English questions in Urdu. The judge does not take marks off for this.
-- Cost is an estimate from token counts, without embeddings or grading.
+- Cost is an estimate from token counts, without embeddings or grading. Looking for a quote for each sentence was added later; with it, 100 questions about the rules cost about $2.
 
 Run it again with `.venv\Scripts\python -m evaluation.run_evaluation`, or add `agent final_set` for the new questions.
 

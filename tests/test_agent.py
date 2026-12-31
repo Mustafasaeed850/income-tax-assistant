@@ -190,6 +190,11 @@ def test_chat_and_out_of_scope(run):
     assert run("موسم؟", Route=to("out_of_scope", "urdu"))["answer"] == messages.OUT_OF_SCOPE["urdu"]
 
 
+def test_a_salary_with_rent_is_worked_out_even_when_the_llm_calls_it_out_of_scope(run):
+    r = run("Salary 2.5 lakh mahana hai aur rent se 10 lakh salana aata hai, to kya mera tax zyada hoga?", Route=to("out_of_scope", "roman_urdu"))
+    assert r["outcome"] == "answered" and "970,000" in r["answer"] and r["sources"] and r["trace"][0].startswith("route")
+
+
 def test_wording_exists_in_every_language():
     for table in (messages.NOT_FOUND, messages.OUT_OF_SCOPE, messages.ASK_AMOUNT, messages.ASK_PERIOD,
                   messages.YEAR_NOT_SUPPORTED, messages.CALC):
