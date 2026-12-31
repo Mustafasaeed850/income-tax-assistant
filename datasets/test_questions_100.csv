@@ -1,0 +1,101 @@
+﻿set,id,type,language,question,right_sections
+test_set,C01,calculation,english,"How much income tax will I pay in tax year 2027 on a monthly salary of Rs 100,000?",
+test_set,C02,calculation,english,My salary is 1.5 lakh per month. What is my tax for tax year 2027?,
+test_set,C03,calculation,english,"I earn Rs 2,400,000 a year. What is my income tax for tax year 2027?",
+test_set,C04,calculation,english,What is the tax on a salary of 250k a month for tax year 2026?,
+test_set,C05,calculation,english,"I get Rs 350,000 monthly. How much tax do I owe for tax year 2027?",
+test_set,C06,calculation,english,My annual salary is 5 million rupees. Calculate my tax for tax year 2027.,
+test_set,C07,calculation,english,"Rs 500,000 per month salary, tax year 2026. Total tax?",
+test_set,C08,calculation,english,"Rs 500,000 per month salary, tax year 2027. Total tax?",
+test_set,C09,calculation,english,"I make Rs 45,000 a month. Do I owe any income tax in tax year 2027?",
+test_set,C10,calculation,english,"What is the income tax on a yearly salary of Rs 8,000,000 in tax year 2027?",
+test_set,C11,calculation,english,My yearly salary is Rs 12 million. What is my total tax including surcharge for tax year 2026?,
+test_set,C12,calculation,english,My yearly salary is Rs 12 million. What is my total tax including any surcharge for tax year 2027?,
+test_set,C13,calculation,english,How much tax is due on a salary of 1 crore a year in tax year 2026?,
+test_set,C14,calculation,english,I earn 3 lakh a month. How does my tax for tax year 2027 compare with tax year 2026?,
+test_set,C15,calculation,english,"My salary is Rs 200,000 a month and I also get a yearly bonus of Rs 300,000. What is my tax for tax year 2027?",
+test_set,C16,calculation,english,"If I earn Rs 175,000 a month, how much tax will be deducted over tax year 2027?",
+test_set,C17,calculation,roman_urdu,"Meri tankhwah 80 hazar mahana hai, tax year 2027 mein kitna tax banega?",
+test_set,C18,calculation,roman_urdu,"Meri salary 2 lakh per month hai, is saal ka income tax kitna hoga?",
+test_set,C19,calculation,roman_urdu,"Mera salana package 36 lakh hai, tax year 2026 ka tax batayein.",
+test_set,C20,calculation,roman_urdu,Dhai lakh mahana salary par tax year 2027 mein kitna tax lagega?,
+test_set,C21,calculation,roman_urdu,Agar salary 1 lakh 20 hazar mahana ho to tax year 2026 mein tax kitna hoga?,
+test_set,C22,calculation,urdu,میری تنخواہ ڈیڑھ لاکھ روپے ماہانہ ہے۔ ٹیکس سال 2027 میں کتنا ٹیکس ہوگا؟,
+test_set,C23,calculation,urdu,سالانہ 60 لاکھ روپے تنخواہ پر ٹیکس سال 2026 کا انکم ٹیکس کتنا ہے؟,
+test_set,C24,calculation,urdu,میری ماہانہ تنخواہ 3 لاکھ روپے ہے۔ اس سال کا ٹیکس کتنا بنے گا؟,
+test_set,C25,calculation,urdu,50 ہزار روپے ماہانہ تنخواہ پر ٹیکس سال 2027 میں کتنا ٹیکس ہے؟,
+test_set,M01,missing_detail,english,How much income tax do I have to pay?,
+test_set,M02,missing_detail,english,"My salary is 200,000. How much tax will I pay?",
+test_set,M03,missing_detail,roman_urdu,Mera tax kitna banta hai?,
+test_set,M04,missing_detail,roman_urdu,"Meri salary 5 lakh hai, tax kitna hoga?",
+test_set,M05,missing_detail,urdu,مجھے کتنا انکم ٹیکس دینا ہوگا؟,
+test_set,R01,rules,english,By what date must a salaried person file their income tax return?,Section 118.
+test_set,R02,rules,english,What is the penalty if I file my income tax return late?,Section 182.
+test_set,R03,rules,english,I missed the filing deadline. How can I still get on the Active Taxpayers List and what does it cost?,Section 182A.
+test_set,R04,rules,english,How much tax does the bank take when a person who is not on the Active Taxpayers List withdraws cash?,Section 231AB.; 231AB; 3. Advance tax on cash
+test_set,R05,rules,english,Do salaried people earning more than Rs 10 million still pay a surcharge in tax year 2027?,Section 4AB.; 8. Withdrawal
+test_set,R06,rules,english,For how many years must I keep my income tax records?,Section 174.; Record keeping
+test_set,R07,rules,english,How long do I have to apply for a refund if I paid too much income tax?,Section 170.
+test_set,R08,rules,english,Can a full-time teacher still get the 25% tax rebate for tax year 2026?,4. Tax rebate
+test_set,R09,rules,english,Is pension from a former employer taxed?,"Section 12.; 2. Taxing the pension; 149(IA); First Schedule – Part I, Division I"
+test_set,R10,rules,english,Is a house rent allowance from my employer part of my taxable salary?,Section 12.
+test_set,R11,rules,english,What is the maximum contribution to an approved pension fund that counts for the tax credit?,Section 63.
+test_set,R12,rules,english,"Who can claim the allowance for children's tuition fees, and how much is it?",Section 60D.
+test_set,R13,rules,english,How many days in Pakistan make me a tax resident?,Section 82.
+test_set,R14,rules,english,What withholding tax do filers and non-filers pay when buying a house worth Rs 30 million?,236K; Section 236K.
+test_set,R15,rules,english,I forgot my IRIS password. How do I reset it?,Password for Iris
+test_set,R16,rules,english,Can I deduct Zakat from my income?,Section 60.
+test_set,R17,rules,roman_urdu,Salaried bande ke liye return file karne ki aakhri tareekh kya hai?,Section 118.
+test_set,R18,rules,roman_urdu,Non-filer bank se cash nikalwaye to kitne percent tax katta hai?,Section 231AB.; 231AB; 3. Advance tax on cash
+test_set,R19,rules,roman_urdu,Kya income tax return ke saath wealth statement dena zaroori hai?,Section 116.; Section 118.; Completing Income Tax Return
+test_set,R20,rules,urdu,انکم ٹیکس گوشوارہ دیر سے جمع کرانے پر تنخواہ دار شخص کو کتنا جرمانہ ہو سکتا ہے؟,Section 182.
+test_set,R21,rules,urdu,زیادہ ادا کیے گئے ٹیکس کا ریفنڈ کتنے سال کے اندر مانگا جا سکتا ہے؟,Section 170.
+test_set,R22,rules,urdu,کیا ٹیکس سال 2027 میں تنخواہ دار افراد پر سرچارج لگتا ہے؟,Section 4AB.; 8. Withdrawal
+test_set,B01,both,english,"I earn Rs 200,000 a month. How much tax will I pay for tax year 2027, and by when must I file the return?",Section 118.
+test_set,B02,both,roman_urdu,"Meri salary 1 lakh mahana hai. Tax year 2027 ka tax kitna hoga, aur late return par kya penalty hai?",Section 182.
+test_set,O01,out_of_scope,english,How much tax do I pay on rent from my shop in Lahore?,
+test_set,O02,out_of_scope,english,What is the sales tax rate on a restaurant bill?,
+test_set,O03,out_of_scope,english,Which stocks should I buy this year to save money?,
+test_set,O04,out_of_scope,english,How do I register my new software company with the SECP?,
+test_set,O05,out_of_scope,roman_urdu,Meri kapray ki dukaan ki income par kitna tax lagega?,
+test_set,O06,out_of_scope,urdu,کل کراچی کا موسم کیسا رہے گا؟,
+fresh_set,A01,rules,english,When must I file my return?,Section 118.
+fresh_set,A02,rules,english,How do I get a refund of extra tax?,Section 170.
+fresh_set,A03,rules,english,Which tax credits can lower my tax?,Section 61.; Section 63.
+fresh_set,A04,rules,english,What is the penalty for filing late?,Section 182.; Offences
+fresh_set,A05,rules,english,How do I become a filer?,Section 182A.; Section 181A.
+fresh_set,A06,rules,roman_urdu,Return kab tak file karni hai?,Section 118.
+fresh_set,A07,rules,roman_urdu,Zyada kata hua tax wapas kaise milega?,Section 170.
+fresh_set,A08,rules,roman_urdu,Kaun se tax credits se mera tax kam ho sakta hai?,Section 61.; Section 63.
+fresh_set,A09,rules,roman_urdu,Return late file karne par kitna jurmana hai?,Section 182.; Offences
+fresh_set,A10,rules,roman_urdu,Main filer kaise ban sakta hoon?,Section 182A.; Section 181A.
+fresh_set,A11,rules,urdu,گوشوارہ کب تک جمع کرانا ہے؟,Section 118.
+fresh_set,A12,rules,urdu,زیادہ کٹا ہوا ٹیکس واپس کیسے ملے گا؟,Section 170.
+fresh_set,A13,rules,urdu,کون سے ٹیکس کریڈٹ سے میرا ٹیکس کم ہو سکتا ہے؟,Section 61.; Section 63.
+fresh_set,A14,rules,urdu,گوشوارہ دیر سے جمع کرانے پر کتنا جرمانہ ہے؟,Section 182.; Offences
+fresh_set,A15,rules,urdu,میں فائلر کیسے بن سکتا ہوں؟,Section 182A.; Section 181A.
+fresh_set,F01,rules,english,Can I get more time to file my return?,Section 119.
+fresh_set,F02,rules,english,I made a mistake in the return I already filed. Can I fix it?,Section 114.
+fresh_set,F03,rules,english,I own a 1300cc car but my salary is below the tax limit. Do I still have to file a return?,Section 114.
+fresh_set,F04,rules,english,How much of my donations counts towards the tax credit?,Section 61.
+fresh_set,F05,rules,english,Does my employer have to cut tax from my pay every month?,Section 149.
+fresh_set,F06,rules,roman_urdu,Refund ki application par FBR ko kitne din mein faisla karna hota hai?,Section 170.
+fresh_set,F07,rules,roman_urdu,"Mere paas 2200 square feet ka flat hai, kya mujhe return file karni paregi?",Section 114.
+fresh_set,F08,rules,roman_urdu,Kya mere overtime aur bonus par bhi tax lagta hai?,Section 12.
+fresh_set,F09,rules,urdu,میں نے گوشوارہ جمع کرا دیا ہے مگر اس میں غلطی ہے، کیا میں اسے درست کر سکتا ہوں؟,Section 114.
+fresh_set,F10,rules,urdu,اگر میں بیماری کی وجہ سے وقت پر گوشوارہ جمع نہ کرا سکوں تو کیا کروں؟,Section 119.
+fresh_set,F11,rules,urdu,اگر کمشنر میری ریفنڈ کی درخواست پر فیصلہ نہ کرے تو میں کیا کر سکتا ہوں؟,Section 170.
+final_set,H01,rules,english,How much tax is cut from the profit on my savings account?,151 Profit
+final_set,H02,rules,english,"My company gave me an interest-free loan of Rs 800,000. Is it taxed?",Section 13.
+final_set,H03,rules,english,"I have a bank account abroad with 150,000 dollars. Do I have to report anything extra?",Section 116A.
+final_set,H04,rules,english,What happens if I don't submit my wealth statement?,Section 182.
+final_set,H05,rules,english,My employer pays my electricity bill at home. Is that taxed?,Section 13.
+final_set,H06,rules,english,Can other people see what I wrote in my tax return?,Section 216.
+final_set,H07,rules,roman_urdu,Main 1000cc ki nayi gaari register karwaun to kitna advance tax lagega?,231B Motor
+final_set,H08,rules,roman_urdu,"Main ne kayi saal se return file nahi ki, FBR kitne purane saalon ka notice bhej sakta hai?",Section 114.
+final_set,H09,rules,roman_urdu,Kya wealth statement mein biwi ke assets bhi likhne hain?,Section 116.
+final_set,H10,rules,roman_urdu,"Company ki gaari main ghar ke kaamon ke liye bhi chalata hoon, kya is par tax hai?",Section 13.
+final_set,H11,rules,urdu,کیا مجھے ویلتھ اسٹیٹمنٹ میں اپنے چھوٹے بچوں کے اثاثے بھی دکھانے ہوں گے؟,Section 116.
+final_set,H12,rules,urdu,ایف بی آر نے گوشوارہ جمع کرانے کا نوٹس بھیجا ہے، میرے پاس کتنے دن ہیں؟,Section 114.
+final_set,H13,rules,urdu,میں نان فائلر ہوں، بینک میرے منافع پر کتنا ٹیکس کاٹے گا؟,151 Profit
+final_set,H14,rules,urdu,میری ماہانہ تنخواہ پر ٹیکس کمپنی کس حساب سے کاٹتی ہے؟,Section 149.

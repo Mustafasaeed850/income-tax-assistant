@@ -18,7 +18,7 @@ from src import search_model
 from src.file_intake import mask_private_numbers
 
 DATABASE = "income_tax_assistant"
-SAME = 0.75            # how alike two questions must be to count as the same one; 1 or 2 in 1,000 pairs about different topics are above it
+SAME = 0.72            # how alike two questions must be to count as the same one; 1 or 2 in 1,000 pairs about different topics are above it
 _down = {"until": 0.0}
 
 

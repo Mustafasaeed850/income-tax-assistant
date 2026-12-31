@@ -1,0 +1,41 @@
+--- round 1: python -m training.finetune train ---
+step 10  loss 1.882  51 s
+step 20  loss 1.387  103 s
+step 30  loss 1.038  153 s
+step 40  loss 0.799  196 s
+step 50  loss 0.758  240 s
+step 60  loss 0.760  283 s
+step 70  loss 0.599  326 s
+step 80  loss 0.573  370 s
+step 90  loss 0.622  412 s
+step 100  loss 0.520  455 s
+step 100  right section in the first 3: 35 of 53 held-out questions
+step 110  loss 0.452  571 s
+step 120  loss 0.354  614 s
+step 130  loss 0.447  656 s
+step 140  loss 0.320  698 s
+step 150  loss 0.373  745 s
+step 160  loss 0.294  795 s
+step 170  loss 0.333  844 s
+step 180  loss 0.420  907 s
+step 190  loss 0.305  968 s
+step 200  loss 0.404  1024 s
+step 200  right section in the first 3: 36 of 53 held-out questions
+--- round 2: python -m training.finetune harder ---
+step 10  loss 0.500  61 s
+step 20  loss 0.429  122 s
+step 30  loss 0.425  182 s
+step 40  loss 0.360  245 s
+step 50  loss 0.251  307 s
+step 60  loss 0.335  370 s
+step 70  loss 0.208  434 s
+step 80  loss 0.189  496 s
+step 90  loss 0.240  558 s
+step 100  loss 0.251  620 s
+step 100  right section in the first 3: 40 of 53 held-out questions
+step 110  loss 0.300  757 s
+step 120  loss 0.162  820 s
+step 130  loss 0.246  883 s
+step 140  loss 0.205  944 s
+step 150  loss 0.219  1006 s
+step 150  right section in the first 3: 40 of 53 held-out questions

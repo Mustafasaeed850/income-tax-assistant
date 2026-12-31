@@ -1,0 +1,335 @@
+﻿topic,language,question
+calculation,english,how much tax on 120000 per month
+calculation,english,"calculate the tax on my salary of 90,000"
+calculation,english,what will be deducted from a pay of 3 lakh monthly
+calculation,english,"I get 45 lakh yearly, work out my income tax"
+calculation,english,tax on 200k salary
+calculation,english,"my package is 2.4 million a year, how much goes to tax"
+calculation,english,compute annual tax for a salaried person earning 175000
+calculation,english,"what is my take home if I earn 260,000 per month"
+calculation,english,compare tax on 1 lakh in 2026 and 2027
+calculation,english,did my company cut the right tax from my salary
+calculation,english,is the tax on my slip correct
+calculation,english,how much should they deduct on 85000 a month
+calculation,english,salary 500000 monthly tax please
+calculation,english,"I earn 22 lakh with a bonus, what tax do I owe"
+calculation,roman_urdu,80 hazar tankhwah par kitna tax banta hai
+calculation,roman_urdu,mahana 150000 par tax batao
+calculation,roman_urdu,salana 30 lakh income par tax kitna hoga
+calculation,roman_urdu,dhai lakh salary ka tax nikal do
+calculation,roman_urdu,kya meri company ne sahi tax kaata hai
+calculation,roman_urdu,1 lakh 20 hazar mahana par kitni katoti hogi
+calculation,roman_urdu,meri pay 95000 hai is par tax lagega ya nahi kitna
+calculation,roman_urdu,tax calculate kar dein salary 4 lakh
+calculation,urdu,ایک لاکھ تنخواہ پر کتنا ٹیکس بنتا ہے
+calculation,urdu,میری سالانہ آمدنی 25 لاکھ ہے ٹیکس کتنا ہوگا
+calculation,urdu,90 ہزار ماہانہ پر ٹیکس نکال دیں
+calculation,urdu,میری ماہانہ تنخواہ 3 لاکھ ہے کتنا ٹیکس دینا ہوگا
+calculation,urdu,کیا کمپنی نے درست ٹیکس کاٹا ہے
+calculation,urdu,60000 روپے تنخواہ پر ٹیکس حساب کریں
+return_date,english,last date to submit the tax return
+return_date,english,by which date should I file my income tax return
+return_date,english,what is the deadline for returns this year
+return_date,english,until when can salaried people file
+return_date,english,due date of the annual return
+return_date,english,is the closing date for filing in September
+return_date,roman_urdu,return jama karane ki aakhri tareekh kya hai
+return_date,roman_urdu,kis tareekh tak return bharna hota hai
+return_date,roman_urdu,tax return ki last date batayein
+return_date,urdu,ٹیکس ریٹرن جمع کرانے کی آخری تاریخ کیا ہے
+return_date,urdu,گوشوارہ کس تاریخ تک داخل کرنا ہوتا ہے
+return_date,urdu,ریٹرن بھرنے کی ڈیڈ لائن کب ہے
+return_who,english,do I need to file a return if my income is small
+return_who,english,who is required to furnish an income tax return
+return_who,english,must salaried persons file returns even when tax is deducted
+return_who,english,"I have a car and low income, is filing compulsory"
+return_who,english,my employer already deducts tax so why should I file
+return_who,english,is it mandatory to file with an income under 6 lakh
+return_who,english,"I own a house, do I have to submit a return"
+return_who,roman_urdu,kya mujhe return file karna zaroori hai
+return_who,roman_urdu,kin logon ko return jama karna hota hai
+return_who,roman_urdu,company tax kaat leti hai phir bhi return bharna parega
+return_who,roman_urdu,mere paas gari hai kya return dena lazmi hai
+return_who,urdu,کیا مجھے گوشوارہ جمع کرانا لازمی ہے
+return_who,urdu,کن لوگوں کے لیے ریٹرن بھرنا ضروری ہے
+return_who,urdu,کمپنی ٹیکس کاٹ لیتی ہے تو کیا پھر بھی ریٹرن دینا ہوگا
+late_penalty,english,fine for not submitting the return on time
+late_penalty,english,what happens if I file after the due date
+late_penalty,english,penalty if someone does not file at all
+late_penalty,english,how much is the late filing fine per day
+late_penalty,english,I missed the deadline what will it cost me
+late_penalty,english,surcharge to get on the active list after late filing
+late_penalty,roman_urdu,return der se jama karane par kitna fine hai
+late_penalty,roman_urdu,agar deadline guzar jaye to kya jurmana lagega
+late_penalty,roman_urdu,return na bharne ki saza kya hai
+late_penalty,roman_urdu,time par file nahi kiya ab kitna jurmana
+late_penalty,urdu,اگر گوشوارہ جمع نہ کراؤں تو کیا سزا ہوگی
+late_penalty,urdu,آخری تاریخ گزر گئی اب کتنا جرمانہ دینا ہوگا
+refund,english,"my employer deducted too much, how can I get the money back"
+refund,english,how to claim an income tax refund
+refund,english,time limit to apply for a refund
+refund,english,how long does FBR take to pay a refund
+refund,english,"extra tax was withheld, can it be returned"
+refund,english,refund application was rejected or not answered
+refund,roman_urdu,zyada tax kat gaya wapas kaise milega
+refund,roman_urdu,refund ke liye apply kaise karun
+refund,roman_urdu,FBR refund kitne din mein deta hai
+refund,roman_urdu,extra kata hua tax wapis lena hai
+refund,urdu,ریفنڈ کے لیے درخواست کیسے دیں
+refund,urdu,ایف بی آر سے رقم واپس لینے کا طریقہ
+revise,english,"I made a mistake in my return, how do I fix it"
+revise,english,can I change a return after submitting it
+revise,english,how to revise a filed return
+revise,english,forgot to mention income in the submitted return
+revise,roman_urdu,return mein ghalti ho gayi theek kaise karun
+revise,roman_urdu,jama shuda return tabdeel ho sakta hai
+revise,roman_urdu,return revise karne ka tareeka
+revise,urdu,جمع شدہ ریٹرن میں تبدیلی کیسے کریں
+revise,urdu,گوشوارے میں غلط معلومات لکھ دیں اب کیا کروں
+revise,urdu,ریٹرن پر نظر ثانی کیسے ہوتی ہے
+extension,english,how to request an extension of the filing date
+extension,english,"I was abroad and could not file in time, can the date be extended"
+extension,roman_urdu,return ke liye mazeed waqt kaise milega
+extension,roman_urdu,date extend karwani hai kya karun
+extension,roman_urdu,bemari ki wajah se time chahiye return ke liye
+extension,urdu,گوشوارہ جمع کرانے کے لیے مزید وقت کیسے لیں
+extension,urdu,تاریخ میں توسیع کی درخواست
+donation,english,does giving to charity reduce my tax
+donation,english,tax credit for donations to a hospital
+donation,english,"I donated to an NGO, what benefit do I get"
+donation,english,limit on donation credit for individuals
+donation,roman_urdu,charity dene se tax kam hota hai
+donation,roman_urdu,donation par kitni tax chhoot milti hai
+donation,roman_urdu,hospital ko chanda diya hai tax mein faida hoga
+donation,urdu,خیرات یا عطیہ دینے سے ٹیکس کم ہوتا ہے
+donation,urdu,فلاحی ادارے کو چندہ دینے پر ٹیکس کریڈٹ
+pension_fund,english,investing in a voluntary pension scheme tax benefit
+pension_fund,english,credit for contributions to a pension fund
+pension_fund,english,how much can I put in VPS to save tax
+pension_fund,roman_urdu,pension fund mein paise dalne se tax bachta hai
+pension_fund,roman_urdu,VPS mein invest karne ka tax faida
+pension_fund,urdu,پنشن فنڈ میں رقم جمع کرانے پر ٹیکس رعایت
+pension_fund,urdu,رضاکارانہ پنشن اسکیم سے ٹیکس بچت
+zakat,english,is zakat deductible from income
+zakat,english,can I subtract zakat paid when working out tax
+zakat,english,zakat deducted by the bank and income tax
+zakat,roman_urdu,zakat dene se tax mein kami hoti hai
+zakat,roman_urdu,zakat income se minus hoti hai kya
+zakat,urdu,زکوٰۃ ادا کرنے پر ٹیکس میں چھوٹ
+zakat,urdu,کیا زکوٰۃ آمدنی سے منہا ہوتی ہے
+tuition,english,tax relief on children's school fee
+tuition,english,can parents deduct education expenses
+tuition,english,allowance for university fees I pay for my kids
+tuition,roman_urdu,bachon ki school fees par tax mein chhoot
+tuition,roman_urdu,taleem ke kharche tax se minus ho sakte hain
+tuition,urdu,بچوں کی اسکول فیس پر ٹیکس میں رعایت
+tuition,urdu,تعلیمی اخراجات کی کٹوتی
+salary_income,english,is my bonus taxable
+salary_income,english,which allowances are counted as salary
+salary_income,english,is overtime taxed
+salary_income,english,conveyance allowance taxable or not
+salary_income,english,does house rent allowance count as income
+salary_income,english,are commissions from my employer part of salary
+salary_income,roman_urdu,kaun se allowance salary mein shamil hain
+salary_income,roman_urdu,overtime ki raqam par tax hai
+salary_income,roman_urdu,house rent allowance par tax lagta hai kya
+salary_income,urdu,کیا بونس پر ٹیکس لگتا ہے
+salary_income,urdu,کون سے الاؤنس تنخواہ میں شمار ہوتے ہیں
+salary_income,urdu,ہاؤس رینٹ الاؤنس پر ٹیکس
+perks,english,company car provided by employer tax
+perks,english,is accommodation given by the employer taxable
+perks,english,employer gave me a loan without interest
+perks,english,"my office pays my phone and gas bills, taxable benefit"
+perks,english,value of perquisites for a company maintained car
+perks,roman_urdu,company ki gari milne par tax
+perks,roman_urdu,office ne ghar diya hai is par tax lagega
+perks,roman_urdu,employer se bina sood qarza liya hai tax hoga
+perks,urdu,کمپنی کی دی ہوئی گاڑی پر ٹیکس
+perks,urdu,کمپنی کی طرف سے رہائش ملنے پر ٹیکس
+perks,urdu,ملازم کو بلا سود قرض پر ٹیکس
+salary_deduction,english,how does my employer calculate the monthly deduction
+salary_deduction,english,is the company responsible for withholding tax from pay
+salary_deduction,english,can my employer adjust tax credits in the monthly deduction
+salary_deduction,english,law about deducting tax from salary every month
+salary_deduction,roman_urdu,company har mahine tax kis tarah kaatti hai
+salary_deduction,roman_urdu,kya employer par tax kaatna lazmi hai
+salary_deduction,roman_urdu,salary se tax katne ka qanoon
+salary_deduction,urdu,کمپنی ہر مہینے ٹیکس کیسے کاٹتی ہے
+salary_deduction,urdu,آجر کا تنخواہ سے ٹیکس کاٹنے کا قانون
+bank_profit,english,tax on savings account profit
+bank_profit,english,rate of tax on bank deposits interest
+bank_profit,english,profit from national savings certificates tax rate
+bank_profit,english,how much does the bank deduct from my profit if I am a non-filer
+bank_profit,roman_urdu,bank ke munafe par kitna tax hai
+bank_profit,roman_urdu,saving account ke profit par tax rate
+bank_profit,roman_urdu,non filer ke bank profit par kitna katega
+bank_profit,urdu,بینک کے منافع پر کتنے فیصد ٹیکس ہے
+bank_profit,urdu,سیونگ اکاؤنٹ کے منافع پر ٹیکس کی شرح
+cash,english,tax on withdrawing cash from the bank
+cash,english,ATM withdrawal tax for non filers
+cash,english,limit of cash withdrawal without tax
+cash,roman_urdu,bank se cash nikalne par tax
+cash,roman_urdu,ATM se paise nikalwane par kitna tax katta hai
+cash,urdu,بینک سے نقد رقم نکالنے پر ٹیکس
+cash,urdu,اے ٹی ایم سے پیسے نکالنے پر کٹوتی
+vehicle,english,advance tax when buying a new car
+vehicle,english,car registration tax filer and non filer
+vehicle,english,transfer of vehicle withholding tax
+vehicle,roman_urdu,nayi gari khareedne par tax
+vehicle,roman_urdu,gari ki registration par filer ka tax kitna hai
+vehicle,roman_urdu,car transfer karwane ka tax
+vehicle,urdu,نئی گاڑی خریدنے پر ٹیکس
+vehicle,urdu,گاڑی کی رجسٹریشن یا منتقلی پر ٹیکس
+property_sale,english,tax when I sell my plot
+property_sale,english,advance tax on selling a house
+property_sale,english,seller tax on transfer of property
+property_sale,roman_urdu,plot bechne par kitna tax
+property_sale,roman_urdu,ghar bechun to tax kitna dena hoga
+property_sale,urdu,پلاٹ بیچنے پر کتنا ٹیکس ہے
+property_sale,urdu,مکان فروخت کرنے پر ٹیکس
+property_purchase,english,tax on buying a flat
+property_purchase,english,withholding tax for the purchaser of property
+property_purchase,english,purchase of plot by a non filer
+property_purchase,roman_urdu,ghar khareedne par tax
+property_purchase,roman_urdu,plot lene par filer kitna tax dega
+property_purchase,urdu,گھر خریدنے پر کتنا ٹیکس دینا ہوگا
+property_purchase,urdu,پلاٹ کی خریداری پر ٹیکس
+cards_abroad,english,tax on paying foreign websites with a credit card
+cards_abroad,english,debit card international transaction tax
+cards_abroad,english,tax on online subscriptions paid in dollars
+cards_abroad,roman_urdu,credit card se bahar payment par tax
+cards_abroad,roman_urdu,foreign website par card use karne ka tax
+cards_abroad,urdu,بیرون ملک کارڈ سے ادائیگی پر ٹیکس
+cards_abroad,urdu,کریڈٹ کارڈ سے غیر ملکی خریداری پر ٹیکس
+filer_status,english,benefits of being a filer
+filer_status,english,what does active taxpayer mean
+filer_status,english,how can I check if I am on the active taxpayers list
+filer_status,english,difference between filer and non-filer
+filer_status,english,my name is not on the ATL
+filer_status,roman_urdu,filer banne ke kya faide hain
+filer_status,roman_urdu,active taxpayer list mein naam kaise check karein
+filer_status,roman_urdu,filer aur non filer mein farq
+filer_status,urdu,فائلر ہونے کے فائدے
+filer_status,urdu,ایکٹو ٹیکس پیئر لسٹ میں نام کیسے دیکھیں
+filer_status,urdu,فائلر اور نان فائلر میں کیا فرق ہے
+register,english,how to register with FBR for the first time
+register,english,steps to get an NTN
+register,english,create an account on Iris
+register,english,"I want to become a tax filer, where do I start"
+register,english,documents needed for registration
+register,roman_urdu,NTN kaise banwayein
+register,roman_urdu,FBR mein pehli dafa register kaise hon
+register,roman_urdu,filer banne ka tareeka batayein
+register,urdu,ایف بی آر میں رجسٹریشن کا طریقہ
+register,urdu,این ٹی این نمبر کیسے بنتا ہے
+register,urdu,میں فائلر بننا چاہتا ہوں
+how_to_file,english,how do I fill in my income tax return on Iris
+how_to_file,english,guide to complete the return form online
+how_to_file,english,forgot my Iris password
+how_to_file,english,steps for e-filing
+how_to_file,roman_urdu,Iris par return kaise bharein
+how_to_file,roman_urdu,online return file karne ka tareeka
+how_to_file,roman_urdu,Iris ka password bhool gaya hoon
+how_to_file,urdu,آئرس پر ریٹرن کیسے بھریں
+how_to_file,urdu,آن لائن گوشوارہ جمع کرانے کا طریقہ
+how_to_file,urdu,آئرس کا پاس ورڈ بھول گیا
+pay_tax,english,how can I pay the tax I owe
+pay_tax,english,"where do I deposit income tax, which bank"
+pay_tax,english,how to make a PSID for payment
+pay_tax,roman_urdu,tax jama kahan aur kaise karwana hai
+pay_tax,roman_urdu,PSID kaise banate hain
+pay_tax,urdu,ٹیکس کی رقم کہاں اور کیسے جمع کرائیں
+pay_tax,urdu,ٹیکس ادا کرنے کا طریقہ
+records,english,how long must I keep my tax documents
+records,english,which papers should I save for tax purposes
+records,english,do I need to keep salary slips and for how many years
+records,roman_urdu,tax ke kaghzat kitne saal sambhal kar rakhun
+records,roman_urdu,kaun se documents record mein rakhne chahiye
+records,urdu,ٹیکس کا ریکارڈ کتنے سال رکھنا ہوتا ہے
+records,urdu,کون سی دستاویزات سنبھال کر رکھنی چاہئیں
+wealth,english,do I have to file a wealth statement
+wealth,english,what goes in the statement of assets and liabilities
+wealth,english,penalty for not filing wealth statement
+wealth,roman_urdu,wealth statement kya hoti hai
+wealth,roman_urdu,asason ki tafseel dena zaroori hai kya
+wealth,urdu,ویلتھ اسٹیٹمنٹ جمع کرانا ضروری ہے
+wealth,urdu,اثاثوں کی تفصیل نہ دینے پر جرمانہ
+foreign_assets,english,declare my property in Dubai
+foreign_assets,english,"I hold money in a bank overseas, reporting rules"
+foreign_assets,english,foreign income and assets statement
+foreign_assets,roman_urdu,bahar ke bank account ki information deni hoti hai
+foreign_assets,roman_urdu,Dubai mein property hai FBR ko batana hoga
+foreign_assets,urdu,بیرون ملک اثاثے ظاہر کرنا
+foreign_assets,urdu,غیر ملکی بینک اکاؤنٹ کی اطلاع
+exemptions,english,is medical allowance exempt from tax
+exemptions,english,tax on gratuity at retirement
+exemptions,english,is provident fund withdrawal taxable
+exemptions,english,leave encashment on retirement exempt
+exemptions,english,compensation for losing my job
+exemptions,roman_urdu,medical allowance par tax maaf hai
+exemptions,roman_urdu,gratuity par tax lagta hai kya
+exemptions,roman_urdu,provident fund ki raqam par tax
+exemptions,roman_urdu,retirement par milne wali raqam par tax
+exemptions,urdu,میڈیکل الاؤنس پر ٹیکس کی چھوٹ
+exemptions,urdu,گریجویٹی یا پراویڈنٹ فنڈ پر ٹیکس
+exemptions,urdu,ریٹائرمنٹ پر ملنے والی رقم پر ٹیکس
+pension_received,english,"my father gets a pension, is it taxed"
+pension_received,english,tax rate for pensioners
+pension_received,roman_urdu,pension par tax lagta hai
+pension_received,roman_urdu,retired logon ki pension ka tax
+pension_received,urdu,پنشن لینے والوں پر ٹیکس
+pension_received,urdu,کیا پنشن پر ٹیکس کٹتا ہے
+residence,english,am I a resident for tax if I live abroad
+residence,english,"overseas Pakistani working in Saudi, resident or non-resident"
+residence,roman_urdu,bahar rehne wale ka tax resident status
+residence,roman_urdu,kitne din Pakistan mein rehne se resident hote hain
+residence,urdu,کتنے دن پاکستان میں رہنے پر رہائشی شمار ہوں گے
+residence,urdu,بیرون ملک رہنے والے پاکستانی کی ٹیکس حیثیت
+hiding,english,what if I do not show all my income
+hiding,english,punishment for false information to FBR
+hiding,english,unexplained money in my account
+hiding,roman_urdu,income chhupane ki saza
+hiding,roman_urdu,FBR ko ghalat maloomat dene par jurmana
+hiding,urdu,آمدنی چھپانے کی سزا
+hiding,urdu,ایف بی آر کو غلط معلومات دینے پر کیا ہوتا ہے
+surcharge,english,surcharge on high salary above one crore
+surcharge,english,extra tax on income over 10 million
+surcharge,roman_urdu,ek crore se zyada salary par surcharge
+surcharge,urdu,ایک کروڑ سے زیادہ آمدنی پر سرچارج
+chat,english,hello
+chat,english,"hi there, who are you"
+chat,english,thanks a lot
+chat,english,what can you help me with
+chat,english,good morning
+chat,roman_urdu,assalam o alaikum
+chat,roman_urdu,shukriya bhai
+chat,roman_urdu,aap kya kar sakte hain
+chat,roman_urdu,kaise ho
+chat,urdu,السلام علیکم
+chat,urdu,شکریہ
+chat,urdu,آپ کیا مدد کر سکتے ہیں
+out_of_scope,english,sales tax rate on mobile phones
+out_of_scope,english,how to register a company
+out_of_scope,english,which shares should I buy
+out_of_scope,english,tax on my shop's profit
+out_of_scope,english,my freelance income from Fiverr
+out_of_scope,english,rental income from my building
+out_of_scope,english,write me a poem
+out_of_scope,english,who won the cricket match
+out_of_scope,english,customs duty on importing a car
+out_of_scope,english,best bank for a car loan
+out_of_scope,english,recipe for biryani
+out_of_scope,english,corporate tax rate for a private limited company
+out_of_scope,roman_urdu,meri dukan ki kamai par tax
+out_of_scope,roman_urdu,kiraye ki aamdani par kitna tax
+out_of_scope,roman_urdu,freelancing ki income ka tax
+out_of_scope,roman_urdu,aaj ka mausam kaisa hai
+out_of_scope,roman_urdu,sales tax return kaise bharein
+out_of_scope,roman_urdu,konsa mobile achha hai
+out_of_scope,roman_urdu,karobar ka tax kitna hota hai
+out_of_scope,urdu,میری دکان کی آمدنی پر ٹیکس
+out_of_scope,urdu,آج موسم کیسا ہے
+out_of_scope,urdu,کرائے کی آمدنی پر کتنا ٹیکس
+out_of_scope,urdu,سیلز ٹیکس کیا ہے
+out_of_scope,urdu,کون سے شیئرز خریدوں
+out_of_scope,urdu,مجھے ایک کہانی سناؤ

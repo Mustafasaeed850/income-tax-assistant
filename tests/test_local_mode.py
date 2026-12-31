@@ -16,7 +16,7 @@ def no_openai(monkeypatch):
 
 
 def test_scores_on_questions_the_model_has_never_seen():
-    training = {q.lower().strip("؟? ") for _, _, q in p.read_questions()}
+    training = {q.lower().strip("؟? ") for _, _, q in p.read_questions() + p.read_questions(p.FBR_QUESTIONS)}
     import json
     for name in ("test_set", "fresh_set", "final_set"):
         assert not training & {q["question"].lower().strip("؟? ") for q in json.loads(Path(f"evaluation/{name}.json").read_text(encoding="utf-8"))}

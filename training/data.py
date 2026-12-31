@@ -1,35 +1,75 @@
 """Collects what the search model learns from. Runs with the app's own Python:
 
-    python -m training.data            writes training/work/data.json (downloads Belebele, 5 MB, the first time)
+    python -m training.data            writes training/work/data.json (downloads the Ordinance questions, 3 MB, the first time)
 
 What it learns from (none of it is in evaluation/):
 - data/training/questions.txt: questions written for this app, each with the passages of its topic
 - src/sections.py: short explanations of 17 sections in three languages, each with the passage it rests on
 - the Ordinance itself: the title of a section with the text of that section
-- Belebele (Meta, CC BY-SA 4.0): the same questions in English, Urdu and Roman Urdu, each with an English passage
+- data/training/fbr_questions.txt: Roman Urdu questions from an open dataset about FBR (MIT), used like the first ones
+- the open dataset tax_ordinance_2024_qa_dataset: questions about Pakistan's Ordinance, each joined here with the passage its answer comes from
+- data/training/iris_faqs.pdf: FBR's own questions and answers about its website Iris
 """
 import json
 import random
 import re
+from collections import Counter
 from pathlib import Path
 
 from src import local_mode, retrieval, sections
 
-DATASET = dict(repo_id="facebook/belebele", repo_type="dataset", revision="c8e56b6fb6e58e7000e648ffb8828375ac7c059b")
+DATASET = dict(repo_id="HolyMorphsim/tax_ordinance_2024_qa_dataset", repo_type="dataset", revision="7b244ed3a2cf50bb6af301866d0c387a0027e007")
+FAQS = Path("data/training/iris_faqs.pdf")        # https://e.fbr.gov.pk/SOP/IRIS/Iris_FAQs.pdf
 WORK = Path("training/work")                     # not in git
+VAGUE = re.compile(r"(?i)\b(?:provided|given|this|the) (?:document|context|text|passage|excerpt)|as described in|chapter")
 HELD_OUT = 0.2                                   # of the questions, to choose when to stop
 
 
-def belebele():
+def _threes(text):
+    words = re.findall(r"[a-z0-9]+", text.lower())
+    return set(zip(words, words[1:], words[2:]))
+
+
+def ordinance_questions():
+    """{part of the dataset: [(question, passage, section)]}. The dataset does not say where an answer comes from, so it is found by the
+    groups of three words that the answer shares with a passage. Questions without a clear passage are left out."""
+    import pandas as pd
     from huggingface_hub import hf_hub_download
-    rows = {}
-    for language in ("eng_Latn", "urd_Arab", "urd_Latn"):
-        for line in Path(hf_hub_download(filename=f"data/{language}.jsonl", **DATASET)).read_text(encoding="utf-8").splitlines():
-            r = json.loads(line)
-            rows.setdefault((r["link"], r["question_number"]), {})[language] = r
-    # the question alone is often vague ("Which of these is true?"), so the right answer goes with it
-    return [(f"{r[language]['question']} {r[language]['mc_answer' + str(r[language]['correct_answer_num'])]}", r["eng_Latn"]["flores_passage"], key[0])
-            for key, r in sorted(rows.items()) if len(r) == 3 for language in sorted(r)]
+    chunks, places, found = retrieval.load_chunks(), {}, {}
+    for i, c in enumerate(chunks):
+        for three in _threes(c["text"]):
+            places.setdefault(three, []).append(i)
+    for part in ("train", "dev", "test"):
+        rows = pd.read_parquet(hf_hub_download(filename=f"data/{part}-00000-of-00001.parquet", **DATASET))
+        found[part] = []
+        for question, answer in zip(rows["Question"], rows["Answer"]):
+            threes, points = _threes(answer) | _threes(question), Counter()
+            for three in threes:
+                if len(at := places.get(three, ())) < 60:                          # the words of many passages say little
+                    for i in at:
+                        points[i] += len(at) ** -.5
+            if len(threes) < 12 or not points or VAGUE.search(question):
+                continue
+            best, most = points.most_common(1)[0]
+            section, named = chunks[best]["section"], re.search(r"(?i)section (\d+[A-Z]*)", question)
+            second = max((n for i, n in points.items() if chunks[i]["section"] != section), default=0)
+            shared = len(threes & _threes(chunks[best]["text"])) / len(threes)
+            if shared >= .2 and most >= 1.3 * second and (not named or section.startswith(f"Section {named[1]}.")):
+                found[part].append((re.sub(r"\*\*|\s+", " ", question).strip(), chunks[best]["text"], section))
+    return found
+
+
+def faqs():
+    """[(question, answer, question)] from FBR's own list about Iris."""
+    import pymupdf
+    lines = [re.sub(r"\s+", " ", line).strip() for page in pymupdf.open(FAQS) for line in page.get_text().splitlines()]
+    found = []
+    for line in filter(None, lines):
+        if line.endswith("?") and line[0].isupper():
+            found.append((line, []))
+        elif found:
+            found[-1][1].append(line)
+    return [(q, " ".join(answer), q) for q, answer in found if len(" ".join(answer)) > 40]
 
 
 def titles():
@@ -66,11 +106,12 @@ def rules():
 
 def collect():
     WORK.mkdir(parents=True, exist_ok=True)
-    asked = [{"question": q, "topic": topic, "sections": local_mode.TOPICS[topic][1]} for topic, _, q in local_mode.read_questions() if topic in local_mode.TOPICS]
+    with_places = lambda path: [{"question": q, "topic": topic, "sections": local_mode.TOPICS[topic][1]} for topic, _, q in local_mode.read_questions(path) if topic in local_mode.TOPICS]
+    asked, law = with_places(local_mode.QUESTIONS), ordinance_questions()
     random.Random(5).shuffle(asked)
     cut = int(len(asked) * HELD_OUT)
-    data = {"questions": asked[cut:], "held_out": asked[:cut], "passages": {t: topic_passages(t) for t in local_mode.TOPICS}, "explanations": explanations(),
-            "titles": titles(), "general": belebele(), "chunks": [{"text": c["text"], "section": c["section"]} for c in retrieval.load_chunks()], "test": rules()}
+    data = {"questions": asked[cut:] + with_places(local_mode.FBR_QUESTIONS), "held_out": asked[:cut], "passages": {t: topic_passages(t) for t in local_mode.TOPICS}, "explanations": explanations(),
+            "titles": titles(), "law": law["train"] + law["dev"], "law_test": law["test"], "faqs": faqs(), "chunks": [{"text": c["text"], "section": c["section"]} for c in retrieval.load_chunks()], "test": rules()}
     (WORK / "data.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     print({name: len(rows) for name, rows in data.items()})
 

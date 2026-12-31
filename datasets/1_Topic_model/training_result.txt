@@ -1,0 +1,4 @@
+Trained on 397 questions
+Kind of question right: 92 of 100. Language right: 100 of 100
+Right part of the law shown: 60 of 62. Keyword search alone: 27
+Missed: [('F10', 'return_who', 0.19), ('H06', 'revise', 0.31)]

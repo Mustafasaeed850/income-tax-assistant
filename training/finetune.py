@@ -95,7 +95,7 @@ def prepare():
     vocabulary = settings["model"]["vocab"]
     whole = Tokenizer.from_str(json.dumps(settings))
     d = data()
-    texts = [c["text"] for c in d["chunks"]] + [t for kind in ("general", "titles", "explanations") for row in d[kind] for t in row[:2]]
+    texts = [c["text"] for c in d["chunks"]] + [t for kind in ("law", "faqs", "titles", "explanations") for row in d[kind] for t in row[:2]]
     texts += [q["question"] for q in d["questions"] + d["held_out"]] + ["query: ", "passage: "]
     keep = {0, 1, 2, 3} | {i for e in whole.encode_batch(texts) for i in e.ids}
     keep |= set([i for i, (piece, _) in enumerate(vocabulary) if piece.replace("▁", "").isascii()][:COMMON])
@@ -123,10 +123,10 @@ def load_tokenizer():
 
 
 def first_batches(d, rng):
-    """Each batch mixes the four sources. The passages of the other questions are the wrong answers."""
+    """Each batch mixes the sources. The passages of the other questions are the wrong answers."""
     while True:
         batch = [(q["question"], rng.choice(d["passages"][q["topic"]]), q["topic"]) for q in rng.sample(d["questions"], 10)]
-        yield batch + rng.sample(d["explanations"], 3) + rng.sample(d["titles"], 4) + rng.sample(d["general"], BATCH - 17), []
+        yield batch + rng.sample(d["explanations"], 3) + rng.sample(d["titles"], 4) + rng.sample(d["faqs"], 1) + rng.sample(d["law"], BATCH - 18), []
 
 
 def hard_batches(d, rng, w, tokenizer):
@@ -140,8 +140,8 @@ def hard_batches(d, rng, w, tokenizer):
         batch = [(q["question"], rng.choice(d["passages"][q["topic"]]), q["topic"]) for q in asked]
         wrong = [d["chunks"][i] for i in {rng.choice(q["wrong"]) for q in asked}]
         sections = [tuple(q["sections"]) for q in asked]
-        batch += rng.sample(d["explanations"], 4) + rng.sample(d["titles"], 2) + rng.sample(d["general"], 4)
-        yield batch, [(c["text"], [i for i, s in enumerate(sections) if c["section"].startswith(s)]) for c in wrong]
+        batch += rng.sample(d["explanations"], 4) + rng.sample(d["titles"], 2) + rng.sample(d["law"], 4)
+        yield batch, [(c["text"], [i for i, s in enumerate(sections) if c["section"].startswith(s)] + [i for i, row in enumerate(batch) if i >= len(asked) and row[1] == c["text"]]) for c in wrong]
 
 
 def train(steps=200, hard=False):
@@ -175,7 +175,7 @@ def train(steps=200, hard=False):
         losses.append(loss.item())
         if step % 10 == 0:
             print(f"step {step}  loss {sum(losses[-10:]) / 10:.3f}  {time.time() - start:.0f} s", flush=True)
-        if step % 50 == 0 or step == steps:
+        if step % 100 == 0 or step == steps:
             right = sum(score(w, tokenizer, d["held_out"], d["chunks"])[0])
             print(f"step {step}  right section in the first 3: {right} of {len(d['held_out'])} held-out questions", flush=True)
             if right > best:
@@ -209,9 +209,12 @@ def save():
 
 def compare():
     tokenizer, d, result = load_tokenizer(), data(), {}
+    law = [{"question": q, "sections": [section]} for q, _, section in d["law_test"]]       # questions about the Ordinance that were kept out of the training
     for name, file in (("before", "base"), ("after", "tuned")):
-        three, eight = score(torch.load(WORK / f"{file}.pt", weights_only=True), tokenizer, d["test"], d["chunks"])
-        result[name] = {}
+        w = torch.load(WORK / f"{file}.pt", weights_only=True)
+        three, eight = score(w, tokenizer, law, d["chunks"])
+        result[name] = {"the Ordinance": {"questions": len(law), "in the first 3": sum(three), "in the first 8": sum(eight)}}
+        three, eight = score(w, tokenizer, d["test"], d["chunks"])
         for language in ("all", "english", "roman_urdu", "urdu"):
             rows = [i for i, q in enumerate(d["test"]) if language in ("all", q["language"])]
             result[name][language] = {"questions": len(rows), "in the first 3": sum(three[i] for i in rows), "in the first 8": sum(eight[i] for i in rows)}

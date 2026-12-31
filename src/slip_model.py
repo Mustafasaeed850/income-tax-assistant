@@ -6,6 +6,7 @@ that this file makes up, with the reading mistakes of a photo added on purpose.
 
 Train it again:  python -m src.slip_model
 """
+import csv
 import random
 import re
 import zlib
@@ -17,6 +18,7 @@ import numpy as np
 from src.slip_rules import AMOUNT, NOTHING, TOTAL_TO_DATE, _amount, _cells, _ytd_column
 
 MODEL = Path(__file__).parent.parent / "data" / "training" / "slip_model.npz"
+ADVERTISED = Path(__file__).parent.parent / "data" / "training" / "advertised_salaries.csv"     # from real job ads in Pakistan (SkillzDunya, CC BY 4.0)
 LEARNED = Path("data/learned/slip_model.npz")          # the same network after the user's corrections (src/learning.py)
 KINDS = ["other", "taxable", "gross", "net", "tax"]
 HASHED, HIDDEN, SURE = 2048, 48, 0.6
@@ -148,10 +150,18 @@ def _case(label, rng):
     return rng.choice([label, label, label.upper(), label.lower(), label.replace("Salary", "Sal.").replace("Deduction", "Ded.").replace("Allowance", "Allow.")])
 
 
+@lru_cache
+def advertised():
+    """[(job, lowest salary, highest salary)] from the job ads."""
+    with ADVERTISED.open(encoding="utf-8", newline="") as f:
+        return [(r["job"], int(r["low"]), int(r["high"])) for r in csv.DictReader(f)]
+
+
 def make_slip(rng, labels=LABELS, clean=False):
     """(text, {kind: amount}) of a made-up slip. clean: without reading mistakes."""
     money = lambda n: rng.choice([f"{n:,}", f"{n:,}", f"{n:,}.00", f"Rs {n:,}", f"Rs. {n:,}/-", str(n), f"PKR {n:,}"])
-    basic = rng.randrange(20, 700) * 1000
+    job, low, high = rng.choice(advertised())
+    basic = rng.randrange(20, 700) * 1000 if rng.random() < .5 else round(rng.uniform(low, high) / 100) * 100         # half of them have the pay of a real job
     pay = [(rng.choice(EARNINGS[:2]), basic)] + [(e, max(1, round(basic * rng.uniform(.02, .5), -2) // 1)) for e in rng.sample(EARNINGS[2:], rng.randint(0, 5))]
     pay = [(e, int(a)) for e, a in pay]
     gross = sum(a for _, a in pay)
@@ -184,6 +194,8 @@ def make_slip(rng, labels=LABELS, clean=False):
         join = rng.choice([" | ", " | ", ": ", "  "])
         lines = [show(label) + join + value(a) for label, a in top + bottom]
     lines = [f"{show(n)} | {a}" for n, a in extra[:1]] + lines + [f"{show(n)} | {a}" for n, a in extra[1:]]
+    if rng.random() < .5:
+        lines = [f"{show('Designation')} | {misread(job, share, rng)}", *lines]
     return "\n".join(lines), answer
 
 

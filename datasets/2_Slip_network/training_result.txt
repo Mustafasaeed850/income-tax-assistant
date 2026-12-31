@@ -1,0 +1,5 @@
+Trained with: python -m src.slip_model
+Tested with: python -m evaluation.run_slip_test
+clear        rules: salary 18/30, tax 19/30   network: salary 26/30, tax 23/30   both: salary 26/30, tax 23/30
+poor         rules: salary 18/30, tax 19/30   network: salary 26/30, tax 23/30   both: salary 26/30, tax 23/30
+very poor    rules: salary 14/30, tax 12/30   network: salary 22/30, tax 15/30   both: salary 22/30, tax 15/30

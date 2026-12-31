@@ -1,0 +1,65 @@
+﻿what_is_asked,language,question,with_marked_amounts
+inside,english,Have I fallen into one of these traps?,
+inside,english,does the 1 rupee problem apply to my income,
+inside,english,is something wrong with my numbers or am i safe,
+inside,roman_urdu,mai kisi trap mein to nahi phansa hua,
+inside,roman_urdu,meri income safe hai ya nahi,
+inside,roman_urdu,kya mujhe bhi ye nuqsan ho raha hai,
+inside,urdu,کیا میں کسی جال میں پھنسا ہوا ہوں,
+inside,urdu,میری آمدنی محفوظ ہے یا نہیں,
+why,english,what's the reason one extra rupee costs that much,
+why,english,tell me about the seventy five percent thing,
+why,english,which law causes this jump,
+why,roman_urdu,ye 75 percent wala kya chakkar hai,
+why,roman_urdu,1 rupay se itna farq kaise par sakta hai,
+why,roman_urdu,surcharge kis cheez ko kehte hain,
+why,urdu,ایک روپے سے اتنا فرق کیوں پڑتا ہے,
+why,urdu,سرچارج کیا ہوتا ہے,
+out,english,how can i get out of it legally,
+out,english,any way to fix this without breaking the law,
+out,english,what should I do to avoid losing this money,
+out,roman_urdu,is se bachne ka koi tareeqa batao,
+out,roman_urdu,ab mai kya karun ke ye paise bach jayen,
+out,roman_urdu,jaal se bahar kaise aaun,
+out,urdu,اس سے نکلنے کا قانونی طریقہ بتائیں,
+out,urdu,میں یہ نقصان کیسے بچاؤں,
+room,english,how big a raise can I take before it hurts,
+room,english,whats the max rent i can earn safely,
+room,english,how far am I from the next trap,
+room,roman_urdu,mai kitna kiraya le sakta hun baghair nuqsan ke,
+room,roman_urdu,kitni increment tak koi masla nahi,
+room,roman_urdu,agla jaal kitni door hai,
+room,urdu,میں کتنا کرایہ لے سکتا ہوں کہ نقصان نہ ہو,
+room,urdu,تنخواہ کتنی بڑھے تو خطرہ ہے,
+lowest,english,what is the least tax i can legally pay,
+lowest,english,bring my tax down as far as the law allows,
+lowest,roman_urdu,kam se kam kitna tax ho sakta hai mera,
+lowest,roman_urdu,pension fund aur donation se tax kitna neeche aa sakta hai,
+lowest,urdu,قانون کے مطابق میرا کم سے کم ٹیکس کتنا ہو سکتا ہے,
+lowest,urdu,عطیہ اور پنشن سے ٹیکس کتنا کم ہوگا,
+what_if,english,"suppose my boss gives me 40,000 more every month","suppose my boss gives me <salary+ 40,000> more every month"
+what_if,english,what happens if the rent goes to 1.2 million a year,what happens if the rent goes to <other 1.2 million> a year
+what_if,english,and if I pay 60000 in zakat?,and if I pay <zakat 60000> in zakat?
+what_if,english,my pay is 3 lakh and my shop earns 9 lakh a year,my pay is <salary 3 lakh> and my shop earns <other 9 lakh> a year
+what_if,english,"if I get a bonus of 500,000","if I get a bonus of <bonus 500,000>"
+what_if,english,what if they cut my salary by 20000,what if they cut my salary by <salary- 20000>
+what_if,roman_urdu,boss 25 hazar barha de to kya hoga,boss <salary+ 25 hazar> barha de to kya hoga
+what_if,roman_urdu,makaan ka kiraya 11 lakh saal ka ho jaye phir,makaan ka kiraya <other 11 lakh> saal ka ho jaye phir
+what_if,roman_urdu,agar mai 1 lakh zakat de dun,agar mai <zakat 1 lakh> zakat de dun
+what_if,roman_urdu,meri salary 250000 hai aur dukan se 8 lakh salana aate hain,meri salary <salary 250000> hai aur dukan se <other 8 lakh> salana aate hain
+what_if,roman_urdu,eid par 2 lakh bonus mila to,eid par <bonus 2 lakh> bonus mila to
+what_if,roman_urdu,tankhwah 10 hazar kam ho gayi to tax kitna,tankhwah <salary- 10 hazar> kam ho gayi to tax kitna
+what_if,roman_urdu,pension fund mein 3 lakh dalun to kya faida,pension fund mein <pension 3 lakh> dalun to kya faida
+what_if,urdu,اگر تنخواہ 30 ہزار بڑھ جائے تو کیا ہوگا,اگر تنخواہ <salary+ 30 ہزار> بڑھ جائے تو کیا ہوگا
+what_if,urdu,اگر کرایہ سالانہ 12 لاکھ ہو جائے,اگر کرایہ سالانہ <other 12 لاکھ> ہو جائے
+what_if,urdu,میں 80 ہزار زکوٰۃ دوں تو کتنا فرق پڑے گا,میں <zakat 80 ہزار> زکوٰۃ دوں تو کتنا فرق پڑے گا
+what_if,urdu,میری تنخواہ 2 لاکھ ہے اور کاروبار سے 7 لاکھ آتے ہیں,میری تنخواہ <salary 2 لاکھ> ہے اور کاروبار سے <other 7 لاکھ> آتے ہیں
+what_if,urdu,اگر 50 ہزار عطیہ کروں,اگر <donations 50 ہزار> عطیہ کروں
+law,english,when is the last date to file my return,
+law,english,what is section 149,
+law,english,do I pay tax on my gratuity,
+law,roman_urdu,return late file karne ka jurmana kitna hai,
+law,roman_urdu,filer kaise bante hain,
+law,roman_urdu,bank ke munafe par kitna tax hai,
+law,urdu,گوشوارہ جمع کرانے کی آخری تاریخ کیا ہے,
+law,urdu,فائلر بننے کا طریقہ کیا ہے,

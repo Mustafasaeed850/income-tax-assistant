@@ -1,0 +1,13 @@
+five-fold on the training questions: understood 274/331, language 328/331, amounts 51/57
+saved data\training\trap_model.npz, 122 KB
+
+--- on the 64 test questions ---
+  does the 1 rupee problem apply to my income
+     wanted inside [], got why (36%) []
+  boss 25 hazar barha de to kya hoga
+     wanted what_if [('salary', '+')], got what_if (42%) [('salary', '=')]
+  tankhwah 10 hazar kam ho gayi to tax kitna
+     wanted what_if [('salary', '-')], got lowest (63%) [('salary', '-')]
+  what is section 149
+     wanted law [], got why (44%) [('donations', '=')]
+understood 61/64, language 64/64, amounts 20/21

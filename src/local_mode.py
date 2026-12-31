@@ -22,6 +22,7 @@ from src.tax_calculator import SLABS, UNITS, calculate_tax, parse_amount, to_ann
 
 QUESTIONS, MODEL = Path("data/training/questions.txt"), Path("data/training/model.npz")
 LEARNED = Path("data/learned/model.npz")               # the same model after the user's corrections (src/learning.py)
+FBR_QUESTIONS = Path("data/training/fbr_questions.txt")  # from an open dataset about FBR
 GLOSSARY = Path("data/training/glossary.txt")          # words that mean the same in the three languages
 MEANING = 3            # how much a meaning counts beside the letters
 SIZE = 2 ** 14
@@ -126,10 +127,11 @@ def fit(x, labels, steps=150, rate=0.05, keep=1e-3):
 
 def train(extra=(), model=None):
     """extra: the user's corrections. model: where to save it."""
-    data = read_questions() + list(extra)
+    fbr = read_questions(FBR_QUESTIONS)                                                 # all in Roman Urdu, so they teach topics but not languages
+    data = read_questions() + list(extra) + fbr
     x = np.array([features(q) for _, _, q in data])
     topics, topic_weights = fit(x, [t for t, _, _ in data])
-    latin = [i for i, (_, language, _) in enumerate(data) if language != "urdu"]        # Urdu script needs no model
+    latin = [i for i, (_, language, _) in enumerate(data[:len(data) - len(fbr)]) if language != "urdu"]        # Urdu script needs no model
     languages, language_weights = fit(x[latin], [data[i][1] for i in latin])
     np.savez_compressed(model or MODEL, topics=topics, topic_weights=topic_weights.astype(np.float16),
                         languages=languages, language_weights=language_weights.astype(np.float16))

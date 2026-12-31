@@ -1,5 +1,10 @@
 {
  "before": {
+  "the Ordinance": {
+   "questions": 321,
+   "in the first 3": 278,
+   "in the first 8": 298
+  },
   "all": {
    "questions": 62,
    "in the first 3": 29,
@@ -22,25 +27,30 @@
   }
  },
  "after": {
+  "the Ordinance": {
+   "questions": 321,
+   "in the first 3": 279,
+   "in the first 8": 295
+  },
   "all": {
    "questions": 62,
-   "in the first 3": 50,
-   "in the first 8": 56
+   "in the first 3": 53,
+   "in the first 8": 58
   },
   "english": {
    "questions": 32,
-   "in the first 3": 27,
-   "in the first 8": 30
+   "in the first 3": 29,
+   "in the first 8": 29
   },
   "roman_urdu": {
    "questions": 15,
-   "in the first 3": 11,
-   "in the first 8": 13
+   "in the first 3": 12,
+   "in the first 8": 14
   },
   "urdu": {
    "questions": 15,
    "in the first 3": 12,
-   "in the first 8": 13
+   "in the first 8": 15
   }
  }
 }

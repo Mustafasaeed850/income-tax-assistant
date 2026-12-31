@@ -1,0 +1,88 @@
+# Questions from the open dataset fbr-tax-dataset-pk/fbr-tax-qna-30 on Hugging Face (MIT licence), in Roman Urdu.
+# The 63 about income tax rules that this app covers are here, each under the topic it was given for this project. The answers of the dataset are not used.
+[calculation]
+r Salary pe tax kitna lagta hai 2026 mein?
+r 6 lakh saalana pe tax lagta hai?
+r Salary par kitna tax lagta hai?
+[return_date]
+r Tax return kab file karna hota hai?
+r Tax return file karne ki last date kya hai?
+r Tax year 2025-26 ki return kab file hogi?
+[return_who]
+r Kya student ko bhi tax dena hota hai?
+r Kya retired person ko return file karni hoti hai?
+r Kya FBR ne tax return ke liye annual income threshold rakha hai?
+[late_penalty]
+r Tax return na file karne pe kya jurmana hai?
+r Income tax return late jama karne pe jurmana kya hai?
+r Tax return file na karne ka nuksan kya hai?
+r Kya FBR ne tax return late file karne par penalty waive ki hai?
+r Kya FBR ne tax return late file karne par penalty maaf ki hai?
+[refund]
+r FBR se refund kaise len?
+r Kya FBR ne tax refund ke liye IBAN zaroori kiya hai?
+r Kya FBR ne tax return file karne ke baad refund ka time kitna hai?
+[revise]
+r Tax return mein ghalti ho jaye to kya karen?
+r Tax return file karne ke baad edit kaise karein?
+r Kya FBR ne tax return revise karne ki sahulat di hai?
+[donation]
+r Kya charity donation par tax rebate milta hai?
+r Kya FBR ne tax return me donation ka proof upload karna hota hai?
+[zakat]
+r Zakat pe tax lagta hai?
+r Kya Zakat tax se deduct hoti hai?
+r Kya FBR ne zakat ko tax se deduct karta hai?
+r Kya FBR ne tax return me Zakat deduction claim kar sakte hain?
+[tuition]
+r Kya bacho ki school fees pe tax rebate milta hai?
+r Kya FBR ne tax return me education expenses par rebate milta hai?
+[bank_profit]
+r Kya bank profit pe tax lagta hai?
+r Kya FBR ne bank profit par tax ka rate badhaya hai?
+[cash]
+r Bank se paisay nikalne pe tax kitna hai?
+r Kya FBR ne non-filer ke liye banking transaction me extra tax rakha hai?
+[vehicle]
+r Kya gari khareedne pe tax lagta hai?
+r Kya FBR ne car leasing par tax kaise lagta hai?
+[property_sale]
+r Property bechne pe kitna tax hai?
+r Property transfer par advance tax ka rate kya hai?
+r Kya FBR ne property transfer par non-filer ko extra tax lagaya hai?
+[filer_status]
+r Active taxpayer list kya hai?
+r Non-filer ko kitna tax dena parta hai?
+r Filer aur non-filer mein kya farq hai?
+r ATL mein naam kaise check karein?
+r ATL kya hota hai?
+r Non-filer aur filer mein kya farq hai?
+r Active taxpayer hone ke faide kya hain?
+r Kya FBR ne tax return late file karne par ATL se naam nikal deti hai?
+[register]
+r NTN kaise banaye?
+r NTN banwane ki fee kitni hai?
+r Kya housewife ko NTN chahiye?
+[how_to_file]
+r IRIS portal kya hai FBR ka?
+r E-filing kya hoti hai?
+[pay_tax]
+r Tax challan kaise jama karaye?
+r Tax challan kaise banate hain?
+r Tax challan gum ho jaye to kya karen?
+[wealth]
+r Wealth statement kya hoti hai?
+r Kya overseas Pakistani ko wealth statement deni parti hai?
+r Kya FBR ne tax return ke sath wealth reconciliation zaroori ki hai?
+[foreign_assets]
+r Kya FBR ne tax return me foreign assets declare karna zaroori hai?
+[exemptions]
+r Tax exemption kaun le sakta hai?
+r Tax exempt income kaunsi hoti hai?
+[pension_received]
+r Kya pension pe tax lagta hai?
+r Kya FBR ne pension income ko tax free rakha hai?
+[residence]
+r 180 din se zyada bahar rehne wala resident hota hai?
+[hiding]
+r Kya FBR ne tax evader ke liye jail ki saza rakhi hai?

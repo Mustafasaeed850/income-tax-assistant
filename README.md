@@ -123,11 +123,11 @@ For each person it shows how much room is left before the next trap, a chart of 
 
 | Measure | Right |
 | --- | --- |
-| What is asked | 60/64 (59 at the first try) |
+| What is asked | 61/64 |
 | Language | 64/64 |
-| Amounts named correctly | 21/21 (20 at the first try) |
+| Amounts named correctly | 20/21 |
 
-The training and the test questions have the same author, so expect less on other people's questions; in five-fold cross-validation on the training questions 81% were understood. Train it with `.venv\Scripts\python -m training.traps`, and add `test` to score it.
+The training and the test questions have the same author, so expect less on other people's questions; in five-fold cross-validation on the training questions 83% were understood. Train it with `.venv\Scripts\python -m training.traps`, and add `test` to score it.
 
 **Limits.** It knows only the rules listed above, and other income that is taxed together with the salary. Bank profit, dividends, capital gains and exports taxed separately are left out. Drops below about Rs 600 can be missed. It is a calculation, not tax advice.
 
@@ -137,7 +137,7 @@ Three small models on this computer do the work, and nothing goes to an online A
 
 A model trained for this project (softmax regression on letter groups, words and a small three-language glossary, written in NumPy) sorts a question into 34 topics. A salary, with or without a bonus, goes to the calculator. A question about the rules gets the passages of the law on its topic, word for word, with the sentence that fits best highlighted, because the model writes no text of its own.
 
-It was trained on 334 questions written for this in `data/training`. On the 100 questions in `evaluation/`, which are not in the training data:
+It was trained on 397 questions in `data/training`: 334 written for this project and 63 in Roman Urdu from an open dataset about FBR, [fbr-tax-qna-30](https://huggingface.co/datasets/fbr-tax-dataset-pk/fbr-tax-qna-30) (MIT; only its questions are used). On the 100 questions in `evaluation/`, which are not in the training data:
 
 | Measure | Topic model |
 | --- | --- |
@@ -145,11 +145,11 @@ It was trained on 334 questions written for this in `data/training`. On the 100 
 | Language recognised | 100/100 |
 | Right part of the law shown | 60/62 (keyword search alone: 27/62) |
 
-These scores were looked at while the model was being built, so they are somewhat optimistic. In five-fold cross-validation on the training questions alone, 84% got the right topic.
+These scores were looked at while the model was being built, so they are somewhat optimistic. In five-fold cross-validation on the 334 questions, 85% got the right topic.
 
 Train and score it with `.venv\Scripts\python -m src.local_mode`.
 
-**It reads slips too.** A second model, a small neural network (one hidden layer, NumPy), finds the salary and the tax on a slip. Real slips are private, so it was trained on 6,000 made-up ones, with the mistakes that OCR makes in a poor photo added on purpose. Rules cover what it does not find, such as a sentence in an email. The test uses 90 new photos, blurred and tilted, with labels that are not in the training data:
+**It reads slips too.** A second model, a small neural network (one hidden layer, NumPy), finds the salary and the tax on a slip. Real slips are private, so it was trained on 6,000 made-up ones, with the mistakes that OCR makes in a poor photo added on purpose. Half of them have the pay of a real job, from 514 job ads in Pakistan ([SkillzDunya](https://huggingface.co/datasets/skillzdunya/pakistan-government-and-private-job-ads), CC BY 4.0). The scores were the same without the ads. Rules cover what it does not find, such as a sentence in an email. The test uses 90 new photos, blurred and tilted, with labels that are not in the training data:
 
 | 90 slip photos | Rules alone | With the network |
 | --- | --- | --- |
@@ -164,12 +164,14 @@ The test slips are made up as well, so expect other results on real ones. That i
 | --- | --- | --- | --- | --- |
 | Keywords (BM25) | 27/62 | 19/32 | 8/15 | 0/15 |
 | The model as downloaded | 29/62 | 21/32 | 5/15 | 3/15 |
-| **After fine-tuning** | **50/62** | 27/32 | 11/15 | 12/15 |
-| With the English words of the glossary added to the question | 55/62 | 28/32 | 14/15 | 13/15 |
+| **After fine-tuning** | **53/62** | 29/32 | 12/15 | 12/15 |
+| With the English words of the glossary added to the question | 54/62 | 28/32 | 13/15 | 13/15 |
 
-- **Data:** 216 of the 334 training questions with the sections of their topic (53 more were held out to decide when to stop), 1,039 section titles, 150 sentences that explain a section, and 2,700 question-passage pairs from [Belebele](https://huggingface.co/datasets/facebook/belebele) (Meta, CC BY-SA 4.0), where the same questions exist in English, Urdu and Roman Urdu. Belebele is made for testing models; here it is only used for training.
-- **Training:** contrastive, on a laptop processor, in two rounds. The first round used up to 200 steps. The second used the passages that the model itself confused with the right ones, and raised the held-out score from 31 to 37 of 53 in 50 steps; more steps did not help.
-- **In the app:** the vocabulary is cut from 250,000 to 49,458 word pieces and the numbers are stored in 8 bits, so the file is 37 MB instead of 471 MB. It runs on NumPy, without PyTorch, in about 0.05 seconds a question.
+- **Data about Pakistan's tax:** 1,756 questions from the open dataset [tax_ordinance_2024_qa_dataset](https://huggingface.co/datasets/HolyMorphsim/tax_ordinance_2024_qa_dataset), 276 user questions (216 written for this project, 60 from fbr-tax-qna-30), 44 questions and answers from FBR's [Iris FAQs](https://e.fbr.gov.pk/SOP/IRIS/Iris_FAQs.pdf), 1,039 section titles and 150 sentences that explain a section. Another 53 questions were held out to decide when to stop.
+- **The open questions about the Ordinance** come without their place in the law, so `training/data.py` finds the passage by the words an answer shares with it. Of 7,800 questions, those without a clear passage were left out. The dataset names no licence, so it is downloaded for training and is not in this repository.
+- **Training:** contrastive, on a laptop processor, in two rounds: 200 steps, then up to 150 steps on the passages that the model itself confused with the right ones. The second round raised the held-out score from 36 to 40 of 53.
+- **Formal questions gained nothing:** on 321 questions about the Ordinance that were kept out of the training, the right section was in the first three for 278/321 before and 279/321 after. The training helps with everyday questions, above all in Urdu and Roman Urdu.
+- **In the app:** the vocabulary is cut from 250,000 to 47,352 word pieces and the numbers are stored in 8 bits, so the file is 37 MB instead of 471 MB. It runs on NumPy, without PyTorch, in about 0.05 seconds a question.
 - **Limits:** the topics and the glossary were written by someone who had seen the test questions, so the scores are somewhat optimistic. The agent still searches with online embeddings, because the two have not been compared there.
 
 Train it again with the steps in `training/finetune.py` (it needs PyTorch, and results can differ a little), and test it with `.venv\Scripts\python -m evaluation.run_search_test`.
@@ -242,9 +244,10 @@ Still done by hand: the circulars, the penalty table of section 182, the FBR web
 - `src/traps.py`: finds the traps in the law. `src/trap_model.py` and `src/trap_chat.py`: its chat. `training/traps.py`: how the chat's model was trained.
 - `src/payroll_file.py`: reading a payroll. `src/map_chat.py`: the questions under the map.
 - `src/notice.py`: reading an FBR notice and drafting the reply. `src/slip_model.py` and `src/slip_rules.py`: reading a slip without the LLM.
-- `src/local_mode.py`: the topic model and answers without an online model. `data/training`: its questions and glossary.
+- `src/local_mode.py`: the topic model and answers without an online model. `data/training`: its questions and glossary, and the pay in the job ads.
 - `src/memory.py`: the corrections in MongoDB. `src/learning.py`: how the models learn from them.
 - `src/search_model.py`: search by meaning, with the fine-tuned model in `data/search_model`. `training/`: how it was fine-tuned.
+- `datasets/`: what each model was trained on, as tables, with a short guide. `presentation/`: the slides and a 44-second video of the features.
 - `src/sections.py`: the explanations of sections. `src/fill.py`: reads a sentence, bill or list into a form.
 - `src/voice.py`, `online/`: spoken questions, and the online version.
 - `src/ui_text.py`: every word of the interface in English, Urdu and Roman Urdu. `src/style.py`: colours and layout.
